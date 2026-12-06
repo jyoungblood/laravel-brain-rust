@@ -1,7 +1,7 @@
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="art/laravel-brain-mark.png"/>
-    <img src="art/banner.png" alt="Laravel Brain" width="300px"/>
+    <img src="https://raw.githubusercontent.com/laramint/laravel-brain/v2.x/art/banner.png" alt="Laravel Brain" width="300px"/>
   </picture>
 </p>
 
@@ -10,14 +10,6 @@
   Understand how routes, controllers, services, models, jobs, events, commands, and channels connect — in seconds.
 </p>
 
-<p align="center">
-  <img src="https://img.shields.io/badge/Laravel-9%20%7C%2010%20%7C%2011%20%7C%2012%20%7C%2013-red?style=flat-square&logo=laravel" alt="Laravel"/>
-  <img src="https://img.shields.io/badge/PHP-8.0%2B-777BB4?style=flat-square&logo=php" alt="PHP"/>
-  <img src="https://img.shields.io/badge/license-MIT-green?style=flat-square" alt="License"/>
-  <img src="https://img.shields.io/badge/Sponsor-GitHub-EA4AAA?style=flat-square&logo=github-sponsors" alt="Sponsor"/>
-  <br/><br/>
-  <a href="https://www.buymeacoffee.com/MrMarchOne"><img src="https://img.shields.io/badge/Buy%20Me%20a%20Coffee-MrMarchOne-FFDD00?style=flat-square&logo=buy-me-a-coffee&logoColor=black" alt="Buy Me a Coffee"/></a>
-</p>
 
 ---
 
