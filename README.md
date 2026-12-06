@@ -38,8 +38,14 @@ dependencies. No Node, PHP or database setup is needed.
 Brain is for local development only. If you prefer to serve the viewer inside
 your Laravel Rust app, see [optional app integration](docs/USAGE.md#laravel-rust-integration).
 
-See [usage and source installation](docs/USAGE.md) or
-[developer demo and verification](docs/DEVELOPER-DEMO.md).
+
+### Developer Preview
+
+- See the [developer demo](docs/DEVELOPER-DEMO.md) for a sample application preview and package verification script.
+
+- See [Using Laravel Brain (Rust)](docs/USAGE.md) for complete source installation and usage instructions.
+
+
 
 ## What is LaraMint\LaravelBrain?
 
