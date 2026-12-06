@@ -35,7 +35,7 @@ The Rust tests, viewer tests and upstream mapping answer different questions. A 
 
 1. Run `./scripts/verify.sh --full` from a clean checkout. Inspect the demo in a browser.
 2. Review the packaged file list and the supported framework/toolchain versions. Keep tests, required fixtures and attribution in the crate; omit local output and development harnesses.
-3. Agree the crate name, repository URL and publisher ownership with the Brain maintainers. Add the confirmed repository metadata to `Cargo.toml`.
+3. Confirm the package metadata in `Cargo.toml` and your crates.io publishing access.
 4. Update the version and release notes, then run `cargo publish --dry-run --locked`. Publish only after maintainer agreement.
 
-No package has been published by this preparation work. Existing upstream exclusions are explicit in [PARITY.md](docs/PARITY.md). Reassess language-specific exclusions for the Go port instead of copying them automatically.
+Existing upstream exclusions are explicit in [PARITY.md](docs/PARITY.md). Reassess language-specific exclusions for the Go port instead of copying them automatically.

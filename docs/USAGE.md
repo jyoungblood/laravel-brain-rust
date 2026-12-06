@@ -2,10 +2,10 @@
 
 ## Scan and serve
 
-Install from this checkout while the crate is unpublished:
+Install the CLI from crates.io with Rust 1.99 or newer:
 
 ```sh
-cargo install --path . --locked
+cargo install laravel-brain --locked
 laravel-brain serve --project /absolute/path/to/rust-app --watch
 ```
 
@@ -16,6 +16,23 @@ The scanner reads source without compiling or running the target. It does not lo
 Snapshots default to `.brain/snapshot.json` under the **current working directory**, independently of `--project`. Use an explicit `--store` when working with several projects. Snapshots contain source text; keep them in local development storage.
 
 Unchanged scans reuse the snapshot. Compatible edits reuse function analysis, with a full rebuild when structural inputs or call edges change. Add `--full` to bypass the cache. [Incremental scanning](INCREMENTAL-AND-UPSTREAM.md) explains the boundary.
+
+## Install from source
+
+To use a repository checkout instead of the published package:
+
+```sh
+git clone https://github.com/jyoungblood/laravel-brain-rust.git
+cd laravel-brain-rust
+cargo install --path . --locked
+```
+
+If you already have a checkout, run the install command from its root. Add
+`--features database` to include database metadata support:
+
+```sh
+cargo install --path . --locked --features database
+```
 
 ## Commands
 
@@ -40,11 +57,14 @@ Keep `brain` out of your application's default features.
 
 ```toml
 [dependencies]
-laravel-brain = { path = "../brain-rust", optional = true, features = ["laravel"] }
+laravel-brain = { version = "0.1", optional = true, features = ["laravel"] }
 
 [features]
 brain = ["dep:laravel-brain"]
 ```
+
+For a local checkout, replace `version = "0.1"` with `path = "../brain-rust"`
+(adjust the path to your checkout). Keep the optional dependency and feature settings.
 
 Guard both construction and registration in the application's provider list:
 
@@ -84,7 +104,7 @@ The stress panel sends real requests. Its Base URL must point to a disposable ta
 Source scans do not connect to databases. Add a catalogue explicitly:
 
 ```sh
-cargo install --path . --locked --features database
+cargo install laravel-brain --locked --features database
 # Set BRAIN_DATABASE_URL to a metadata/read-only connection.
 laravel-brain catalogue --output catalogue.json
 laravel-brain serve --project /path/to/app --catalogue catalogue.json
