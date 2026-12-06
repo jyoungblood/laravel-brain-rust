@@ -1,0 +1,20 @@
+Rust Brain includes the React frontend from laramint/laravel-brain:
+https://github.com/laramint/laravel-brain
+Upstream commit: 07df09a40269db5bdac7ec242141bb825eae4e51
+Upstream composer.json declares the MIT license; the inspected commit has no
+standalone LICENSE file. Its package metadata is preserved in
+ docs/upstream-composer.json. Attribution above describes upstream portions;
+it is not a claim that this port owns those portions.
+
+The original frontend source is retained in frontend/. The documented source adaptations
+change language-specific wording and supported viewer behavior for Rust. docs/upstream-frontend.json
+records original hashes. Dependency patches and build/test configuration are
+maintained locally. Compiled assets in resources/assets derive from that source.
+
+The initial Rust module, route and model extractor was adapted from an earlier
+local source-analysis prototype. Further analysis, HTTP/CLI/MCP integrations, fixtures and
+verification were implemented for this port.
+
+Bundled frontend production dependency notices are preserved in
+docs/THIRD-PARTY-LICENSES.txt and the package manager distribution. Runtime and development
+dependencies are listed in Cargo.lock and frontend/package-lock.json.

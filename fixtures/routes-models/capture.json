@@ -1,0 +1,9 @@
+{
+  "framework": "laravel-rust 0.2.0",
+  "toolchain": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+  "profile": "dev",
+  "features": [],
+  "command": "laravel route:list --json",
+  "captured_date": "2026-12-04",
+  "cli": "Laravel CLI 0.3.0"
+}

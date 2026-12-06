@@ -1,0 +1,581 @@
+{
+  "baseline": "07df09a40269db5bdac7ec242141bb825eae4e51",
+  "cases": [
+    {
+      "file": "tests/Unit/MiddlewareAliasFormTest.php",
+      "case": "extracts array-form $middleware->alias([...]) registrations",
+      "reason": "PHP middleware string alias registration, named arguments, and first-class-callable placeholder are absent from Laravel Rust0.2. Rust binds middleware values/types directly; imported aliases and typed group expansion are tested separately.",
+      "evidence": [
+        "laravel-rust-0.2.0/docs/middleware.md:129-174",
+        "laravel-rust-http-0.2.0/src/routing/router.rs:338",
+        "tests/Unit/MiddlewareAliasFormTest.php:13"
+      ]
+    },
+    {
+      "file": "tests/Unit/MiddlewareAliasFormTest.php",
+      "case": "still extracts the two-argument $middleware->alias(key, class) form",
+      "reason": "PHP middleware string alias registration, named arguments, and first-class-callable placeholder are absent from Laravel Rust0.2. Rust binds middleware values/types directly; imported aliases and typed group expansion are tested separately.",
+      "evidence": [
+        "laravel-rust-0.2.0/docs/middleware.md:129-174",
+        "laravel-rust-http-0.2.0/src/routing/router.rs:338",
+        "tests/Unit/MiddlewareAliasFormTest.php:23"
+      ]
+    },
+    {
+      "file": "tests/Unit/MiddlewareAliasFormTest.php",
+      "case": "registers the named-argument $middleware->alias(aliases: [...]) form",
+      "reason": "PHP middleware string alias registration, named arguments, and first-class-callable placeholder are absent from Laravel Rust0.2. Rust binds middleware values/types directly; imported aliases and typed group expansion are tested separately.",
+      "evidence": [
+        "laravel-rust-0.2.0/docs/middleware.md:129-174",
+        "laravel-rust-http-0.2.0/src/routing/router.rs:338",
+        "tests/Unit/MiddlewareAliasFormTest.php:31"
+      ]
+    },
+    {
+      "file": "tests/Unit/MiddlewareAliasFormTest.php",
+      "case": "does not crash on the first-class callable $middleware->alias(...) form",
+      "reason": "PHP middleware string alias registration, named arguments, and first-class-callable placeholder are absent from Laravel Rust0.2. Rust binds middleware values/types directly; imported aliases and typed group expansion are tested separately.",
+      "evidence": [
+        "laravel-rust-0.2.0/docs/middleware.md:129-174",
+        "laravel-rust-http-0.2.0/src/routing/router.rs:338",
+        "tests/Unit/MiddlewareAliasFormTest.php:39"
+      ]
+    },
+    {
+      "file": "tests/Unit/MiddlewareSourcePreferenceTest.php",
+      "case": "reads bootstrap/app.php when a Kernel is left behind by an upgrade",
+      "reason": "Tests Laravel10 Kernel.php versus Laravel11 bootstrap/app.php precedence and PHP middleware alias maps. Laravel Rust0.2 has one ApplicationBuilder::with_middleware configuration path, no Kernel class or version-dependent fallback. Native bootstrap group configuration has a separate translated case.",
+      "evidence": [
+        "laravel-rust-0.2.0/docs/middleware.md:109-174",
+        "src/extract/source/routing.rs:apply_middleware_configuration",
+        "tests/Unit/MiddlewareSourcePreferenceTest.php:15"
+      ]
+    },
+    {
+      "file": "tests/Unit/MiddlewareSourcePreferenceTest.php",
+      "case": "does not resurrect an alias from a Kernel the framework no longer reads",
+      "reason": "Tests Laravel10 Kernel.php versus Laravel11 bootstrap/app.php precedence and PHP middleware alias maps. Laravel Rust0.2 has one ApplicationBuilder::with_middleware configuration path, no Kernel class or version-dependent fallback. Native bootstrap group configuration has a separate translated case.",
+      "evidence": [
+        "laravel-rust-0.2.0/docs/middleware.md:109-174",
+        "src/extract/source/routing.rs:apply_middleware_configuration",
+        "tests/Unit/MiddlewareSourcePreferenceTest.php:23"
+      ]
+    },
+    {
+      "file": "tests/Unit/MiddlewareSourcePreferenceTest.php",
+      "case": "reads the groups bootstrap/app.php appends when a Kernel is left behind",
+      "reason": "Tests Laravel10 Kernel.php versus Laravel11 bootstrap/app.php precedence and PHP middleware alias maps. Laravel Rust0.2 has one ApplicationBuilder::with_middleware configuration path, no Kernel class or version-dependent fallback. Native bootstrap group configuration has a separate translated case.",
+      "evidence": [
+        "laravel-rust-0.2.0/docs/middleware.md:109-174",
+        "src/extract/source/routing.rs:apply_middleware_configuration",
+        "tests/Unit/MiddlewareSourcePreferenceTest.php:31"
+      ]
+    },
+    {
+      "file": "tests/Unit/MiddlewareSourcePreferenceTest.php",
+      "case": "still reads the Kernel of a Laravel 10 application",
+      "reason": "Tests Laravel10 Kernel.php versus Laravel11 bootstrap/app.php precedence and PHP middleware alias maps. Laravel Rust0.2 has one ApplicationBuilder::with_middleware configuration path, no Kernel class or version-dependent fallback. Native bootstrap group configuration has a separate translated case.",
+      "evidence": [
+        "laravel-rust-0.2.0/docs/middleware.md:109-174",
+        "src/extract/source/routing.rs:apply_middleware_configuration",
+        "tests/Unit/MiddlewareSourcePreferenceTest.php:37"
+      ]
+    },
+    {
+      "file": "tests/Unit/MiddlewareSourcePreferenceTest.php",
+      "case": "classifies a route behind the live alias as authed rather than drawing a false PUBLIC_WRITE",
+      "reason": "Tests Laravel10 Kernel.php versus Laravel11 bootstrap/app.php precedence and PHP middleware alias maps. Laravel Rust0.2 has one ApplicationBuilder::with_middleware configuration path, no Kernel class or version-dependent fallback. Native bootstrap group configuration has a separate translated case.",
+      "evidence": [
+        "laravel-rust-0.2.0/docs/middleware.md:109-174",
+        "src/extract/source/routing.rs:apply_middleware_configuration",
+        "tests/Unit/MiddlewareSourcePreferenceTest.php:56"
+      ]
+    },
+    {
+      "file": "tests/Unit/MiddlewareGroupExposureTest.php",
+      "case": "does not treat a parameterised name as a group",
+      "reason": "PHP resolves string middleware names as group/alias at runtime. Rust MiddlewareGroup is a typed value and strings cannot ambiguously name an alias and a group; parameterized native middleware uses typed function calls.",
+      "evidence": [
+        "laravel-rust-0.2.0/docs/middleware.md:153-174",
+        "laravel-rust-http-0.2.0/src/routing/router.rs:338",
+        "tests/Unit/MiddlewareGroupExposureTest.php:57"
+      ]
+    },
+    {
+      "file": "tests/Unit/MiddlewareGroupExposureTest.php",
+      "case": "prefers the group when a name is both a group and an alias",
+      "reason": "PHP resolves string middleware names as group/alias at runtime. Rust MiddlewareGroup is a typed value and strings cannot ambiguously name an alias and a group; parameterized native middleware uses typed function calls.",
+      "evidence": [
+        "laravel-rust-0.2.0/docs/middleware.md:153-174",
+        "laravel-rust-http-0.2.0/src/routing/router.rs:338",
+        "tests/Unit/MiddlewareGroupExposureTest.php:66"
+      ]
+    },
+    {
+      "file": "tests/Unit/RouteAnalyzerHttpMethodsTest.php",
+      "case": "accepts the bare-string form of Route::match()",
+      "reason": "Rust Router::on requires &[Method], never a bare string. The scalar-string overload does not exist in the pinned Rust framework; native slices and runtime-unknown slices are tested.",
+      "evidence": [
+        "laravel-rust-http-0.2.0/src/routing/router.rs:173",
+        "tests/Unit/RouteAnalyzerHttpMethodsTest.php:72"
+      ]
+    },
+    {
+      "file": "tests/Unit/RouteAnalyzerHttpMethodsTest.php",
+      "case": "carries QUERY and OPTIONS through live-router discovery",
+      "reason": "This test boots the PHP application and inspects the live router registry. User requires source-code scanning without building/executing target applications. Source declaration OPTIONS and future QUERY behavior is covered separately.",
+      "evidence": [
+        "src/lib.rs:scan",
+        "laravel-rust-http-0.2.0/src/routing/router.rs:173",
+        "tests/Unit/RouteAnalyzerHttpMethodsTest.php:118"
+      ]
+    },
+    {
+      "file": "tests/Unit/RouteAnalyzerTest.php",
+      "case": "auto-discover mode pulls routes from the live router",
+      "reason": "Runtime reflection over a booted PHP router is outside the explicitly requested source-only Rust scanning boundary. Rust analysis does not boot dependency providers or register its own viewer routes into the target graph.",
+      "evidence": [
+        "src/lib.rs:scan",
+        "src/extract/source/routing.rs:add_source_routes",
+        "tests/Unit/RouteAnalyzerTest.php:225"
+      ]
+    },
+    {
+      "file": "tests/Unit/RouteAnalyzerTest.php",
+      "case": "auto-discover mode excludes routes whose controller lives under vendor/",
+      "reason": "Runtime reflection over a booted PHP router is outside the explicitly requested source-only Rust scanning boundary. Rust analysis does not boot dependency providers or register its own viewer routes into the target graph.",
+      "evidence": [
+        "src/lib.rs:scan",
+        "src/extract/source/routing.rs:add_source_routes",
+        "tests/Unit/RouteAnalyzerTest.php:274"
+      ]
+    },
+    {
+      "file": "tests/Unit/RouteAnalyzerTest.php",
+      "case": "auto-discover mode always drops the package's own _laravel-brain routes",
+      "reason": "Runtime reflection over a booted PHP router is outside the explicitly requested source-only Rust scanning boundary. Rust analysis does not boot dependency providers or register its own viewer routes into the target graph.",
+      "evidence": [
+        "src/lib.rs:scan",
+        "src/extract/source/routing.rs:add_source_routes",
+        "tests/Unit/RouteAnalyzerTest.php:315"
+      ]
+    },
+    {
+      "file": "tests/Unit/RouteAnalyzerTest.php",
+      "case": "resolves bare action strings inside Route::controller() groups",
+      "reason": "PHP string/associative-array controller handlers and implicit namespace string groups have no Rust Router API. Rust requires explicit typed function values; native delegated module/group/bootstrap composition and qualified handler resolution are covered.",
+      "evidence": [
+        "laravel-rust-http-0.2.0/src/routing/router.rs:96-180",
+        "laravel-rust-0.2.0/docs/routing.md",
+        "tests/Unit/RouteAnalyzerTest.php:334"
+      ]
+    },
+    {
+      "file": "tests/Unit/RouteAnalyzerTest.php",
+      "case": "applies prefix and middleware from a RouteServiceProvider static-form group",
+      "reason": "PHP string/associative-array controller handlers and implicit namespace string groups have no Rust Router API. Rust requires explicit typed function values; native delegated module/group/bootstrap composition and qualified handler resolution are covered.",
+      "evidence": [
+        "laravel-rust-http-0.2.0/src/routing/router.rs:96-180",
+        "laravel-rust-0.2.0/docs/routing.md",
+        "tests/Unit/RouteAnalyzerTest.php:394"
+      ]
+    },
+    {
+      "file": "tests/Unit/RouteAnalyzerTest.php",
+      "case": "reads a controller from an array action rather than taking the route name as one",
+      "reason": "PHP string/associative-array controller handlers and implicit namespace string groups have no Rust Router API. Rust requires explicit typed function values; native delegated module/group/bootstrap composition and qualified handler resolution are covered.",
+      "evidence": [
+        "laravel-rust-http-0.2.0/src/routing/router.rs:96-180",
+        "laravel-rust-0.2.0/docs/routing.md",
+        "tests/Unit/RouteAnalyzerTest.php:611"
+      ]
+    },
+    {
+      "file": "tests/Unit/RouteAnalyzerTest.php",
+      "case": "applies the namespace and middleware of a provider group that requires its routes in a closure",
+      "reason": "PHP string/associative-array controller handlers and implicit namespace string groups have no Rust Router API. Rust requires explicit typed function values; native delegated module/group/bootstrap composition and qualified handler resolution are covered.",
+      "evidence": [
+        "laravel-rust-http-0.2.0/src/routing/router.rs:96-180",
+        "laravel-rust-0.2.0/docs/routing.md",
+        "tests/Unit/RouteAnalyzerTest.php:640"
+      ]
+    },
+    {
+      "file": "tests/Unit/RouteAnalyzerTest.php",
+      "case": "ignores a Route::match verb written as a class constant instead of a string",
+      "reason": "The upstream expectation rejects PHP class-constant verb syntax. Rust Router::on specifically requires Method enum constants; rejecting constants would discard valid native routes. Native enum constants are positively tested instead.",
+      "evidence": [
+        "laravel-rust-http-0.2.0/src/routing/router.rs:173",
+        "tests/upstream_routes_models_routes.rs:on_routes_expand_literal_native_methods",
+        "tests/Unit/RouteAnalyzerTest.php:189"
+      ]
+    },
+    {
+      "file": "tests/Unit/SchemaInspectorConnectionTest.php",
+      "case": "applies the connect timeout to a copy, leaving the real connection alone",
+      "reason": "These assert mutations of PHP container connection configuration and PDO::ATTR_TIMEOUT. Rust catalogue inspection takes an explicit URL and constructs an isolated sqlx pool, never accesses target app configuration or a shared connection; no PHP container/PDO copy exists.",
+      "evidence": [
+        "src/catalogue.rs:inspect",
+        "tests/upstream_routes_models_catalogue.rs:unavailable_database_yields_no_catalogue_and_source_scan_still_works",
+        "tests/Unit/SchemaInspectorConnectionTest.php:37"
+      ]
+    },
+    {
+      "file": "tests/Unit/SchemaInspectorConnectionTest.php",
+      "case": "leaves the driver default in place when no timeout is configured",
+      "reason": "These assert mutations of PHP container connection configuration and PDO::ATTR_TIMEOUT. Rust catalogue inspection takes an explicit URL and constructs an isolated sqlx pool, never accesses target app configuration or a shared connection; no PHP container/PDO copy exists.",
+      "evidence": [
+        "src/catalogue.rs:inspect",
+        "tests/upstream_routes_models_catalogue.rs:unavailable_database_yields_no_catalogue_and_source_scan_still_works",
+        "tests/Unit/SchemaInspectorConnectionTest.php:51"
+      ]
+    },
+    {
+      "file": "tests/Unit/SecurityAnalyzerTest.php",
+      "case": "classifies the app Authenticate subclass as authed (nested-group false positive)",
+      "reason": "PHP inheritance walk cannot exist in Rust: native middleware types do not subclass Authenticate. Native Authenticate, Authenticate::via request guards, RequireVerifiedEmail, ValidateSignature and explicit custom-guard patterns are tested. Custom middleware body semantics are not inferred from a naming similarity.",
+      "evidence": [
+        "laravel-rust-http-0.2.0/src/auth/middleware.rs:29-222",
+        "tests/upstream_routes_models_security.rs:native_signed_and_verified_guards_are_recognized",
+        "tests/Unit/SecurityAnalyzerTest.php:79"
+      ]
+    },
+    {
+      "file": "tests/Unit/SecurityAnalyzerTest.php",
+      "case": "treats an app RedirectIfAuthenticated subclass as guest",
+      "reason": "PHP inheritance walk cannot exist in Rust: native middleware types do not subclass Authenticate. Native Authenticate, Authenticate::via request guards, RequireVerifiedEmail, ValidateSignature and explicit custom-guard patterns are tested. Custom middleware body semantics are not inferred from a naming similarity.",
+      "evidence": [
+        "laravel-rust-http-0.2.0/src/auth/middleware.rs:29-222",
+        "tests/upstream_routes_models_security.rs:native_signed_and_verified_guards_are_recognized",
+        "tests/Unit/SecurityAnalyzerTest.php:114"
+      ]
+    },
+    {
+      "file": "tests/Unit/SecurityAnalyzerTest.php",
+      "case": "classifies a differently-named Authenticate subclass (resolved via alias) as authed",
+      "reason": "PHP inheritance walk cannot exist in Rust: native middleware types do not subclass Authenticate. Native Authenticate, Authenticate::via request guards, RequireVerifiedEmail, ValidateSignature and explicit custom-guard patterns are tested. Custom middleware body semantics are not inferred from a naming similarity.",
+      "evidence": [
+        "laravel-rust-http-0.2.0/src/auth/middleware.rs:29-222",
+        "tests/upstream_routes_models_security.rs:native_signed_and_verified_guards_are_recognized",
+        "tests/Unit/SecurityAnalyzerTest.php:502"
+      ]
+    },
+    {
+      "file": "tests/Unit/SecurityAnalyzerTest.php",
+      "case": "classifies a differently-named Authenticate subclass given by bare FQCN as authed",
+      "reason": "PHP inheritance walk cannot exist in Rust: native middleware types do not subclass Authenticate. Native Authenticate, Authenticate::via request guards, RequireVerifiedEmail, ValidateSignature and explicit custom-guard patterns are tested. Custom middleware body semantics are not inferred from a naming similarity.",
+      "evidence": [
+        "laravel-rust-http-0.2.0/src/auth/middleware.rs:29-222",
+        "tests/upstream_routes_models_security.rs:native_signed_and_verified_guards_are_recognized",
+        "tests/Unit/SecurityAnalyzerTest.php:515"
+      ]
+    },
+    {
+      "file": "tests/Unit/SecurityAnalyzerTest.php",
+      "case": "terminates on a cyclic middleware extends chain instead of exhausting memory",
+      "reason": "PHP inheritance walk cannot exist in Rust: native middleware types do not subclass Authenticate. Native Authenticate, Authenticate::via request guards, RequireVerifiedEmail, ValidateSignature and explicit custom-guard patterns are tested. Custom middleware body semantics are not inferred from a naming similarity.",
+      "evidence": [
+        "laravel-rust-http-0.2.0/src/auth/middleware.rs:29-222",
+        "tests/upstream_routes_models_security.rs:native_signed_and_verified_guards_are_recognized",
+        "tests/Unit/SecurityAnalyzerTest.php:524"
+      ]
+    },
+    {
+      "file": "tests/Unit/SecurityAnalyzerTest.php",
+      "case": "classifies a descendant of any framework auth middleware as authed",
+      "reason": "PHP inheritance walk cannot exist in Rust: native middleware types do not subclass Authenticate. Native Authenticate, Authenticate::via request guards, RequireVerifiedEmail, ValidateSignature and explicit custom-guard patterns are tested. Custom middleware body semantics are not inferred from a naming similarity.",
+      "evidence": [
+        "laravel-rust-http-0.2.0/src/auth/middleware.rs:29-222",
+        "tests/upstream_routes_models_security.rs:native_signed_and_verified_guards_are_recognized",
+        "tests/Unit/SecurityAnalyzerTest.php:542"
+      ]
+    },
+    {
+      "file": "tests/Unit/SecurityAnalyzerTest.php",
+      "case": "suppresses PUBLIC_WRITE on routes matching trusted_route_names glob",
+      "reason": "Pinned Laravel Rust router identifies routes by typed handler identity and has no route-name API. Trusted URI globs are translated; a PHP route-name wildcard has no value to match.",
+      "evidence": [
+        "laravel-rust-http-0.2.0/src/routing/router.rs",
+        "tests/upstream_routes_models_security.rs:trusted_write_uri_glob_exempts_only_matching_endpoints",
+        "tests/Unit/SecurityAnalyzerTest.php:326"
+      ]
+    },
+    {
+      "file": "tests/Unit/ResourceEdgeTest.php",
+      "case": "does not treat a Filament resource as an API resource",
+      "reason": "Filament is a PHP-only framework package absent from Laravel Rust0.2. Native resources are classified from actual Json/Created response boundaries and Serialize types, not a Resources directory name.",
+      "evidence": [
+        "laravel-rust-0.2.0/docs/responses.md:49",
+        "src/extract/source/resources.rs:add_resources",
+        "tests/Unit/ResourceEdgeTest.php:90"
+      ]
+    },
+    {
+      "file": "tests/Unit/ResourcePayloadKeysTest.php",
+      "case": "says nothing about a file that is not there",
+      "reason": "These directly test PHP PhpStructureInspector file-read/cache helper APIs. Rust resource extraction consumes the already-parsed Source AST shared by the scan, has no per-resource file opener or independently observable file-read cache; source discovery/parser/incremental boundaries are tested separately.",
+      "evidence": [
+        "src/extract/source/resources.rs:add_resources",
+        "src/extract/source.rs:Source::read",
+        "tests/Unit/ResourcePayloadKeysTest.php:69"
+      ]
+    },
+    {
+      "file": "tests/Unit/ResourcePayloadKeysTest.php",
+      "case": "reads the same file once",
+      "reason": "These directly test PHP PhpStructureInspector file-read/cache helper APIs. Rust resource extraction consumes the already-parsed Source AST shared by the scan, has no per-resource file opener or independently observable file-read cache; source discovery/parser/incremental boundaries are tested separately.",
+      "evidence": [
+        "src/extract/source/resources.rs:add_resources",
+        "src/extract/source.rs:Source::read",
+        "tests/Unit/ResourcePayloadKeysTest.php:73"
+      ]
+    },
+    {
+      "file": "tests/Unit/MorphMapTest.php",
+      "case": "answers nothing for a model the map does not name",
+      "reason": "PHP MorphMap wraps a mutable application-global Relation map, supporting absent aliases, multiple aliases, advisory/enforced mode and live runtime switches. Rust0.2 maps each model to one #[model(morph=\"...\")] name (otherwise snake_case) and each #[morph] enum statically lists its valid variants; there is no global registry or runtime switch to inspect. Native aliases and enum relationship targets are separately tested.",
+      "evidence": [
+        "laravel-rust-database-0.2.0/src/model/morph.rs:32-67",
+        "laravel-rust-model-macros-0.2.0/src/morph.rs",
+        "tests/upstream_routes_models_models.rs:native_morph_enum_targets_and_default_aliases_match_framework",
+        "tests/Unit/MorphMapTest.php:28"
+      ]
+    },
+    {
+      "file": "tests/Unit/MorphMapTest.php",
+      "case": "matches a class however the leading backslash falls",
+      "reason": "PHP MorphMap wraps a mutable application-global Relation map, supporting absent aliases, multiple aliases, advisory/enforced mode and live runtime switches. Rust0.2 maps each model to one #[model(morph=\"...\")] name (otherwise snake_case) and each #[morph] enum statically lists its valid variants; there is no global registry or runtime switch to inspect. Native aliases and enum relationship targets are separately tested.",
+      "evidence": [
+        "laravel-rust-database-0.2.0/src/model/morph.rs:32-67",
+        "laravel-rust-model-macros-0.2.0/src/morph.rs",
+        "tests/upstream_routes_models_models.rs:native_morph_enum_targets_and_default_aliases_match_framework",
+        "tests/Unit/MorphMapTest.php:34"
+      ]
+    },
+    {
+      "file": "tests/Unit/MorphMapTest.php",
+      "case": "reports the first of two aliases pointing at the same model",
+      "reason": "PHP MorphMap wraps a mutable application-global Relation map, supporting absent aliases, multiple aliases, advisory/enforced mode and live runtime switches. Rust0.2 maps each model to one #[model(morph=\"...\")] name (otherwise snake_case) and each #[morph] enum statically lists its valid variants; there is no global registry or runtime switch to inspect. Native aliases and enum relationship targets are separately tested.",
+      "evidence": [
+        "laravel-rust-database-0.2.0/src/model/morph.rs:32-67",
+        "laravel-rust-model-macros-0.2.0/src/morph.rs",
+        "tests/upstream_routes_models_models.rs:native_morph_enum_targets_and_default_aliases_match_framework",
+        "tests/Unit/MorphMapTest.php:43"
+      ]
+    },
+    {
+      "file": "tests/Unit/MorphMapTest.php",
+      "case": "treats a map as advisory unless the application enforces one",
+      "reason": "PHP MorphMap wraps a mutable application-global Relation map, supporting absent aliases, multiple aliases, advisory/enforced mode and live runtime switches. Rust0.2 maps each model to one #[model(morph=\"...\")] name (otherwise snake_case) and each #[morph] enum statically lists its valid variants; there is no global registry or runtime switch to inspect. Native aliases and enum relationship targets are separately tested.",
+      "evidence": [
+        "laravel-rust-database-0.2.0/src/model/morph.rs:32-67",
+        "laravel-rust-model-macros-0.2.0/src/morph.rs",
+        "tests/upstream_routes_models_models.rs:native_morph_enum_targets_and_default_aliases_match_framework",
+        "tests/Unit/MorphMapTest.php:51"
+      ]
+    },
+    {
+      "file": "tests/Unit/MorphMapTest.php",
+      "case": "reads the aliases the running application registered",
+      "reason": "PHP MorphMap wraps a mutable application-global Relation map, supporting absent aliases, multiple aliases, advisory/enforced mode and live runtime switches. Rust0.2 maps each model to one #[model(morph=\"...\")] name (otherwise snake_case) and each #[morph] enum statically lists its valid variants; there is no global registry or runtime switch to inspect. Native aliases and enum relationship targets are separately tested.",
+      "evidence": [
+        "laravel-rust-database-0.2.0/src/model/morph.rs:32-67",
+        "laravel-rust-model-macros-0.2.0/src/morph.rs",
+        "tests/upstream_routes_models_models.rs:native_morph_enum_targets_and_default_aliases_match_framework",
+        "tests/Unit/MorphMapTest.php:56"
+      ]
+    },
+    {
+      "file": "tests/Unit/MorphMapTest.php",
+      "case": "asks the framework nothing when the switch is off",
+      "reason": "PHP MorphMap wraps a mutable application-global Relation map, supporting absent aliases, multiple aliases, advisory/enforced mode and live runtime switches. Rust0.2 maps each model to one #[model(morph=\"...\")] name (otherwise snake_case) and each #[morph] enum statically lists its valid variants; there is no global registry or runtime switch to inspect. Native aliases and enum relationship targets are separately tested.",
+      "evidence": [
+        "laravel-rust-database-0.2.0/src/model/morph.rs:32-67",
+        "laravel-rust-model-macros-0.2.0/src/morph.rs",
+        "tests/upstream_routes_models_models.rs:native_morph_enum_targets_and_default_aliases_match_framework",
+        "tests/Unit/MorphMapTest.php:64"
+      ]
+    },
+    {
+      "file": "tests/Unit/MorphMapTest.php",
+      "case": "leaves the lookup on when nobody sets the switch",
+      "reason": "PHP MorphMap wraps a mutable application-global Relation map, supporting absent aliases, multiple aliases, advisory/enforced mode and live runtime switches. Rust0.2 maps each model to one #[model(morph=\"...\")] name (otherwise snake_case) and each #[morph] enum statically lists its valid variants; there is no global registry or runtime switch to inspect. Native aliases and enum relationship targets are separately tested.",
+      "evidence": [
+        "laravel-rust-database-0.2.0/src/model/morph.rs:32-67",
+        "laravel-rust-model-macros-0.2.0/src/morph.rs",
+        "tests/upstream_routes_models_models.rs:native_morph_enum_targets_and_default_aliases_match_framework",
+        "tests/Unit/MorphMapTest.php:74"
+      ]
+    },
+    {
+      "file": "tests/Unit/MorphMapTest.php",
+      "case": "reads whether the running application enforces the map",
+      "reason": "PHP MorphMap wraps a mutable application-global Relation map, supporting absent aliases, multiple aliases, advisory/enforced mode and live runtime switches. Rust0.2 maps each model to one #[model(morph=\"...\")] name (otherwise snake_case) and each #[morph] enum statically lists its valid variants; there is no global registry or runtime switch to inspect. Native aliases and enum relationship targets are separately tested.",
+      "evidence": [
+        "laravel-rust-database-0.2.0/src/model/morph.rs:32-67",
+        "laravel-rust-model-macros-0.2.0/src/morph.rs",
+        "tests/upstream_routes_models_models.rs:native_morph_enum_targets_and_default_aliases_match_framework",
+        "tests/Unit/MorphMapTest.php:80"
+      ]
+    },
+    {
+      "file": "tests/Unit/MorphMapTest.php",
+      "case": "states nothing when no application registered a map",
+      "reason": "PHP MorphMap wraps a mutable application-global Relation map, supporting absent aliases, multiple aliases, advisory/enforced mode and live runtime switches. Rust0.2 maps each model to one #[model(morph=\"...\")] name (otherwise snake_case) and each #[morph] enum statically lists its valid variants; there is no global registry or runtime switch to inspect. Native aliases and enum relationship targets are separately tested.",
+      "evidence": [
+        "laravel-rust-database-0.2.0/src/model/morph.rs:32-67",
+        "laravel-rust-model-macros-0.2.0/src/morph.rs",
+        "tests/upstream_routes_models_models.rs:native_morph_enum_targets_and_default_aliases_match_framework",
+        "tests/Unit/MorphMapTest.php:86"
+      ]
+    },
+    {
+      "file": "tests/Unit/ModelAnalyzerTest.php",
+      "case": "leaves the alias unset for a model no map names",
+      "reason": "PHP global morph-map membership/abstract model flags do not apply to Rust0.2. Every native model has a morph name, and #[morph] enums enforce membership through Variant<N> trait bounds. Rust has no abstract model inheritance or unregistered-runtime-alias exception. Native explicit/default aliases and polymorphic targets are covered.",
+      "evidence": [
+        "laravel-rust-database-0.2.0/src/model/morph.rs:32-67",
+        "tests/upstream_routes_models_models.rs:native_morph_enum_targets_and_default_aliases_match_framework",
+        "tests/Unit/ModelAnalyzerTest.php:59"
+      ]
+    },
+    {
+      "file": "tests/Unit/ModelAnalyzerTest.php",
+      "case": "flags a model left out of an enforced morph map",
+      "reason": "PHP global morph-map membership/abstract model flags do not apply to Rust0.2. Every native model has a morph name, and #[morph] enums enforce membership through Variant<N> trait bounds. Rust has no abstract model inheritance or unregistered-runtime-alias exception. Native explicit/default aliases and polymorphic targets are covered.",
+      "evidence": [
+        "laravel-rust-database-0.2.0/src/model/morph.rs:32-67",
+        "tests/upstream_routes_models_models.rs:native_morph_enum_targets_and_default_aliases_match_framework",
+        "tests/Unit/ModelAnalyzerTest.php:67"
+      ]
+    },
+    {
+      "file": "tests/Unit/ModelAnalyzerTest.php",
+      "case": "does not flag an abstract model an enforced map leaves out",
+      "reason": "PHP global morph-map membership/abstract model flags do not apply to Rust0.2. Every native model has a morph name, and #[morph] enums enforce membership through Variant<N> trait bounds. Rust has no abstract model inheritance or unregistered-runtime-alias exception. Native explicit/default aliases and polymorphic targets are covered.",
+      "evidence": [
+        "laravel-rust-database-0.2.0/src/model/morph.rs:32-67",
+        "tests/upstream_routes_models_models.rs:native_morph_enum_targets_and_default_aliases_match_framework",
+        "tests/Unit/ModelAnalyzerTest.php:76"
+      ]
+    },
+    {
+      "file": "tests/Unit/ModelAnalyzerTest.php",
+      "case": "does not flag a model that an enforced map does name",
+      "reason": "PHP global morph-map membership/abstract model flags do not apply to Rust0.2. Every native model has a morph name, and #[morph] enums enforce membership through Variant<N> trait bounds. Rust has no abstract model inheritance or unregistered-runtime-alias exception. Native explicit/default aliases and polymorphic targets are covered.",
+      "evidence": [
+        "laravel-rust-database-0.2.0/src/model/morph.rs:32-67",
+        "tests/upstream_routes_models_models.rs:native_morph_enum_targets_and_default_aliases_match_framework",
+        "tests/Unit/ModelAnalyzerTest.php:87"
+      ]
+    },
+    {
+      "file": "tests/Unit/SecurityAnalyzerTest.php",
+      "case": "classifies the auth.basic alias as authed",
+      "reason": "The PHP auth.basic middleware string alias and built-in AuthenticateWithBasicAuth class do not exist in Laravel Rust0.2. Rust authenticates custom request guards through Authenticate::via<G>(); that actual native API is positively covered, rather than accepting an invalid string alias.",
+      "evidence": [
+        "laravel-rust-http-0.2.0/src/auth/middleware.rs:115-145",
+        "tests/upstream_routes_models_security.rs:native_signed_and_verified_guards_are_recognized",
+        "tests/Unit/SecurityAnalyzerTest.php:585"
+      ]
+    },
+    {
+      "file": "tests/Unit/ValidationRulesExtractorTest.php",
+      "case": "remembers that a file has no rules(), not just that it has one",
+      "reason": "This asserts that stale PHP memoized false survives a same-path/same-mtime/same-size content edit after manually clearing a separate parser cache. Rust uses source content hashes and intentionally must observe such edits; preserving this stale answer would violate reliable source scanning. Equal-size/same-timestamp refresh is explicitly tested.",
+      "evidence": [
+        "tests/Unit/ValidationRulesExtractorTest.php:89",
+        "tests/upstream_routes_models_validation.rs:validation_rows_refresh_even_when_size_and_timestamp_do_not_change",
+        "tests/Unit/ValidationRulesExtractorTest.php:82"
+      ]
+    },
+    {
+      "file": "tests/Unit/ValidationRulesExtractorTest.php",
+      "case": "answers identically for source handed over and for the file it came from",
+      "reason": "These compare private PHP ValidationRulesExtractor extractFromCode versus extractFromFile helper entrypoints. Rust exposes scan(Path) only and parses source AST once; there is no in-memory validation-only public API. Native static field rules, concrete/dynamic rules hooks, malformed source, and freshness are covered through scan.",
+      "evidence": [
+        "src/lib.rs:scan",
+        "src/extract/source/validation.rs:add_validation_rules",
+        "tests/upstream_routes_models_validation.rs",
+        "tests/Unit/ValidationRulesExtractorTest.php:105"
+      ]
+    },
+    {
+      "file": "tests/Unit/ValidationRulesExtractorTest.php",
+      "case": "reads source that never was a file",
+      "reason": "These compare private PHP ValidationRulesExtractor extractFromCode versus extractFromFile helper entrypoints. Rust exposes scan(Path) only and parses source AST once; there is no in-memory validation-only public API. Native static field rules, concrete/dynamic rules hooks, malformed source, and freshness are covered through scan.",
+      "evidence": [
+        "src/lib.rs:scan",
+        "src/extract/source/validation.rs:add_validation_rules",
+        "tests/upstream_routes_models_validation.rs",
+        "tests/Unit/ValidationRulesExtractorTest.php:120"
+      ]
+    },
+    {
+      "file": "tests/Unit/PolicyAnalyzerTest.php",
+      "case": "resolves a policy from a #[UsePolicy] attribute",
+      "reason": "Laravel Rust0.2 has no model UsePolicy attribute, Gate registry, AuthServiceProvider::$policies map, or precedence among those PHP mechanisms. Native #[policy] impl abilities are passed explicitly to auth.authorize/can and their typed subjects identify model edges; native attribute aliases and cross-namespace subjects are tested.",
+      "evidence": [
+        "laravel-rust-0.2.0/docs/authorization.md:30-100",
+        "laravel-rust-http-macros-0.2.0/src/policy.rs:18-80",
+        "src/extract/source/policies.rs",
+        "tests/Unit/PolicyAnalyzerTest.php:19"
+      ]
+    },
+    {
+      "file": "tests/Unit/PolicyAnalyzerTest.php",
+      "case": "resolves a policy from an AuthServiceProvider::$policies map",
+      "reason": "Laravel Rust0.2 has no model UsePolicy attribute, Gate registry, AuthServiceProvider::$policies map, or precedence among those PHP mechanisms. Native #[policy] impl abilities are passed explicitly to auth.authorize/can and their typed subjects identify model edges; native attribute aliases and cross-namespace subjects are tested.",
+      "evidence": [
+        "laravel-rust-0.2.0/docs/authorization.md:30-100",
+        "laravel-rust-http-macros-0.2.0/src/policy.rs:18-80",
+        "src/extract/source/policies.rs",
+        "tests/Unit/PolicyAnalyzerTest.php:23"
+      ]
+    },
+    {
+      "file": "tests/Unit/PolicyAnalyzerTest.php",
+      "case": "lets an explicit Gate::policy() registration override the convention",
+      "reason": "Laravel Rust0.2 has no model UsePolicy attribute, Gate registry, AuthServiceProvider::$policies map, or precedence among those PHP mechanisms. Native #[policy] impl abilities are passed explicitly to auth.authorize/can and their typed subjects identify model edges; native attribute aliases and cross-namespace subjects are tested.",
+      "evidence": [
+        "laravel-rust-0.2.0/docs/authorization.md:30-100",
+        "laravel-rust-http-macros-0.2.0/src/policy.rs:18-80",
+        "src/extract/source/policies.rs",
+        "tests/Unit/PolicyAnalyzerTest.php:27"
+      ]
+    },
+    {
+      "file": "tests/Unit/PolicyAnalyzerTest.php",
+      "case": "lets a #[UsePolicy] attribute override an existing conventional policy",
+      "reason": "Laravel Rust0.2 has no model UsePolicy attribute, Gate registry, AuthServiceProvider::$policies map, or precedence among those PHP mechanisms. Native #[policy] impl abilities are passed explicitly to auth.authorize/can and their typed subjects identify model edges; native attribute aliases and cross-namespace subjects are tested.",
+      "evidence": [
+        "laravel-rust-0.2.0/docs/authorization.md:30-100",
+        "laravel-rust-http-macros-0.2.0/src/policy.rs:18-80",
+        "src/extract/source/policies.rs",
+        "tests/Unit/PolicyAnalyzerTest.php:43"
+      ]
+    },
+    {
+      "file": "tests/Unit/PolicyAnalyzerTest.php",
+      "case": "resolves string-literal model and policy references in a $policies map",
+      "reason": "Laravel Rust0.2 has no model UsePolicy attribute, Gate registry, AuthServiceProvider::$policies map, or precedence among those PHP mechanisms. Native #[policy] impl abilities are passed explicitly to auth.authorize/can and their typed subjects identify model edges; native attribute aliases and cross-namespace subjects are tested.",
+      "evidence": [
+        "laravel-rust-0.2.0/docs/authorization.md:30-100",
+        "laravel-rust-http-macros-0.2.0/src/policy.rs:18-80",
+        "src/extract/source/policies.rs",
+        "tests/Unit/PolicyAnalyzerTest.php:58"
+      ]
+    },
+    {
+      "file": "tests/Unit/PolicyAnalyzerTest.php",
+      "case": "maps each model to at most one policy",
+      "reason": "Rust abilities are explicit function values; multiple policy types may legitimately check the same subject model. A PHP one-policy-per-model registry restriction would silently drop valid Rust abilities. A native two-policy/same-model regression verifies both edges survive.",
+      "evidence": [
+        "laravel-rust-0.2.0/docs/authorization.md:30-100",
+        "laravel-rust-http-macros-0.2.0/src/policy.rs:18-80",
+        "tests/upstream_routes_models_policies.rs:native_policy_can_have_multiple_subject_policies_without_php_map_overwrite",
+        "tests/Unit/PolicyAnalyzerTest.php:37"
+      ]
+    }
+  ]
+}

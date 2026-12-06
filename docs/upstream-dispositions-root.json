@@ -1,0 +1,319 @@
+[
+  {
+    "file": "tests/Unit/HttpCallExtractorTest.php",
+    "case": "reports a pool as the one concurrent call it is",
+    "status": "not-applicable",
+    "reason": "This assertion targets Illuminate Http::pool, which emits one aggregate metadata row instead of its per-request children. Laravel Rust0.2 has no HTTP pool facade/API; Rust concurrency uses explicit futures/macros, whose actual calls are analyzed individually. No nonexistent pool API is invented.",
+    "evidence": [
+      "upstream:tests/Unit/HttpCallExtractorTest.php",
+      "laravel-rust-client-0.2.0/src/http/client.rs",
+      "laravel-rust-client-0.2.0/src/http/client/service.rs"
+    ]
+  },
+  {
+    "file": "tests/Unit/HttpCallExtractorTest.php",
+    "case": "does not scan at all when detection is switched off",
+    "status": "not-applicable",
+    "reason": "Pins the private PHP HttpCallExtractor::$scanCount instrumentation. Rust has no corresponding extractor counter. The applicable public behavior is tested by outgoing_http_disable_removes_flow_and_graph_annotations and outgoing_http_disable_keeps_flow; source gating skips the Rust HTTP extraction and builder-chain analysis.",
+    "evidence": [
+      "upstream:tests/Unit/HttpCallExtractorTest.php",
+      "src/extract/source/brain.rs",
+      "tests/upstream_http.rs"
+    ]
+  },
+  {
+    "file": "tests/Unit/HttpCallExtractorTest.php",
+    "case": "reports a same-named method on an unrelated class too \u2014 the cost of matching by name",
+    "status": "not-applicable",
+    "reason": "Pins a documented PHP name-only matching false positive. Rust resolves the receiver and declared return type, so deliberately inventing an HTTP request for a cache method would be incorrect. The alternative is explicitly verified by same_named_unrelated_factory_is_not_a_guessed_http_call.",
+    "evidence": [
+      "upstream:tests/Unit/HttpCallExtractorTest.php",
+      "tests/upstream_http.rs"
+    ]
+  },
+  {
+    "file": "tests/Unit/PendingRequestAnalyzerTest.php",
+    "case": "drops the settings two same-named declarations disagree about",
+    "status": "not-applicable",
+    "reason": "Pins PHP global method-name table collision behavior. Rust keys factories by qualified receiver/function identity and preserves each known receiver\u2019s own settings; same_named_typed_factories_keep_their_own_settings and the unknown-receiver negative test verify the Rust behavior.",
+    "evidence": [
+      "upstream:tests/Unit/PendingRequestAnalyzerTest.php",
+      "tests/upstream_http.rs"
+    ]
+  },
+  {
+    "file": "tests/Unit/CacheOperationDetectorTest.php",
+    "case": "records declared tags",
+    "status": "not-applicable",
+    "reason": "Pins PHP tagged-cache metadata. Laravel Rust0.2 CacheManager/Repository exposes no tags API or tagged repository; static/dynamic tag expressions cannot occur on that native API. Named stores, native free helpers, bulk writes and repository chains are covered separately.",
+    "evidence": [
+      "upstream:tests/Unit/CacheOperationDetectorTest.php",
+      "laravel-rust-cache-0.2.0/src/cache/repository.rs",
+      "tests/upstream_source.rs"
+    ]
+  },
+  {
+    "file": "tests/Unit/CacheOperationDetectorTest.php",
+    "case": "records a store and tags from the same chain",
+    "status": "not-applicable",
+    "reason": "Pins PHP tagged-cache metadata combined with a named store. Laravel Rust0.2 CacheManager/Repository exposes no tags API or tagged repository; static/dynamic tag expressions cannot occur on that native API. Named stores, native free helpers, bulk writes and repository chains are covered separately.",
+    "evidence": [
+      "upstream:tests/Unit/CacheOperationDetectorTest.php",
+      "laravel-rust-cache-0.2.0/src/cache/repository.rs",
+      "tests/upstream_source.rs"
+    ]
+  },
+  {
+    "file": "tests/Unit/CacheOperationDetectorTest.php",
+    "case": "shows a non-literal tag as the expression it is",
+    "status": "not-applicable",
+    "reason": "Pins PHP tagged-cache metadata. Laravel Rust0.2 CacheManager/Repository exposes no tags API or tagged repository; static/dynamic tag expressions cannot occur on that native API. Named stores, native free helpers, bulk writes and repository chains are covered separately.",
+    "evidence": [
+      "upstream:tests/Unit/CacheOperationDetectorTest.php",
+      "laravel-rust-cache-0.2.0/src/cache/repository.rs",
+      "tests/upstream_source.rs"
+    ]
+  },
+  {
+    "file": "tests/Unit/CacheOperationDetectorTest.php",
+    "case": "follows a chain built on the bare cache() repository",
+    "status": "not-applicable",
+    "reason": "Pins PHP tagged-cache metadata. Laravel Rust0.2 CacheManager/Repository exposes no tags API or tagged repository; static/dynamic tag expressions cannot occur on that native API. Named stores, native free helpers, bulk writes and repository chains are covered separately.",
+    "evidence": [
+      "upstream:tests/Unit/CacheOperationDetectorTest.php",
+      "laravel-rust-cache-0.2.0/src/cache/repository.rs",
+      "tests/upstream_source.rs"
+    ]
+  },
+  {
+    "file": "tests/Unit/MacroAnalyzerTest.php",
+    "case": "finds macros on a receiver that brings its own Macroable",
+    "status": "not-applicable",
+    "reason": "PHP Macroable permits dynamically registering methods on an existing receiver class, including third-party Macroable traits. Rust has no runtime method registration or Macroable receiver; syntax macro_rules definitions and typed trait extensions are different mechanisms.",
+    "evidence": [
+      "upstream:tests/Unit/MacroAnalyzerTest.php",
+      "src/extract/source/macros.rs",
+      "tests/upstream_source.rs"
+    ]
+  },
+  {
+    "file": "tests/Unit/MacroAnalyzerTest.php",
+    "case": "expands a mixin into the public methods it contributes",
+    "status": "not-applicable",
+    "reason": "PHP runtime mixin registration adds methods to another receiver. Rust has no mixin(new Class) registration; trait impl methods are already static source declarations and analyzed as such.",
+    "evidence": [
+      "upstream:tests/Unit/MacroAnalyzerTest.php",
+      "src/extract/source/macros.rs",
+      "tests/upstream_source.rs"
+    ]
+  },
+  {
+    "file": "tests/Unit/MacroAnalyzerTest.php",
+    "case": "reads both spellings of a mixin argument",
+    "status": "not-applicable",
+    "reason": "Pins PHP mixin(new X) and mixin(X::class) overloads. Neither registration form exists in Rust; Rust trait implementations have no runtime mixin argument.",
+    "evidence": [
+      "upstream:tests/Unit/MacroAnalyzerTest.php",
+      "src/extract/source/macros.rs",
+      "tests/upstream_source.rs"
+    ]
+  },
+  {
+    "file": "tests/Unit/MacroAnalyzerTest.php",
+    "case": "contributes only what a caller could actually reach",
+    "status": "not-applicable",
+    "reason": "Pins visibility/static/constructor filtering specifically for methods dynamically contributed by a PHP mixin. Rust does not contribute any runtime mixin methods; ordinary Rust visibility and impl methods are analyzed separately.",
+    "evidence": [
+      "upstream:tests/Unit/MacroAnalyzerTest.php",
+      "src/extract/source/macros.rs",
+      "tests/upstream_source.rs"
+    ]
+  },
+  {
+    "file": "tests/Unit/MacroAnalyzerTest.php",
+    "case": "names the class the registration is written in",
+    "status": "not-applicable",
+    "reason": "Pins the registrar of PHP Receiver::macro/mixin runtime registration. No corresponding registrar exists for Rust compile-time macro_rules definitions or impl blocks.",
+    "evidence": [
+      "upstream:tests/Unit/MacroAnalyzerTest.php",
+      "src/extract/source/macros.rs",
+      "tests/upstream_source.rs"
+    ]
+  },
+  {
+    "file": "tests/Unit/MacroAnalyzerTest.php",
+    "case": "says nothing about a macro whose name it cannot read",
+    "status": "not-applicable",
+    "reason": "PHP macro registration accepts a runtime string method name. Rust macro identifiers and impl method identifiers must be compile-time identifiers; opaque procedural macro expansions instead emit explicit diagnostics.",
+    "evidence": [
+      "upstream:tests/Unit/MacroAnalyzerTest.php",
+      "src/extract/source/macros.rs",
+      "tests/upstream_source.rs"
+    ]
+  },
+  {
+    "file": "tests/Unit/MacroAnalyzerTest.php",
+    "case": "records where to look, down to the line",
+    "status": "not-applicable",
+    "reason": "Pins source location/origin of PHP dynamically registered receiver methods. Rust syntax macros have invocation/source spans but are not runtime receiver methods or MacroDefinition records.",
+    "evidence": [
+      "upstream:tests/Unit/MacroAnalyzerTest.php",
+      "src/extract/source/macros.rs",
+      "tests/upstream_source.rs"
+    ]
+  },
+  {
+    "file": "tests/Unit/MacroTabTest.php",
+    "case": "gives macros a tab of their own",
+    "status": "not-applicable",
+    "reason": "The original asserts counts of runtime receiver macros, receiver groups, and registering providers. Laravel Rust0.2 has no Macroable/mixin runtime registry. Its compile-time syntax macros are analyzed at call sites; inventing receiver groups/providers would describe a nonexistent API.",
+    "evidence": [
+      "upstream:tests/Unit/MacroTabTest.php",
+      "src/extract/source/macros.rs",
+      "tests/upstream_source.rs"
+    ]
+  },
+  {
+    "file": "tests/Unit/MacroTabTest.php",
+    "case": "carries the chain from receiver to method to the file that creates it",
+    "status": "not-applicable",
+    "reason": "The original asserts runtime receiver adds-method and registered-in-provider graph edges. Laravel Rust0.2 has no Macroable/mixin runtime registry. Its compile-time syntax macros are analyzed at call sites; inventing receiver groups/providers would describe a nonexistent API.",
+    "evidence": [
+      "upstream:tests/Unit/MacroTabTest.php",
+      "src/extract/source/macros.rs",
+      "tests/upstream_source.rs"
+    ]
+  },
+  {
+    "file": "tests/Unit/MacroTabTest.php",
+    "case": "groups by receiver and counts what each one gained",
+    "status": "not-applicable",
+    "reason": "The original asserts counts of dynamically contributed receiver methods. Laravel Rust0.2 has no Macroable/mixin runtime registry. Its compile-time syntax macros are analyzed at call sites; inventing receiver groups/providers would describe a nonexistent API.",
+    "evidence": [
+      "upstream:tests/Unit/MacroTabTest.php",
+      "src/extract/source/macros.rs",
+      "tests/upstream_source.rs"
+    ]
+  },
+  {
+    "file": "tests/Unit/MacroTabTest.php",
+    "case": "marks a receiver the application does not own",
+    "status": "not-applicable",
+    "reason": "The original asserts vendor ownership of a runtime-mutable receiver class. Laravel Rust0.2 has no Macroable/mixin runtime registry. Its compile-time syntax macros are analyzed at call sites; inventing receiver groups/providers would describe a nonexistent API.",
+    "evidence": [
+      "upstream:tests/Unit/MacroTabTest.php",
+      "src/extract/source/macros.rs",
+      "tests/upstream_source.rs"
+    ]
+  },
+  {
+    "file": "tests/Unit/MacroTabTest.php",
+    "case": "builds no tab at all when the pass is switched off",
+    "status": "not-applicable",
+    "reason": "The original asserts the configuration switch for the PHP runtime-macro receiver tab. Laravel Rust0.2 has no Macroable/mixin runtime registry. Its compile-time syntax macros are analyzed at call sites; inventing receiver groups/providers would describe a nonexistent API.",
+    "evidence": [
+      "upstream:tests/Unit/MacroTabTest.php",
+      "src/extract/source/macros.rs",
+      "tests/upstream_source.rs"
+    ]
+  },
+  {
+    "file": "tests/Unit/ContainerBindingAnalyzerTest.php",
+    "case": "records a bare container alias as the abstract",
+    "status": "not-applicable",
+    "reason": "PHP container keys can be arbitrary strings such as ledger; Laravel Rust Registrar keys are Rust TypeId and exposes no string-key alias registration.",
+    "evidence": [
+      "upstream:tests/Unit/ContainerBindingAnalyzerTest.php",
+      "laravel-rust-0.2.0/src/container/registrar.rs",
+      "tests/upstream_container.rs"
+    ]
+  },
+  {
+    "file": "tests/Unit/ContainerBindingAnalyzerTest.php",
+    "case": "records a dotted container alias, and one bound through a closure parameter",
+    "status": "not-applicable",
+    "reason": "Pins dotted string aliases clock.system/search.client and PHP mutable resolving hooks. Rust Registrar uses typed factories and TypeId; its Container resolves services but has no runtime bind API.",
+    "evidence": [
+      "upstream:tests/Unit/ContainerBindingAnalyzerTest.php",
+      "laravel-rust-0.2.0/src/container/registrar.rs",
+      "tests/upstream_container.rs"
+    ]
+  },
+  {
+    "file": "tests/Unit/ContainerBindingAnalyzerTest.php",
+    "case": "reads a bare alias out of the $bindings array property",
+    "status": "not-applicable",
+    "reason": "PHP ServiceProvider::$bindings is a string-key property registry. Rust ServiceProvider registers typed services through its register hook; no dynamic bindings property or string aliases exists.",
+    "evidence": [
+      "upstream:tests/Unit/ContainerBindingAnalyzerTest.php",
+      "laravel-rust-0.2.0/src/container/registrar.rs",
+      "tests/upstream_container.rs"
+    ]
+  },
+  {
+    "file": "tests/Unit/ContainerBindingAnalyzerTest.php",
+    "case": "binds named arguments by name rather than by position",
+    "status": "not-applicable",
+    "reason": "Rust has no named-call-argument syntax. Native Registrar abstract types are generic arguments and concrete factories are value arguments; singleton_as/bind_as tests independently verify they are never reversed.",
+    "evidence": [
+      "upstream:tests/Unit/ContainerBindingAnalyzerTest.php",
+      "laravel-rust-0.2.0/src/container/registrar.rs",
+      "tests/upstream_container.rs"
+    ]
+  },
+  {
+    "file": "tests/Unit/ContainerBindingAnalyzerTest.php",
+    "case": "requires the single-argument form to be class-shaped",
+    "status": "not-applicable",
+    "reason": "Pins invalid PHP container bind(string) self-binding syntax. Rust bind requires a typed async factory; a string cannot implement that bound. Native inferred self-binding is tested.",
+    "evidence": [
+      "upstream:tests/Unit/ContainerBindingAnalyzerTest.php",
+      "laravel-rust-0.2.0/src/container/registrar.rs",
+      "tests/upstream_container.rs"
+    ]
+  },
+  {
+    "file": "tests/Unit/ContainerBindingAnalyzerTest.php",
+    "case": "rejects a string that cannot be a container key",
+    "status": "not-applicable",
+    "reason": "Pins PHP string-key validation (a key with spaces). Laravel Rust keys are TypeId and there is no string-key registration to validate.",
+    "evidence": [
+      "upstream:tests/Unit/ContainerBindingAnalyzerTest.php",
+      "laravel-rust-0.2.0/src/container/registrar.rs",
+      "tests/upstream_container.rs"
+    ]
+  },
+  {
+    "file": "tests/Unit/ContainerBindingAnalyzerTest.php",
+    "case": "leaves an alias in the concrete position unresolved rather than filing it as a class",
+    "status": "not-applicable",
+    "reason": "Pins PHP binding via another string alias. Laravel Rust factory results are typed and no alias-chain registration exists; unresolved native factories are tested without invented concrete targets.",
+    "evidence": [
+      "upstream:tests/Unit/ContainerBindingAnalyzerTest.php",
+      "laravel-rust-0.2.0/src/container/registrar.rs",
+      "tests/upstream_container.rs"
+    ]
+  },
+  {
+    "file": "tests/Unit/ContainerBindingAnalyzerTest.php",
+    "case": "gives up on a registration whose arguments are spread",
+    "status": "not-applicable",
+    "reason": "PHP argument unpacking can change the runtime bind argument list. Rust function calls have fixed arguments and no value argument spread; arbitrary macro-generated calls are separately marked opaque instead of guessed.",
+    "evidence": [
+      "upstream:tests/Unit/ContainerBindingAnalyzerTest.php",
+      "laravel-rust-0.2.0/src/container/registrar.rs",
+      "tests/upstream_container.rs"
+    ]
+  },
+  {
+    "file": "tests/Unit/EntryPointInventoryTest.php",
+    "case": "finds ShouldQueue on a listener that inherits it from a base class",
+    "status": "not-applicable",
+    "reason": "Rust has no class inheritance or inherited ShouldQueue marker. Native queued listeners are declared with #[listener(queued)] on a function/impl; their actual roots are tested without inventing a base-class traversal.",
+    "evidence": [
+      "upstream:tests/Unit/EntryPointInventoryTest.php",
+      "tests/upstream_inventory.rs",
+      "laravel-rust-macros-0.2.0/src/listener.rs"
+    ]
+  }
+]

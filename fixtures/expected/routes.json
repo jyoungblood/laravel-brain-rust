@@ -1,0 +1,8 @@
+[
+  ["/_workflow/resume", ["GET", "HEAD", "POST"], "laravel::workflow::url::accept", []],
+  ["/ping", ["GET", "HEAD"], "app::routes::routes::{{closure}}", []],
+  ["/v1/admin/status", ["GET", "HEAD"], "app::http::handlers::users::status", ["laravel::auth::middleware::Authenticate"]],
+  ["/v1/posts", ["GET", "HEAD"], "app::http::handlers::posts::index", ["laravel::auth::middleware::Authenticate"]],
+  ["/v1/posts/{post}", ["GET", "HEAD"], "app::http::handlers::posts::show", ["laravel::auth::middleware::Authenticate"]],
+  ["/v1/users/{user}", ["GET", "HEAD"], "app::http::handlers::users::show", ["laravel::auth::middleware::Authenticate"]]
+]

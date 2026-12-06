@@ -1,0 +1,54 @@
+{
+  "routes": [
+    [
+      "GET",
+      "/api/orders"
+    ],
+    [
+      "POST",
+      "/api/orders"
+    ]
+  ],
+  "lifecycle": [
+    [
+      "action:index",
+      "service:load"
+    ],
+    [
+      "action:store",
+      "event:OrderPlaced"
+    ],
+    [
+      "event:OrderPlaced",
+      "listener:receipt"
+    ],
+    [
+      "service:load",
+      "model:User"
+    ]
+  ],
+  "relationships": [
+    [
+      "model:Post",
+      "belongsTo",
+      "model:User"
+    ],
+    [
+      "model:User",
+      "hasMany",
+      "model:Post"
+    ]
+  ],
+  "cache": [
+    {
+      "kind": "read",
+      "method": "get",
+      "key": "orders:count",
+      "keyKind": "literal",
+      "store": "",
+      "tags": [],
+      "ttl": null
+    }
+  ],
+  "loopQueryWarning": true
+}

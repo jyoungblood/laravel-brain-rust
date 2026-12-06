@@ -1,0 +1,359 @@
+[
+  {
+    "file": "tests/Unit/BenchmarkComparisonTest.php",
+    "case": "reports a count difference and says which counts moved",
+    "status": "not-applicable",
+    "reason": "Tests the upstream PHP maintainer CI benchmark/compare.php PR-comment formatter, not shipped analyzer/viewer/API behavior. This Rust package does not ship that PHP benchmark job or emit benchmark PR comments.",
+    "evidence": "tests/Unit/BenchmarkComparisonTest.php:3-8; benchmark/compare.php"
+  },
+  {
+    "file": "tests/Unit/BenchmarkComparisonTest.php",
+    "case": "does not invent a count difference when nothing moved",
+    "status": "not-applicable",
+    "reason": "Tests the upstream PHP maintainer CI benchmark/compare.php PR-comment formatter, not shipped analyzer/viewer/API behavior. This Rust package does not ship that PHP benchmark job or emit benchmark PR comments.",
+    "evidence": "tests/Unit/BenchmarkComparisonTest.php:3-8; benchmark/compare.php"
+  },
+  {
+    "file": "tests/Unit/BenchmarkComparisonTest.php",
+    "case": "reports a count that only one arm has",
+    "status": "not-applicable",
+    "reason": "Tests the upstream PHP maintainer CI benchmark/compare.php PR-comment formatter, not shipped analyzer/viewer/API behavior. This Rust package does not ship that PHP benchmark job or emit benchmark PR comments.",
+    "evidence": "tests/Unit/BenchmarkComparisonTest.php:3-8; benchmark/compare.php"
+  },
+  {
+    "file": "tests/Unit/BenchmarkComparisonTest.php",
+    "case": "labels a timing delta inside the machine's own spread as noise",
+    "status": "not-applicable",
+    "reason": "Tests the upstream PHP maintainer CI benchmark/compare.php PR-comment formatter, not shipped analyzer/viewer/API behavior. This Rust package does not ship that PHP benchmark job or emit benchmark PR comments.",
+    "evidence": "tests/Unit/BenchmarkComparisonTest.php:3-8; benchmark/compare.php"
+  },
+  {
+    "file": "tests/Unit/BenchmarkComparisonTest.php",
+    "case": "calls out a timing delta that is bigger than the noise",
+    "status": "not-applicable",
+    "reason": "Tests the upstream PHP maintainer CI benchmark/compare.php PR-comment formatter, not shipped analyzer/viewer/API behavior. This Rust package does not ship that PHP benchmark job or emit benchmark PR comments.",
+    "evidence": "tests/Unit/BenchmarkComparisonTest.php:3-8; benchmark/compare.php"
+  },
+  {
+    "file": "tests/Unit/BenchmarkComparisonTest.php",
+    "case": "refuses to judge a timing delta measured over too few repetitions",
+    "status": "not-applicable",
+    "reason": "Tests the upstream PHP maintainer CI benchmark/compare.php PR-comment formatter, not shipped analyzer/viewer/API behavior. This Rust package does not ship that PHP benchmark job or emit benchmark PR comments.",
+    "evidence": "tests/Unit/BenchmarkComparisonTest.php:3-8; benchmark/compare.php"
+  },
+  {
+    "file": "tests/Unit/BenchmarkComparisonTest.php",
+    "case": "holds a phase to its own noise floor, not to the scan's",
+    "status": "not-applicable",
+    "reason": "Tests the upstream PHP maintainer CI benchmark/compare.php PR-comment formatter, not shipped analyzer/viewer/API behavior. This Rust package does not ship that PHP benchmark job or emit benchmark PR comments.",
+    "evidence": "tests/Unit/BenchmarkComparisonTest.php:3-8; benchmark/compare.php"
+  },
+  {
+    "file": "tests/Unit/BenchmarkComparisonTest.php",
+    "case": "warns when an arm did not reproduce its own counts",
+    "status": "not-applicable",
+    "reason": "Tests the upstream PHP maintainer CI benchmark/compare.php PR-comment formatter, not shipped analyzer/viewer/API behavior. This Rust package does not ship that PHP benchmark job or emit benchmark PR comments.",
+    "evidence": "tests/Unit/BenchmarkComparisonTest.php:3-8; benchmark/compare.php"
+  },
+  {
+    "file": "tests/Unit/BenchmarkComparisonTest.php",
+    "case": "does not treat process memory as a count that failed to reproduce",
+    "status": "not-applicable",
+    "reason": "Tests the upstream PHP maintainer CI benchmark/compare.php PR-comment formatter, not shipped analyzer/viewer/API behavior. This Rust package does not ship that PHP benchmark job or emit benchmark PR comments.",
+    "evidence": "tests/Unit/BenchmarkComparisonTest.php:3-8; benchmark/compare.php"
+  },
+  {
+    "file": "tests/Unit/BenchmarkComparisonTest.php",
+    "case": "warns when an arm reported different counts in different rounds",
+    "status": "not-applicable",
+    "reason": "Tests the upstream PHP maintainer CI benchmark/compare.php PR-comment formatter, not shipped analyzer/viewer/API behavior. This Rust package does not ship that PHP benchmark job or emit benchmark PR comments.",
+    "evidence": "tests/Unit/BenchmarkComparisonTest.php:3-8; benchmark/compare.php"
+  },
+  {
+    "file": "tests/Unit/BenchmarkComparisonTest.php",
+    "case": "carries the shas it was given, and a marker the comment job can find",
+    "status": "not-applicable",
+    "reason": "Tests the upstream PHP maintainer CI benchmark/compare.php PR-comment formatter, not shipped analyzer/viewer/API behavior. This Rust package does not ship that PHP benchmark job or emit benchmark PR comments.",
+    "evidence": "tests/Unit/BenchmarkComparisonTest.php:3-8; benchmark/compare.php"
+  },
+  {
+    "file": "tests/Unit/BenchmarkComparisonTest.php",
+    "case": "fails instead of rendering half a comparison when an arm is missing",
+    "status": "not-applicable",
+    "reason": "Tests the upstream PHP maintainer CI benchmark/compare.php PR-comment formatter, not shipped analyzer/viewer/API behavior. This Rust package does not ship that PHP benchmark job or emit benchmark PR comments.",
+    "evidence": "tests/Unit/BenchmarkComparisonTest.php:3-8; benchmark/compare.php"
+  },
+  {
+    "file": "tests/Unit/BenchmarkCorpusFacadesTest.php",
+    "case": "generates an ordinary facade and one whose own file never mentions Facade",
+    "status": "not-applicable",
+    "reason": "Tests PHP benchmark/generate-corpus.php output and PhpFileParser parse-count optimization for class inheritance from Illuminate Facade; Rust has neither that generated PHP corpus nor inherited Facade classes. Real Rust facade/helper resolution is covered by the analyzer tests.",
+    "evidence": "tests/Unit/BenchmarkCorpusFacadesTest.php:30-99"
+  },
+  {
+    "file": "tests/Unit/DatabaseGraphStoreTest.php",
+    "case": "drops the rows the scan no longer wrote",
+    "status": "excluded-by-user",
+    "reason": "User explicitly chose static JSON graph snapshots and requested avoiding an application database for graph storage. SQL row-pruning/schema behavior belongs only to the optional upstream database graph-store backend; JSON replacement/pruning contracts are covered by FileGraphStore translations.",
+    "evidence": "tests/Unit/DatabaseGraphStoreTest.php; user instruction: db-backed graph storage ... fine with static files ... prefer not touching the db"
+  },
+  {
+    "file": "tests/Unit/DatabaseGraphStoreTest.php",
+    "case": "keeps the manifest when the keep list is empty",
+    "status": "excluded-by-user",
+    "reason": "User explicitly chose static JSON graph snapshots and requested avoiding an application database for graph storage. SQL row-pruning/schema behavior belongs only to the optional upstream database graph-store backend; JSON replacement/pruning contracts are covered by FileGraphStore translations.",
+    "evidence": "tests/Unit/DatabaseGraphStoreTest.php; user instruction: db-backed graph storage ... fine with static files ... prefer not touching the db"
+  },
+  {
+    "file": "tests/Unit/DatabaseGraphStoreTest.php",
+    "case": "keeps every row the scan wrote",
+    "status": "excluded-by-user",
+    "reason": "User explicitly chose static JSON graph snapshots and requested avoiding an application database for graph storage. SQL row-pruning/schema behavior belongs only to the optional upstream database graph-store backend; JSON replacement/pruning contracts are covered by FileGraphStore translations.",
+    "evidence": "tests/Unit/DatabaseGraphStoreTest.php; user instruction: db-backed graph storage ... fine with static files ... prefer not touching the db"
+  },
+  {
+    "file": "tests/Unit/DatabaseGraphStoreTest.php",
+    "case": "is a no-op before the table exists",
+    "status": "excluded-by-user",
+    "reason": "User explicitly chose static JSON graph snapshots and requested avoiding an application database for graph storage. SQL row-pruning/schema behavior belongs only to the optional upstream database graph-store backend; JSON replacement/pruning contracts are covered by FileGraphStore translations.",
+    "evidence": "tests/Unit/DatabaseGraphStoreTest.php; user instruction: db-backed graph storage ... fine with static files ... prefer not touching the db"
+  },
+  {
+    "file": "tests/Unit/MemoryExhaustionNoticeTest.php",
+    "case": "explains a memory-exhaustion fatal and names the setting that fixes it",
+    "status": "not-applicable",
+    "reason": "Tests PHP E_ERROR/E_WARNING shutdown handling, ini memory_limit size parsing and --memory-limit/config/laravel-brain.php advice. Rust has no PHP memory_limit or PHP shutdown error registry; offering these commands in Rust would be false advice.",
+    "evidence": "tests/Unit/MemoryExhaustionNoticeTest.php; src/Commands/MemoryExhaustionNotice.php"
+  },
+  {
+    "file": "tests/Unit/MemoryExhaustionNoticeTest.php",
+    "case": "suggests double what did not fit, so the advice is a command rather than a guess",
+    "status": "not-applicable",
+    "reason": "Tests PHP E_ERROR/E_WARNING shutdown handling, ini memory_limit size parsing and --memory-limit/config/laravel-brain.php advice. Rust has no PHP memory_limit or PHP shutdown error registry; offering these commands in Rust would be false advice.",
+    "evidence": "tests/Unit/MemoryExhaustionNoticeTest.php; src/Commands/MemoryExhaustionNotice.php"
+  },
+  {
+    "file": "tests/Unit/MemoryExhaustionNoticeTest.php",
+    "case": "keeps the unit it was given when doubling",
+    "status": "not-applicable",
+    "reason": "Tests PHP E_ERROR/E_WARNING shutdown handling, ini memory_limit size parsing and --memory-limit/config/laravel-brain.php advice. Rust has no PHP memory_limit or PHP shutdown error registry; offering these commands in Rust would be false advice.",
+    "evidence": "tests/Unit/MemoryExhaustionNoticeTest.php; src/Commands/MemoryExhaustionNotice.php"
+  },
+  {
+    "file": "tests/Unit/MemoryExhaustionNoticeTest.php",
+    "case": "falls back to a concrete suggestion when the limit is not a size",
+    "status": "not-applicable",
+    "reason": "Tests PHP E_ERROR/E_WARNING shutdown handling, ini memory_limit size parsing and --memory-limit/config/laravel-brain.php advice. Rust has no PHP memory_limit or PHP shutdown error registry; offering these commands in Rust would be false advice.",
+    "evidence": "tests/Unit/MemoryExhaustionNoticeTest.php; src/Commands/MemoryExhaustionNotice.php"
+  },
+  {
+    "file": "tests/Unit/MemoryExhaustionNoticeTest.php",
+    "case": "says nothing when the process ended normally",
+    "status": "not-applicable",
+    "reason": "Tests PHP E_ERROR/E_WARNING shutdown handling, ini memory_limit size parsing and --memory-limit/config/laravel-brain.php advice. Rust has no PHP memory_limit or PHP shutdown error registry; offering these commands in Rust would be false advice.",
+    "evidence": "tests/Unit/MemoryExhaustionNoticeTest.php; src/Commands/MemoryExhaustionNotice.php"
+  },
+  {
+    "file": "tests/Unit/MemoryExhaustionNoticeTest.php",
+    "case": "says nothing for a fatal it cannot explain",
+    "status": "not-applicable",
+    "reason": "Tests PHP E_ERROR/E_WARNING shutdown handling, ini memory_limit size parsing and --memory-limit/config/laravel-brain.php advice. Rust has no PHP memory_limit or PHP shutdown error registry; offering these commands in Rust would be false advice.",
+    "evidence": "tests/Unit/MemoryExhaustionNoticeTest.php; src/Commands/MemoryExhaustionNotice.php"
+  },
+  {
+    "file": "tests/Unit/MemoryExhaustionNoticeTest.php",
+    "case": "says nothing for a warning that merely mentions memory",
+    "status": "not-applicable",
+    "reason": "Tests PHP E_ERROR/E_WARNING shutdown handling, ini memory_limit size parsing and --memory-limit/config/laravel-brain.php advice. Rust has no PHP memory_limit or PHP shutdown error registry; offering these commands in Rust would be false advice.",
+    "evidence": "tests/Unit/MemoryExhaustionNoticeTest.php; src/Commands/MemoryExhaustionNotice.php"
+  },
+  {
+    "file": "tests/Unit/ProjectAnalyzerGcTest.php",
+    "case": "gives the cycle collector back to the caller it borrowed it from",
+    "status": "not-applicable",
+    "reason": "Assertions inspect PHP process-global gc_enabled() restoration after gc_disable(). Rust owns allocations through RAII and has no tracing cycle collector or caller-owned PHP GC setting to borrow; success/failure cannot change such a setting.",
+    "evidence": "tests/Unit/ProjectAnalyzerGcTest.php:10-14,50-82"
+  },
+  {
+    "file": "tests/Unit/ProjectAnalyzerGcTest.php",
+    "case": "gives it back even when the analysis throws",
+    "status": "not-applicable",
+    "reason": "Assertions inspect PHP process-global gc_enabled() restoration after gc_disable(). Rust owns allocations through RAII and has no tracing cycle collector or caller-owned PHP GC setting to borrow; success/failure cannot change such a setting.",
+    "evidence": "tests/Unit/ProjectAnalyzerGcTest.php:10-14,50-82"
+  },
+  {
+    "file": "tests/Unit/ProjectAnalyzerGcTest.php",
+    "case": "leaves it off for a caller that had already turned it off",
+    "status": "not-applicable",
+    "reason": "Assertions inspect PHP process-global gc_enabled() restoration after gc_disable(). Rust owns allocations through RAII and has no tracing cycle collector or caller-owned PHP GC setting to borrow; success/failure cannot change such a setting.",
+    "evidence": "tests/Unit/ProjectAnalyzerGcTest.php:10-14,50-82"
+  },
+  {
+    "file": "tests/Unit/DiagnosticStreamTest.php",
+    "case": "falls back to the given output when there is no separate error stream",
+    "status": "not-applicable",
+    "reason": "Tests Symfony BufferedOutput without getErrorOutput; Rust CLI always receives independent OS stdout/stderr handles and does not accept a Symfony output object. CLI artifact/error stream separation is tested through the binary.",
+    "evidence": "tests/Unit/DiagnosticStreamTest.php:18-26"
+  },
+  {
+    "file": "tests/Unit/FindMethodNodeInChainTest.php",
+    "case": "walks the inheritance chain of a class that opens with declare(strict_types=1)",
+    "status": "not-applicable",
+    "reason": "Tests PHP declare(strict_types=1) before Namespace_ and PSR-4 class-parent traversal. Rust has no declare statement or class inheritance; Rust trait/default method dispatch is tested separately, not falsely labeled a PHP inherited-controller test.",
+    "evidence": "tests/Unit/FindMethodNodeInChainTest.php:33-58"
+  },
+  {
+    "file": "tests/Unit/GraphBuilderTest.php",
+    "case": "exposes parent controller nodes and extends edges for inherited actions",
+    "status": "not-applicable",
+    "reason": "Requires a PHP abstract parent controller, controller-extends edge and inherited class action. Rust structs do not inherit; inventing a parent controller would misrepresent the Rust codebase. Trait implementation/default dispatch is separately tested.",
+    "evidence": "tests/Unit/GraphBuilderTest.php:76-109"
+  },
+  {
+    "file": "tests/Unit/GraphSplitterTest.php",
+    "case": "carries the missing-alias verdict onto the ERD node",
+    "status": "not-applicable",
+    "reason": "This case constructs a PHP ModelDefinition with an enforced global morph map but no alias. Laravel Rust 0.2 derives a morph name for every #[model] and uses a relation-specific #[morph] enum/MorphType<E>; Variant<N> and MorphType::parse constrain permitted targets. No mutable global enforced map or missing-alias verdict exists. Explicit alias and always-false missing flag are tested in the applicable ERD case.",
+    "evidence": "laravel-rust-database-0.2.0/src/model/morph.rs:28-67 (enum map, Variant requirement, MorphType parse); Laravel Rust #[model(morph=...)] defaults snake_case; upstream tests/Unit/GraphSplitterTest.php:213-224"
+  },
+  {
+    "file": "tests/Unit/FacadeAnalyzerTest.php",
+    "case": "discovers a facade via multi-level inheritance (class \u2192 abstract parent \u2192 Facade)",
+    "status": "not-applicable",
+    "reason": "PHP facade class/abstract-parent inheritance is not a Rust language construct; ordinary Rust wrappers have direct typed calls, tested by rust_static_facade_wrappers_retain_actual_call_chain.",
+    "evidence": "tests/Unit/FacadeAnalyzerTest.php:10; laravel-rust-0.2.0/src/lib.rs:85-125 exports typed facade-function modules; laravel-rust-core-0.2.0/src/container/bindings.rs:47-92 uses TypeId (no magic Facade/getFacadeAccessor registry)."
+  },
+  {
+    "file": "tests/Unit/FacadeAnalyzerTest.php",
+    "case": "does not register abstract intermediate facade classes",
+    "status": "not-applicable",
+    "reason": "PHP facade class/abstract-parent inheritance is not a Rust language construct; ordinary Rust wrappers have direct typed calls, tested by rust_static_facade_wrappers_retain_actual_call_chain.",
+    "evidence": "tests/Unit/FacadeAnalyzerTest.php:23; laravel-rust-0.2.0/src/lib.rs:85-125 exports typed facade-function modules; laravel-rust-core-0.2.0/src/container/bindings.rs:47-92 uses TypeId (no magic Facade/getFacadeAccessor registry)."
+  },
+  {
+    "file": "tests/Unit/FacadeAnalyzerTest.php",
+    "case": "discovers a facade that returns a string key accessor",
+    "status": "not-applicable",
+    "reason": "PHP string-key getFacadeAccessor/container binding contract has no Rust equivalent: Laravel Rust container registrations and resolution use generic T and TypeId::of::<T>(), not string keys.",
+    "evidence": "tests/Unit/FacadeAnalyzerTest.php:32; laravel-rust-0.2.0/src/lib.rs:85-125 exports typed facade-function modules; laravel-rust-core-0.2.0/src/container/bindings.rs:47-92 uses TypeId (no magic Facade/getFacadeAccessor registry)."
+  },
+  {
+    "file": "tests/Unit/FacadeAnalyzerTest.php",
+    "case": "resolves string-key accessor via container binding registry",
+    "status": "not-applicable",
+    "reason": "PHP string-key getFacadeAccessor/container binding contract has no Rust equivalent: Laravel Rust container registrations and resolution use generic T and TypeId::of::<T>(), not string keys.",
+    "evidence": "tests/Unit/FacadeAnalyzerTest.php:42; laravel-rust-0.2.0/src/lib.rs:85-125 exports typed facade-function modules; laravel-rust-core-0.2.0/src/container/bindings.rs:47-92 uses TypeId (no magic Facade/getFacadeAccessor registry)."
+  },
+  {
+    "file": "tests/Unit/FacadeAnalyzerTest.php",
+    "case": "returns an empty registry for a project without an app/ directory",
+    "status": "not-applicable",
+    "reason": "This assertion is about PHP facade class registry discovery under Composer/app source paths. Native Cargo local package discovery is covered by ComposerPsr4Map adaptations; Rust exposes ordinary module functions, not FacadeRegistry entries.",
+    "evidence": "tests/Unit/FacadeAnalyzerTest.php:59; laravel-rust-0.2.0/src/lib.rs:85-125 exports typed facade-function modules; laravel-rust-core-0.2.0/src/container/bindings.rs:47-92 uses TypeId (no magic Facade/getFacadeAccessor registry)."
+  },
+  {
+    "file": "tests/Unit/FacadeAnalyzerTest.php",
+    "case": "resolveWith does not overwrite an already-resolved concreteFqcn",
+    "status": "not-applicable",
+    "reason": "PHP getFacadeAccessor() and FacadeRegistry resolveWith operate on inherited magic Facade classes, absent from Laravel Rust 0.2.",
+    "evidence": "tests/Unit/FacadeAnalyzerTest.php:70; laravel-rust-0.2.0/src/lib.rs:85-125 exports typed facade-function modules; laravel-rust-core-0.2.0/src/container/bindings.rs:47-92 uses TypeId (no magic Facade/getFacadeAccessor registry)."
+  },
+  {
+    "file": "tests/Unit/FacadeAnalyzerTest.php",
+    "case": "discovers a facade whose files open with declare(strict_types=1)",
+    "status": "not-applicable",
+    "reason": "This assertion exercises PHP declare(strict_types=1)/case-insensitive EXTENDS syntax in facade AST parsing; neither syntax is valid Rust.",
+    "evidence": "tests/Unit/FacadeAnalyzerTest.php:88; laravel-rust-0.2.0/src/lib.rs:85-125 exports typed facade-function modules; laravel-rust-core-0.2.0/src/container/bindings.rs:47-92 uses TypeId (no magic Facade/getFacadeAccessor registry)."
+  },
+  {
+    "file": "tests/Unit/FacadeAnalyzerTest.php",
+    "case": "still discovers a facade whose source spells the keyword EXTENDS",
+    "status": "not-applicable",
+    "reason": "This assertion exercises PHP declare(strict_types=1)/case-insensitive EXTENDS syntax in facade AST parsing; neither syntax is valid Rust.",
+    "evidence": "tests/Unit/FacadeAnalyzerTest.php:102; laravel-rust-0.2.0/src/lib.rs:85-125 exports typed facade-function modules; laravel-rust-core-0.2.0/src/container/bindings.rs:47-92 uses TypeId (no magic Facade/getFacadeAccessor registry)."
+  },
+  {
+    "file": "tests/Unit/FacadeAnalyzerTest.php",
+    "case": "discovers a facade whose own file never mentions Facade",
+    "status": "not-applicable",
+    "reason": "PHP getFacadeAccessor() and FacadeRegistry resolveWith operate on inherited magic Facade classes, absent from Laravel Rust 0.2.",
+    "evidence": "tests/Unit/FacadeAnalyzerTest.php:133; laravel-rust-0.2.0/src/lib.rs:85-125 exports typed facade-function modules; laravel-rust-core-0.2.0/src/container/bindings.rs:47-92 uses TypeId (no magic Facade/getFacadeAccessor registry)."
+  },
+  {
+    "file": "tests/Unit/FacadeAnalyzerTest.php",
+    "case": "finds nothing in a packaged application while the default app/ path is used",
+    "status": "not-applicable",
+    "reason": "This assertion is about PHP facade class registry discovery under Composer/app source paths. Native Cargo local package discovery is covered by ComposerPsr4Map adaptations; Rust exposes ordinary module functions, not FacadeRegistry entries.",
+    "evidence": "tests/Unit/FacadeAnalyzerTest.php:185; laravel-rust-0.2.0/src/lib.rs:85-125 exports typed facade-function modules; laravel-rust-core-0.2.0/src/container/bindings.rs:47-92 uses TypeId (no magic Facade/getFacadeAccessor registry)."
+  },
+  {
+    "file": "tests/Unit/FacadeAnalyzerTest.php",
+    "case": "discovers facades that live in packages",
+    "status": "not-applicable",
+    "reason": "This assertion is about PHP facade class registry discovery under Composer/app source paths. Native Cargo local package discovery is covered by ComposerPsr4Map adaptations; Rust exposes ordinary module functions, not FacadeRegistry entries.",
+    "evidence": "tests/Unit/FacadeAnalyzerTest.php:191; laravel-rust-0.2.0/src/lib.rs:85-125 exports typed facade-function modules; laravel-rust-core-0.2.0/src/container/bindings.rs:47-92 uses TypeId (no magic Facade/getFacadeAccessor registry)."
+  },
+  {
+    "file": "tests/Unit/FacadeAnalyzerTest.php",
+    "case": "follows a facade parent chain that crosses package boundaries",
+    "status": "not-applicable",
+    "reason": "PHP facade class/abstract-parent inheritance is not a Rust language construct; ordinary Rust wrappers have direct typed calls, tested by rust_static_facade_wrappers_retain_actual_call_chain.",
+    "evidence": "tests/Unit/FacadeAnalyzerTest.php:200; laravel-rust-0.2.0/src/lib.rs:85-125 exports typed facade-function modules; laravel-rust-core-0.2.0/src/container/bindings.rs:47-92 uses TypeId (no magic Facade/getFacadeAccessor registry)."
+  },
+  {
+    "file": "tests/Unit/FacadeAnalyzerTest.php",
+    "case": "does not register the abstract base facade of a packaged application",
+    "status": "not-applicable",
+    "reason": "PHP facade class/abstract-parent inheritance is not a Rust language construct; ordinary Rust wrappers have direct typed calls, tested by rust_static_facade_wrappers_retain_actual_call_chain.",
+    "evidence": "tests/Unit/FacadeAnalyzerTest.php:210; laravel-rust-0.2.0/src/lib.rs:85-125 exports typed facade-function modules; laravel-rust-core-0.2.0/src/container/bindings.rs:47-92 uses TypeId (no magic Facade/getFacadeAccessor registry)."
+  },
+  {
+    "file": "tests/Unit/FacadeAnalyzerTest.php",
+    "case": "still discovers app/ facades when app is among the configured paths",
+    "status": "not-applicable",
+    "reason": "This assertion is about PHP facade class registry discovery under Composer/app source paths. Native Cargo local package discovery is covered by ComposerPsr4Map adaptations; Rust exposes ordinary module functions, not FacadeRegistry entries.",
+    "evidence": "tests/Unit/FacadeAnalyzerTest.php:216; laravel-rust-0.2.0/src/lib.rs:85-125 exports typed facade-function modules; laravel-rust-core-0.2.0/src/container/bindings.rs:47-92 uses TypeId (no magic Facade/getFacadeAccessor registry)."
+  },
+  {
+    "file": "tests/Unit/FacadeAnalyzerTest.php",
+    "case": "resolves a string-key accessor against bindings the analyzer actually produced",
+    "status": "not-applicable",
+    "reason": "PHP string-key getFacadeAccessor/container binding contract has no Rust equivalent: Laravel Rust container registrations and resolution use generic T and TypeId::of::<T>(), not string keys.",
+    "evidence": "tests/Unit/FacadeAnalyzerTest.php:224; laravel-rust-0.2.0/src/lib.rs:85-125 exports typed facade-function modules; laravel-rust-core-0.2.0/src/container/bindings.rs:47-92 uses TypeId (no magic Facade/getFacadeAccessor registry)."
+  },
+  {
+    "file": "tests/Unit/ResolveBladePathTest.php",
+    "case": "still resolves a hinted view when only one root holds it at all",
+    "status": "not-applicable",
+    "reason": "Upstream guesses an unregistered namespace when one configured root contains the view. Laravel Rust ViewFinder explicitly errors UnknownNamespace for unregistered hints, so copying that guess would produce a false file link. Registered namespace selection and missing namespaces are tested through native ViewConfig declarations.",
+    "evidence": "laravel-rust-http-0.2.0/src/view/finder.rs ViewError::UnknownNamespace and ViewFinder namespace lookup; upstream test uses nobody::reports.daily without any namespace registration."
+  },
+  {
+    "file": "tests/Unit/ComposerPsr4MapTest.php",
+    "case": "keeps the conventional nwidart module mapping",
+    "status": "not-applicable",
+    "reason": "The nwidart PHP module convention Modules/<Name>/app is a Composer namespace convention, not a Cargo module declaration. Rust modules are declared through Cargo dependencies and mod/#[path], and those paths are scanned; inventing namespace mappings for undeclared directories would be wrong.",
+    "evidence": "tests/Unit/ComposerPsr4MapTest.php; actual Cargo path-dependency tests cover registered package roots."
+  },
+  {
+    "file": "tests/Unit/GlobDirectoriesTest.php",
+    "case": "keeps every directory glob behind the one guarded helper",
+    "status": "not-applicable",
+    "reason": "This source-text architecture test forbids use of the optional PHP/libc GLOB_BRACE constant outside its availability guard. Rust portable glob_directories implements brace expansion without that constant or libc glob; wildcard/brace output contracts are tested on the public Rust helper.",
+    "evidence": "tests/Unit/GlobDirectoriesTest.php:59-88; src/graph/source_paths.rs glob_directories"
+  },
+  {
+    "file": "tests/Unit/PhpFileParserResolutionTest.php",
+    "case": "reports the reserved self keyword as unresolved for the caller to handle",
+    "status": "not-applicable",
+    "reason": "Tests PhpParser NameResolver leaving PHP self unresolved. Rust self is a module prefix and Self is a concrete impl owner; source resolution must honor those Rust meanings rather than intentionally returning PHP NameResolver metadata null. Existing Rust scoped self/Self call tests cover actual behavior.",
+    "evidence": "tests/Unit/PhpFileParserResolutionTest.php:65-68; src/extract/source.rs normalize_path and brain.rs Trace scoped owner resolution"
+  },
+  {
+    "file": "tests/Unit/PhpFileParserResolutionTest.php",
+    "case": "returns null for a Name whose AST never went through the parser",
+    "status": "not-applicable",
+    "reason": "Tests reading resolvedName attributes on a manually constructed nikic/php-parser Node\\Name object. syn has no mutable NameResolver attributes and Rust exposes scan/source graph APIs rather than accepting detached PHP AST objects; no such object state crosses the public Rust boundary.",
+    "evidence": "tests/Unit/PhpFileParserResolutionTest.php:79-84"
+  }
+]

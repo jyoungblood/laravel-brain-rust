@@ -1,0 +1,8 @@
+[
+  ["crate::models::comment::Comment", "post", "belongs_to", "crate::models::post::Post", "one", {}],
+  ["crate::models::comment::Comment", "user", "belongs_to", "crate::models::user::User", "one", {}],
+  ["crate::models::post::Post", "author", "belongs_to", "crate::models::user::User", "one", {"foreign_key":"author_email","owner_key":"email"}],
+  ["crate::models::post::Post", "comments", "has_many", "crate::models::comment::Comment", "many", {}],
+  ["crate::models::user::User", "featured_comment", "has_one", "crate::models::comment::Comment", "zero_or_one", {}],
+  ["crate::models::user::User", "posts", "has_many", "crate::models::post::Post", "many", {"foreign_key":"author_email","local_key":"email"}]
+]

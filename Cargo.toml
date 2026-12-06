@@ -1,0 +1,52 @@
+[package]
+name = "laravel-brain"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.99"
+description = "Laravel Brain's interactive architecture viewer with a Rust source-code analyzer"
+license = "MIT"
+readme = "README.md"
+repository = "https://github.com/jyoungblood/laravel-brain-rust"
+keywords = ["architecture", "static-analysis", "laravel", "visualization"]
+categories = ["development-tools", "command-line-utilities"]
+include = [
+    "/src/**", "/resources/assets/**", "/tests/**",
+    "/fixtures/lifecycle/src/**", "/fixtures/lifecycle/resources/**",
+    "/fixtures/lifecycle/Cargo.toml.in", "/fixtures/lifecycle/Cargo.lock",
+    "/fixtures/routes-models/src/**", "/fixtures/routes-models/Cargo.toml.in",
+    "/fixtures/routes-models/Cargo.lock",
+    "/Cargo.toml", "/Cargo.lock", "/build.rs", "/README.md", "/CONTRIBUTING.md", "/LICENSE", "/NOTICE",
+    "/docs/**",
+]
+
+[features]
+default = []
+laravel = ["dep:laravel-rust"]
+database = ["dep:sqlx"]
+
+[dependencies]
+sqlx = { version = "0.9.1", default-features = false, features = ["runtime-tokio", "tls-rustls", "any", "sqlite", "mysql", "postgres"], optional = true }
+laravel-rust = { version = "=0.2.0", default-features = false, optional = true }
+syn = { version = "2.0.119", features = ["full", "visit", "visit-mut", "extra-traits"] }
+proc-macro2 = { version = "1.0.107", features = ["span-locations"] }
+quote = "1.0.47"
+pluralizer = "0.6.0"
+serde = { version = "1.0.229", features = ["derive"] }
+serde_json = "1.0.154"
+toml = "1.1.8"
+sha2 = "0.10.9"
+tempfile = "3.27.0"
+axum = "0.8.9"
+tokio = { version = "1.54.1", features = ["full"] }
+clap = { version = "4.6.10", features = ["derive"] }
+reqwest = { version = "0.13.5", features = ["json"] }
+serde_urlencoded = "0.7.1"
+time = { version = "0.3", features = ["formatting"] }
+
+[build-dependencies]
+sha2 = "0.10.9"
+
+[dev-dependencies]
+tower = { version = "0.5", features = ["util"] }
+http-body-util = "0.1"
+

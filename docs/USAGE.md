@@ -1,0 +1,92 @@
+# Using Rust Brain
+
+## Scan and serve
+
+Install from this checkout while the crate is unpublished:
+
+```sh
+cargo install --path . --locked
+laravel-brain serve --project /absolute/path/to/rust-app --watch
+```
+
+Open <http://127.0.0.1:5175/_laravel-brain/>. Select a package directory containing `Cargo.toml`; virtual workspace roots are not supported. Laravel Rust 0.2.0 is the tested framework version. Plain Rust declarations and calls can also be inspected, but framework adapters drive route and model discovery.
+
+The scanner reads source without compiling or running the target. It does not load `.env`, run build scripts, or execute procedural macros. Runtime-selected values and unavailable macro expansions remain uncertain in the graph.
+
+Snapshots default to `.brain/snapshot.json` under the **current working directory**, independently of `--project`. Use an explicit `--store` when working with several projects. Snapshots contain source text; keep them in local development storage.
+
+Unchanged scans reuse the snapshot. Compatible edits reuse function analysis, with a full rebuild when structural inputs or call edges change. Add `--full` to bypass the cache. [Incremental scanning](INCREMENTAL-AND-UPSTREAM.md) explains the boundary.
+
+## Commands
+
+```sh
+laravel-brain scan --project /path/to/app --output graph.json
+laravel-brain scan --project /path/to/app --watch --interval 3
+laravel-brain export-context --project /path/to/app --route /api/orders --budget 6000
+laravel-brain export-context --project /path/to/app --node 'fn::crate::services::load' --format json
+laravel-brain generate-rules --project /path/to/app --dry-run
+laravel-brain generate-rules --project /path/to/app --target claude
+laravel-brain mcp --project /path/to/app
+```
+
+Context export, rule generation and MCP read the stored scan; pass the same `--store` as the scan command. Existing rules are preserved unless `--force` is explicit. `generate-rules --dry-run` lists the eight output targets. The `brain:scan`, `brain:export-context` and `brain:generate-rules` aliases are available.
+
+MCP supports stdio JSON lines and stateless HTTP at `/_laravel-brain/mcp` on the viewer server. Configure the executable as `laravel-brain` with arguments `mcp --project /path/to/app --store /absolute/path/to/snapshot.json`. Its ten tools use the viewer's graph. No model or API key is needed.
+
+## Laravel Rust integration
+
+```toml
+[dependencies]
+laravel-brain = { path = "../brain-rust", features = ["laravel"] }
+```
+
+Register the provider in the application's provider list:
+
+```rust,ignore
+let brain = laravel_brain::laravel::BrainServiceProvider::new(
+    "/absolute/path/to/app",
+    "/absolute/path/to/app/.brain/snapshot.json",
+    "127.0.0.1:8000", // browser Host, including port
+)?;
+// Inside Application::configure()'s builder chain:
+.with_providers(move |providers| {
+    providers.add(brain);
+})
+```
+
+The provider serves `/_laravel-brain/` in debug builds and registers no routes in release builds. Register it only in development. The standalone viewer works without modifying the target app.
+
+For HTTPS development, call `.with_https()` on the provider. Direct Axum integrations set `BrainState.scheme` to `https`. Viewer POSTs require a matching Origin or Referer; command-line HTTP callers must supply it too. MCP clients may omit Origin, but a supplied Origin must match the configured scheme, host and port.
+
+The stress panel sends real requests. Its Base URL must point to a disposable target app, not the standalone viewer. Native installation uses the app's origin by default.
+
+## Database metadata
+
+Source scans do not connect to databases. Add a catalogue explicitly:
+
+```sh
+cargo install --path . --locked --features database
+# Set BRAIN_DATABASE_URL to a metadata/read-only connection.
+laravel-brain catalogue --output catalogue.json
+laravel-brain serve --project /path/to/app --catalogue catalogue.json
+```
+
+Catalogues contain columns, indexes and foreign keys. SQLite row counts remain unknown; MySQL/PostgreSQL statistics are estimates. The catalogue scanner never reads `.env` or selects application rows. Graph snapshots remain JSON files. [Verification](VERIFICATION.md) distinguishes routine SQLite checks from optional server checks.
+
+## Source-analysis configuration
+
+Disable cache-operation extraction in the scanned package's Cargo manifest:
+
+```toml
+[package.metadata.laravel-brain.cache-operations]
+enabled = false
+```
+
+Import an existing SARIF, Semgrep, cargo-audit or generic findings report:
+
+```toml
+[package.metadata.laravel-brain]
+security-reports = [".brain/security.json"]
+```
+
+Reports must remain inside the scanned package. A rescan fingerprints and rereads them. Invalid reports and failed scanner reports reject the refresh and retain the previous snapshot. Rust Brain imports reports; it does not execute an external scanner. See [supported analysis and configuration](HARDENING.md).

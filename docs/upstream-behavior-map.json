@@ -1,0 +1,3592 @@
+{
+  "baseline": "07df09a40269db5bdac7ec242141bb825eae4e51",
+  "scope": "Selected behavioral invariants translated to Rust APIs and fixtures; not all PHP tests, not identical language-specific output.",
+  "cases": [
+    {
+      "upstream_file": "tests/Unit/IncrementalAnalyzerTest.php",
+      "upstream_case": "does a full build first, then an incremental body-edit rebuild identical to a full rebuild",
+      "rust_test": "incremental::body_edit_reuses_unchanged_functions_and_matches_a_clean_rebuild"
+    },
+    {
+      "upstream_file": "tests/Unit/IncrementalAnalyzerTest.php",
+      "upstream_case": "falls back to a full rebuild when the call graph changes, still identical to full",
+      "rust_test": "incremental::changed_call_target_with_same_edge_count_falls_back_without_stale_edges"
+    },
+    {
+      "upstream_file": "tests/Unit/IncrementalAnalyzerTest.php",
+      "upstream_case": "reports unchanged when nothing changed",
+      "rust_test": "incremental::unchanged_input_skips_analysis_and_engine_mismatch_rebuilds"
+    },
+    {
+      "upstream_file": "tests/Unit/IncrementalMergeTest.php",
+      "upstream_case": "reconstructs correctly for a method-body edit that changes only the caller node data",
+      "rust_test": "incremental::body_edit_reuses_unchanged_functions_and_matches_a_clean_rebuild"
+    },
+    {
+      "upstream_file": "tests/Unit/IncrementalMergeTest.php",
+      "upstream_case": "keeps the node order a full rebuild would produce, not just the same nodes",
+      "rust_test": "incremental::body_edit_reuses_unchanged_functions_and_matches_a_clean_rebuild"
+    },
+    {
+      "upstream_file": "tests/Unit/ScopedRebuildTest.php",
+      "upstream_case": "reproduces a full build when the edit left the call graph alone",
+      "rust_test": "incremental::body_edit_reuses_unchanged_functions_and_matches_a_clean_rebuild"
+    },
+    {
+      "upstream_file": "tests/Unit/ScopedRebuildTest.php",
+      "upstream_case": "refuses an edit that moved a call",
+      "rust_test": "incremental::changed_call_target_with_same_edge_count_falls_back_without_stale_edges"
+    },
+    {
+      "upstream_file": "tests/Unit/BuildFingerprintTest.php",
+      "upstream_case": "captures content hashes for php files under the roots",
+      "rust_test": "incremental::content_hashes_detect_edits_with_unchanged_mtime_and_refresh_source_lines"
+    },
+    {
+      "upstream_file": "tests/Unit/BuildFingerprintTest.php",
+      "upstream_case": "detects added, modified and deleted files by content (not mtime)",
+      "rust_test": "incremental::additions_deletions_route_import_and_configuration_edits_match_clean_scans"
+    },
+    {
+      "upstream_file": "tests/Unit/BuildFingerprintTest.php",
+      "upstream_case": "reports no changes for an identical tree",
+      "rust_test": "incremental::unchanged_input_skips_analysis_and_engine_mismatch_rebuilds"
+    },
+    {
+      "upstream_file": "tests/Unit/ContextExporterSourceTest.php",
+      "upstream_case": "includes the source of the file a node names",
+      "rust_test": "upstream_behavior::context_emits_each_file_once_and_does_not_read_missing_files"
+    },
+    {
+      "upstream_file": "tests/Unit/ContextExporterSourceTest.php",
+      "upstream_case": "reads nothing for a node whose file is missing",
+      "rust_test": "upstream_behavior::context_emits_each_file_once_and_does_not_read_missing_files"
+    },
+    {
+      "upstream_file": "tests/Unit/ContextExporterSourceTest.php",
+      "upstream_case": "does not let the dependency list eat the whole budget",
+      "rust_test": "upstream_behavior::context_preserves_focal_source_and_bounds_packages_with_explicit_omissions"
+    },
+    {
+      "upstream_file": "tests/Unit/ContextExporterSourceTest.php",
+      "upstream_case": "says how many packages it left out rather than implying the list is whole",
+      "rust_test": "upstream_behavior::context_preserves_focal_source_and_bounds_packages_with_explicit_omissions"
+    },
+    {
+      "upstream_file": "tests/Unit/ContextExporterSourceTest.php",
+      "upstream_case": "keeps the export inside the budget it was given",
+      "rust_test": "upstream_behavior::context_preserves_focal_source_and_bounds_packages_with_explicit_omissions"
+    },
+    {
+      "upstream_file": "tests/Unit/ContextExporterSourceTest.php",
+      "upstream_case": "keeps the frontend table from being crowded out by the backend one",
+      "rust_test": "upstream_behavior::context_preserves_focal_source_and_bounds_packages_with_explicit_omissions"
+    },
+    {
+      "upstream_file": "tests/Unit/ContextExporterSourceTest.php",
+      "upstream_case": "emits a file once however many nodes name it",
+      "rust_test": "upstream_behavior::context_emits_each_file_once_and_does_not_read_missing_files"
+    },
+    {
+      "upstream_file": "tests/Unit/GraphBuilderTest.php",
+      "upstream_case": "assigns content-addressed edge ids that are stable across rebuilds (graph format v2)",
+      "rust_test": "upstream_behavior::edge_ids_are_stable_and_subgraphs_preserve_full_graph_order"
+    },
+    {
+      "upstream_file": "tests/Unit/GraphSplitterTest.php",
+      "upstream_case": "emits a subgraph in the full graph's node and edge order",
+      "rust_test": "upstream_behavior::edge_ids_are_stable_and_subgraphs_preserve_full_graph_order"
+    },
+    {
+      "upstream_file": "tests/Unit/EnsureRequestIsSameOriginTest.php",
+      "upstream_case": "passes a same-origin request carrying a matching Origin header",
+      "rust_test": "upstream_boundaries::matching_origin_reaches_handler"
+    },
+    {
+      "upstream_file": "tests/Unit/EnsureRequestIsSameOriginTest.php",
+      "upstream_case": "passes a same-origin request when only Referer is present",
+      "rust_test": "upstream_boundaries::matching_referer_reaches_handler"
+    },
+    {
+      "upstream_file": "tests/Unit/EnsureRequestIsSameOriginTest.php",
+      "upstream_case": "prefers Origin over Referer when both are present",
+      "rust_test": "upstream_boundaries::origin_takes_precedence_over_referer"
+    },
+    {
+      "upstream_file": "tests/Unit/EnsureRequestIsSameOriginTest.php",
+      "upstream_case": "blocks a cross-site Origin \u2014 the forged <form> POST this exists to stop",
+      "rust_test": "upstream_boundaries::cross_site_origin_is_rejected"
+    },
+    {
+      "upstream_file": "tests/Unit/EnsureRequestIsSameOriginTest.php",
+      "upstream_case": "blocks a request with neither Origin nor Referer",
+      "rust_test": "upstream_boundaries::missing_origin_and_referer_is_rejected"
+    },
+    {
+      "upstream_file": "tests/Unit/EnsureRequestIsSameOriginTest.php",
+      "upstream_case": "blocks a matching host on a different scheme or port",
+      "rust_test": "upstream_boundaries::different_scheme_or_port_is_rejected"
+    },
+    {
+      "upstream_file": "tests/Unit/EnsureRequestIsSameOriginTest.php",
+      "upstream_case": "blocks a garbage Origin header that fails to parse",
+      "rust_test": "upstream_boundaries::malformed_origin_is_rejected"
+    },
+    {
+      "upstream_file": "tests/Unit/BrainControllerSourcePathTest.php",
+      "upstream_case": "accepts a file inside the project root",
+      "rust_test": "upstream_boundaries::source_inside_root_is_accepted"
+    },
+    {
+      "upstream_file": "tests/Unit/BrainControllerSourcePathTest.php",
+      "upstream_case": "accepts the file when the root is given without realpath already applied",
+      "rust_test": "upstream_boundaries::source_root_is_normalized"
+    },
+    {
+      "upstream_file": "tests/Unit/BrainControllerSourcePathTest.php",
+      "upstream_case": "rejects a file outside the project root, even one that happens to share its prefix",
+      "rust_test": "upstream_boundaries::source_prefix_is_not_a_directory_boundary"
+    },
+    {
+      "upstream_file": "tests/Unit/BrainControllerSourcePathTest.php",
+      "upstream_case": "rejects a path when the project root itself does not resolve",
+      "rust_test": "upstream_boundaries::source_missing_root_is_rejected"
+    },
+    {
+      "upstream_file": "tests/Unit/BrainControllerSourcePathTest.php",
+      "upstream_case": "rejects the project root path itself, which is not \"a file within\" the root",
+      "rust_test": "upstream_boundaries::source_root_itself_is_rejected"
+    },
+    {
+      "upstream_file": "tests/Unit/ContainerBindingAnalyzerTest.php",
+      "upstream_case": "extracts singleton bindings from fixture AppServiceProvider",
+      "rust_test": "upstream_container::provider_singleton_identifies_contract_implementation_owner"
+    },
+    {
+      "upstream_file": "tests/Unit/ContainerBindingAnalyzerTest.php",
+      "upstream_case": "extracts bindings from a provider that opens with declare(strict_types=1)",
+      "rust_test": "upstream_container::crate_attributes_do_not_hide_provider_bindings",
+      "adaptation": "Rust crate-level lint attributes occupy the source preamble; all Rust declarations are typed."
+    },
+    {
+      "upstream_file": "tests/Unit/ContainerBindingAnalyzerTest.php",
+      "upstream_case": "finds nothing in a packaged application while the default app/Providers path is used",
+      "rust_test": "upstream_container::unlinked_provider_is_not_discovered",
+      "adaptation": "Rust scans the Cargo module graph; an unlinked package directory is not an application module."
+    },
+    {
+      "upstream_file": "tests/Unit/ContainerBindingAnalyzerTest.php",
+      "upstream_case": "reads bindings from providers that live in packages",
+      "rust_test": "upstream_container::linked_package_provider_is_discovered",
+      "adaptation": "#[path] is Rust's explicit source-root mapping; provider trait hooks are eager in Laravel Rust0.2."
+    },
+    {
+      "upstream_file": "tests/Unit/ServiceProviderAnalyzerTest.php",
+      "upstream_case": "reads providers that live in packages",
+      "rust_test": "upstream_container::linked_package_provider_is_discovered",
+      "adaptation": "#[path] is Rust's explicit source-root mapping; provider trait hooks are eager in Laravel Rust0.2."
+    },
+    {
+      "upstream_file": "tests/Unit/ContainerBindingAnalyzerTest.php",
+      "upstream_case": "reaches a provider nested more than one directory deep",
+      "rust_test": "upstream_container::deeply_nested_provider_is_discovered"
+    },
+    {
+      "upstream_file": "tests/Unit/ContainerBindingAnalyzerTest.php",
+      "upstream_case": "still reads app/Providers when it is among the configured paths",
+      "rust_test": "upstream_container::linked_package_does_not_hide_normal_provider",
+      "adaptation": "A normal module and an explicit #[path] module coexist in Cargo's source graph."
+    },
+    {
+      "upstream_file": "tests/Unit/ContainerBindingAnalyzerTest.php",
+      "upstream_case": "records a single-argument self-binding with the abstract as its own concrete",
+      "rust_test": "upstream_container::inferred_self_binding_keeps_concrete_identity",
+      "adaptation": "Rust singleton(factory) in the provider register hook replaces the PHP $singletons property; provider.bindingKeys must contain exactly the inferred concrete type. Rust has transient bind, not PHP scoped lifetime."
+    },
+    {
+      "upstream_file": "tests/Unit/ServiceProviderAnalyzerTest.php",
+      "upstream_case": "counts the single-argument singleton form as a registration",
+      "rust_test": "upstream_container::inferred_self_binding_keeps_concrete_identity",
+      "adaptation": "Rust singleton(factory) in the provider register hook replaces the PHP $singletons property; provider.bindingKeys must contain exactly the inferred concrete type. Rust has transient bind, not PHP scoped lifetime."
+    },
+    {
+      "upstream_file": "tests/Unit/ServiceProviderAnalyzerTest.php",
+      "upstream_case": "reads the $singletons property array as registrations",
+      "rust_test": "upstream_container::inferred_self_binding_keeps_concrete_identity",
+      "adaptation": "Rust singleton(factory) in the provider register hook replaces the PHP $singletons property; provider.bindingKeys must contain exactly the inferred concrete type. Rust has transient bind, not PHP scoped lifetime."
+    },
+    {
+      "upstream_file": "tests/Unit/ContainerBindingAnalyzerTest.php",
+      "upstream_case": "ignores bind-like calls whose receiver is not the container",
+      "rust_test": "upstream_container::unrelated_receiver_never_registers_container_types"
+    },
+    {
+      "upstream_file": "tests/Unit/ContainerBindingAnalyzerTest.php",
+      "upstream_case": "survives a first-class callable spelled like a registration",
+      "rust_test": "upstream_container::function_item_reference_is_not_a_registration",
+      "adaptation": "A Rust function-item reference is not an invocation; actual registration beside it still appears."
+    },
+    {
+      "upstream_file": "tests/Unit/UsageFinderTest.php",
+      "upstream_case": "collapses duplicate edges from the same caller into a single usage",
+      "rust_test": "upstream_contracts::usages_count_callers_instead_of_duplicate_edges"
+    },
+    {
+      "upstream_file": "tests/Unit/UsageFinderTest.php",
+      "upstream_case": "excludes self-loops from the usage count",
+      "rust_test": "upstream_contracts::usages_exclude_recursion"
+    },
+    {
+      "upstream_file": "tests/Unit/UsageFinderTest.php",
+      "upstream_case": "keeps fileless callers in separate groups instead of merging them",
+      "rust_test": "upstream_contracts::usages_keep_fileless_callers_separate_without_counting_fake_files"
+    },
+    {
+      "upstream_file": "tests/Unit/UsageFinderTest.php",
+      "upstream_case": "returns null for an unknown node id",
+      "rust_test": "upstream_contracts::usages_return_null_for_unknown_nodes"
+    },
+    {
+      "upstream_file": "tests/Unit/UsageFinderTest.php",
+      "upstream_case": "reports zero usages for a node nothing references",
+      "rust_test": "upstream_contracts::usages_report_zero_for_unreferenced_nodes"
+    },
+    {
+      "upstream_file": "tests/Unit/UsageFinderTest.php",
+      "upstream_case": "groups usages from two different callers by their distinct files",
+      "rust_test": "upstream_contracts::usages_group_distinct_files"
+    },
+    {
+      "upstream_file": "tests/Unit/UsageFinderTest.php",
+      "upstream_case": "finds usages of a shared node across multiple route subgraphs",
+      "rust_test": "upstream_contracts::usages_find_shared_callers_across_tabs"
+    },
+    {
+      "upstream_file": "tests/Unit/UsageFinderTest.php",
+      "upstream_case": "throws when no scan data is present",
+      "rust_test": "upstream_contracts::usages_fail_without_a_saved_scan"
+    },
+    {
+      "upstream_file": "tests/Unit/ContextExporterCacheTest.php",
+      "upstream_case": "tells an agent which operation kind a node performs and on which key",
+      "rust_test": "upstream_contracts::context_names_cache_effects_even_without_complexity_metrics"
+    },
+    {
+      "upstream_file": "tests/Unit/ContextExporterCacheTest.php",
+      "upstream_case": "carries the TTL, store and tags into the export",
+      "rust_test": "upstream_contracts::context_describes_cache_store_tags_and_ttl"
+    },
+    {
+      "upstream_file": "tests/Unit/ContextExporterCacheTest.php",
+      "upstream_case": "states a computed key rather than leaving it out",
+      "rust_test": "upstream_contracts::context_labels_computed_cache_keys"
+    },
+    {
+      "upstream_file": "tests/Unit/ContextExporterCacheTest.php",
+      "upstream_case": "omits the key for an operation that has none",
+      "rust_test": "upstream_contracts::context_omits_cache_key_for_flush"
+    },
+    {
+      "upstream_file": "tests/Unit/ContextExporterCacheTest.php",
+      "upstream_case": "leaves the section out entirely when nothing touches the cache",
+      "rust_test": "upstream_contracts::context_omits_empty_cache_section"
+    },
+    {
+      "upstream_file": "tests/Unit/GetRouteSecurityToolTest.php",
+      "upstream_case": "defaults exposure and risk level when a route has no security data",
+      "rust_test": "upstream_contracts::route_security_defaults_missing_metadata_without_claiming_public_access"
+    },
+    {
+      "upstream_file": "tests/Unit/GetRouteSecurityToolTest.php",
+      "upstream_case": "returns every route when no filter is given",
+      "rust_test": "upstream_contracts::route_security_returns_all_routes_without_filters"
+    },
+    {
+      "upstream_file": "tests/Unit/GetRouteSecurityToolTest.php",
+      "upstream_case": "filters by exposure",
+      "rust_test": "upstream_contracts::route_security_filters_exposure"
+    },
+    {
+      "upstream_file": "tests/Unit/GetRouteSecurityToolTest.php",
+      "upstream_case": "filters by risk level",
+      "rust_test": "upstream_contracts::route_security_filters_risk_and_preserves_issues"
+    },
+    {
+      "upstream_file": "tests/Unit/GetRouteSecurityToolTest.php",
+      "upstream_case": "filters by a uri substring",
+      "rust_test": "upstream_contracts::route_security_filters_uri_substrings"
+    },
+    {
+      "upstream_file": "tests/Unit/GetRouteSecurityToolTest.php",
+      "upstream_case": "combines filters with AND semantics",
+      "rust_test": "upstream_contracts::route_security_combines_filters_with_and"
+    },
+    {
+      "upstream_file": "tests/Unit/GetRouteSecurityToolTest.php",
+      "upstream_case": "ignores non-route nodes entirely",
+      "rust_test": "upstream_contracts::route_security_ignores_non_routes"
+    },
+    {
+      "upstream_file": "tests/Unit/GetRouteSecurityToolTest.php",
+      "upstream_case": "returns an empty list from an empty graph",
+      "rust_test": "upstream_contracts::route_security_handles_empty_graphs"
+    },
+    {
+      "upstream_file": "tests/Unit/GetRiskiestFilesToolTest.php",
+      "upstream_case": "returns the riskiestFiles entries from the manifest, up to the limit",
+      "rust_test": "upstream_contracts::riskiest_files_respects_limit"
+    },
+    {
+      "upstream_file": "tests/Unit/GetRiskiestFilesToolTest.php",
+      "upstream_case": "returns an empty list when the manifest has no riskiestFiles key",
+      "rust_test": "upstream_contracts::riskiest_files_handles_missing_metadata"
+    },
+    {
+      "upstream_file": "tests/Unit/GetRiskiestFilesToolTest.php",
+      "upstream_case": "returns an empty list when riskiestFiles is not an array",
+      "rust_test": "upstream_contracts::riskiest_files_handles_malformed_metadata"
+    },
+    {
+      "upstream_file": "tests/Unit/FileRiskRankerTest.php",
+      "upstream_case": "scores a file by its most complex method, not the sum or average",
+      "rust_test": "upstream_contracts::risk_uses_maximum_complexity_times_churn"
+    },
+    {
+      "upstream_file": "tests/Unit/FileRiskRankerTest.php",
+      "upstream_case": "stamps churn on every node in a file even when the file is excluded from the ranking",
+      "rust_test": "upstream_contracts::risk_preserves_churn_on_unranked_models",
+      "adaptation": "Rust obtains churn through a real disposable Git repository instead of injecting PHP churn records."
+    },
+    {
+      "upstream_file": "tests/Unit/FileRiskRankerTest.php",
+      "upstream_case": "does not stamp or rank a file with no churn data",
+      "rust_test": "upstream_contracts::risk_ignores_files_without_history"
+    },
+    {
+      "upstream_file": "tests/Unit/FileRiskRankerTest.php",
+      "upstream_case": "sorts descending by riskScore and truncates to the limit",
+      "rust_test": "upstream_contracts::risk_order_and_limit_match_original",
+      "adaptation": "Rust ranks through history::riskiest and applies the requested limit at its public MCP boundary."
+    },
+    {
+      "upstream_file": "tests/Unit/FlowExtractorTest.php",
+      "upstream_case": "surfaces an N+1 that was hidden inside a callback",
+      "rust_test": "upstream_flow::query_inside_callback_loop_is_flagged"
+    },
+    {
+      "upstream_file": "tests/Unit/FlowExtractorTest.php",
+      "upstream_case": "does not call a callback that merely contains a query an N+1",
+      "rust_test": "upstream_flow::callback_alone_is_not_a_loop"
+    },
+    {
+      "upstream_file": "tests/Unit/FlowExtractorTest.php",
+      "upstream_case": "flags a relation read off the value a loop is iterating",
+      "rust_test": "upstream_flow::relation_query_uses_loop_binding",
+      "adaptation": "Rust relation queries are explicit async method calls; plain field reads do not query."
+    },
+    {
+      "upstream_file": "tests/Unit/FlowExtractorTest.php",
+      "upstream_case": "follows the relation chain back to the loop value",
+      "rust_test": "upstream_flow::nested_relation_query_keeps_model_receiver",
+      "adaptation": "Query each native relation explicitly; loaded relation fields never execute SQL."
+    },
+    {
+      "upstream_file": "tests/Unit/FlowExtractorTest.php",
+      "upstream_case": "does not call an ordinary collaborator call in a loop a query",
+      "rust_test": "upstream_flow::ordinary_loop_collaborator_is_not_query"
+    },
+    {
+      "upstream_file": "tests/Unit/FlowExtractorTest.php",
+      "upstream_case": "does not flag reading a property of something the loop does not bind",
+      "rust_test": "upstream_flow::unrelated_property_is_not_query"
+    },
+    {
+      "upstream_file": "tests/Unit/FlowExtractorTest.php",
+      "upstream_case": "still flags an explicit query in a loop, whatever it is called on",
+      "rust_test": "upstream_flow::explicit_query_marks_loop_and_statement"
+    },
+    {
+      "upstream_file": "tests/Unit/FlowExtractorTest.php",
+      "upstream_case": "leaves a relation read alone when the application autoloads relations",
+      "rust_test": "upstream_flow::loaded_relation_field_is_not_query",
+      "adaptation": "Rust HasMany stores eagerly loaded values; reading its field cannot trigger SQL."
+    },
+    {
+      "upstream_file": "tests/Unit/FlowExtractorTest.php",
+      "upstream_case": "still flags an explicit query even when relations are autoloaded",
+      "rust_test": "upstream_flow::loaded_fields_do_not_hide_explicit_queries",
+      "adaptation": "A loaded Rust relation field does not suppress separately executed model queries."
+    },
+    {
+      "upstream_file": "tests/Unit/FlowExtractorTest.php",
+      "upstream_case": "forgets a loop variable once the loop has ended",
+      "rust_test": "upstream_flow::loop_binding_does_not_leak",
+      "adaptation": "A later local with the same name shadows the model; its ordinary method is not SQL."
+    },
+    {
+      "upstream_file": "tests/Unit/GraphBuilderTest.php",
+      "upstream_case": "builds a graph with nodes and edges from fixture project",
+      "rust_test": "upstream_graph_api_builder::fixture_graph"
+    },
+    {
+      "upstream_file": "tests/Unit/GraphBuilderTest.php",
+      "upstream_case": "produces valid JSON output",
+      "rust_test": "upstream_graph_api_builder::valid_json"
+    },
+    {
+      "upstream_file": "tests/Unit/GraphBuilderTest.php",
+      "upstream_case": "creates route nodes for each route",
+      "rust_test": "upstream_graph_api_builder::each_route"
+    },
+    {
+      "upstream_file": "tests/Unit/GraphBuilderTest.php",
+      "upstream_case": "wires form request validated nodes and exposes validationRules on graph nodes",
+      "rust_test": "upstream_graph_api_builder::validated_input",
+      "adaptation": "Laravel Rust's #[input] extractor validates automatically; its typed input node replaces PHP's validated() method node."
+    },
+    {
+      "upstream_file": "tests/Unit/GraphBuilderTest.php",
+      "upstream_case": "adds IoC binding edges from service providers to interfaces and implementations",
+      "rust_test": "upstream_graph_api_builder::binding_edges",
+      "adaptation": "Rust provider-binding/container-binding edges replace PHP binding-registered-in/binding-resolution names."
+    },
+    {
+      "upstream_file": "tests/Unit/GraphBuilderTest.php",
+      "upstream_case": "hangs a listener off the canonical event node, not a mangled duplicate",
+      "rust_test": "upstream_graph_api_builder::canonical_event"
+    },
+    {
+      "upstream_file": "tests/Unit/GraphBuilderTest.php",
+      "upstream_case": "creates the listener as a node of its own type",
+      "rust_test": "upstream_graph_api_builder::listener_kind"
+    },
+    {
+      "upstream_file": "tests/Unit/GraphBuilderTest.php",
+      "upstream_case": "names the morph alias on a model node in a route graph too",
+      "rust_test": "upstream_graph_api_builder::route_morph_alias",
+      "adaptation": "Laravel Rust models always have a morph name (explicit or generated snake_case), so no-map absence is not a possible Rust model state."
+    },
+    {
+      "upstream_file": "tests/Unit/GraphSplitterTest.php",
+      "upstream_case": "puts the morph alias on the ERD node beside the other model facts",
+      "rust_test": "upstream_graph_api_builder::erd_alias"
+    },
+    {
+      "upstream_file": "tests/Unit/FindMethodNodeInChainTest.php",
+      "upstream_case": "returns the first declaration when one file declares the method twice",
+      "rust_test": "upstream_graph_api_builder::owner_method_identity",
+      "adaptation": "Same-named methods on different Rust owners resolve by owner, preserving the upstream Duo-vs-Sibling identity check."
+    },
+    {
+      "upstream_file": "tests/Unit/FindMethodNodeInChainTest.php",
+      "upstream_case": "does not resolve a method declared inside an anonymous class in a method body",
+      "rust_test": "upstream_graph_api_builder::nested_method_identity",
+      "adaptation": "Rust block-local impl is the scoped equivalent of PHP anonymous class; its method must never become Outer's method."
+    },
+    {
+      "upstream_file": "tests/Unit/BrainControllerStressMethodRuleTest.php",
+      "upstream_case": "accepts every verb the analyzer can put in the sidebar",
+      "rust_test": "upstream_graph_api_endpoints::sidebar_verbs"
+    },
+    {
+      "upstream_file": "tests/Unit/RouteAnalyzerHttpMethodsTest.php",
+      "upstream_case": "offers the stress runner every verb it puts in the sidebar",
+      "rust_test": "upstream_graph_api_endpoints::sidebar_verbs"
+    },
+    {
+      "upstream_file": "tests/Unit/BrainControllerStressMethodRuleTest.php",
+      "upstream_case": "accepts OPTIONS and QUERY, which the panel could not fire before",
+      "rust_test": "upstream_graph_api_endpoints::options_query"
+    },
+    {
+      "upstream_file": "tests/Unit/BrainControllerStressMethodRuleTest.php",
+      "upstream_case": "still accepts HEAD, which the panel offers but the graph never shows",
+      "rust_test": "upstream_graph_api_endpoints::head"
+    },
+    {
+      "upstream_file": "tests/Unit/BrainControllerStressMethodRuleTest.php",
+      "upstream_case": "rejects a verb that is not one of them",
+      "rust_test": "upstream_graph_api_endpoints::invalid_verbs"
+    },
+    {
+      "upstream_file": "tests/Unit/DiagnosticStreamTest.php",
+      "upstream_case": "sends a diagnostic to stderr when the command has a real console",
+      "rust_test": "upstream_graph_api_endpoints::diagnostics_stderr"
+    },
+    {
+      "upstream_file": "tests/Unit/FacadeAnalyzerTest.php",
+      "upstream_case": "does not register non-facade classes",
+      "rust_test": "upstream_graph_api_facades::no_false_facade_classification",
+      "adaptation": "Rust has ordinary modules/static wrappers, not PHP magic Facade subclasses; naming a type Facade must not invent a facade registry entry."
+    },
+    {
+      "upstream_file": "tests/Unit/GraphReachabilityTest.php",
+      "upstream_case": "counts only the nodes no edge touches",
+      "rust_test": "upstream_graph_api_graph::isolated_only"
+    },
+    {
+      "upstream_file": "tests/Unit/GraphReachabilityTest.php",
+      "upstream_case": "reports no isolated nodes for a fully wired graph",
+      "rust_test": "upstream_graph_api_graph::fully_wired"
+    },
+    {
+      "upstream_file": "tests/Unit/GraphReachabilityTest.php",
+      "upstream_case": "counts wired-but-unreachable nodes as outside the tabs",
+      "rust_test": "upstream_graph_api_graph::outside_tabs"
+    },
+    {
+      "upstream_file": "tests/Unit/GraphReachabilityTest.php",
+      "upstream_case": "reports nothing outside the tabs when every node is shown",
+      "rust_test": "upstream_graph_api_graph::everything_visible"
+    },
+    {
+      "upstream_file": "tests/Unit/GraphProvenanceTest.php",
+      "upstream_case": "partitions every node and edge into exactly one owning file (lossless round-trip)",
+      "rust_test": "upstream_graph_api_graph::provenance_partition"
+    },
+    {
+      "upstream_file": "tests/Unit/GraphProvenanceTest.php",
+      "upstream_case": "resolves the elements owned by a specific file",
+      "rust_test": "upstream_graph_api_graph::provenance_file"
+    },
+    {
+      "upstream_file": "tests/Unit/GraphSplitterTest.php",
+      "upstream_case": "aggregates n+1, fat method and fat class issues from the lifecycle subgraph",
+      "rust_test": "upstream_graph_api_graph::structural_summary"
+    },
+    {
+      "upstream_file": "tests/Unit/GraphSplitterTest.php",
+      "upstream_case": "aggregates route security issues into the manifest entry",
+      "rust_test": "upstream_graph_api_graph::security_summary"
+    },
+    {
+      "upstream_file": "tests/Unit/GraphSplitterTest.php",
+      "upstream_case": "emits issueCount and riskLevel in the manifest JSON only when there are issues",
+      "rust_test": "upstream_graph_api_graph::manifest_omits_empty_issues"
+    },
+    {
+      "upstream_file": "tests/Unit/GraphSplitterTest.php",
+      "upstream_case": "lays the ERD out in the order the models are given",
+      "rust_test": "upstream_graph_api_graph::erd_preserves_order"
+    },
+    {
+      "upstream_file": "tests/Unit/GraphBuilderTest.php",
+      "upstream_case": "keeps every existing edge id when a new edge appears",
+      "rust_test": "upstream_graph_api_graph::repeated_call_preserves_ids",
+      "adaptation": "Explicit call occurrences retain multiplicity; structural insertions remain idempotent."
+    },
+    {
+      "upstream_file": "tests/Unit/GitHistoryInspectorTest.php",
+      "upstream_case": "reads the last commit that added a new file",
+      "rust_test": "upstream_graph_api_history::added_file"
+    },
+    {
+      "upstream_file": "tests/Unit/GitHistoryInspectorTest.php",
+      "upstream_case": "shows only the incremental change on a later commit, not the whole file",
+      "rust_test": "upstream_graph_api_history::changed_file"
+    },
+    {
+      "upstream_file": "tests/Unit/GitHistoryInspectorTest.php",
+      "upstream_case": "returns null for a file that was never committed",
+      "rust_test": "upstream_graph_api_history::untracked"
+    },
+    {
+      "upstream_file": "tests/Unit/GitHistoryInspectorTest.php",
+      "upstream_case": "returns null when the directory is not a git repository at all",
+      "rust_test": "upstream_graph_api_history::not_repository"
+    },
+    {
+      "upstream_file": "tests/Unit/GitHistoryInspectorTest.php",
+      "upstream_case": "parses a commit subject containing punctuation into exactly the right fields",
+      "rust_test": "upstream_graph_api_history::subject_punctuation"
+    },
+    {
+      "upstream_file": "tests/Unit/GitHistoryInspectorTest.php",
+      "upstream_case": "truncates a diff that exceeds the byte cap",
+      "rust_test": "upstream_graph_api_history::bounded_history"
+    },
+    {
+      "upstream_file": "tests/Unit/GitHistoryInspectorTest.php",
+      "upstream_case": "degrades gracefully for a merge commit, whose metadata parses even when git shows no patch for it",
+      "rust_test": "upstream_graph_api_history::merge_history"
+    },
+    {
+      "upstream_file": "tests/Unit/GitHistoryInspectorTest.php",
+      "upstream_case": "builds a GitHub commit URL from an https origin",
+      "rust_test": "upstream_graph_api_history::github_https"
+    },
+    {
+      "upstream_file": "tests/Unit/GitHistoryInspectorTest.php",
+      "upstream_case": "builds the same GitHub commit URL from an scp-like ssh origin",
+      "rust_test": "upstream_graph_api_history::github_scp"
+    },
+    {
+      "upstream_file": "tests/Unit/GitHistoryInspectorTest.php",
+      "upstream_case": "builds a GitLab -/commit/ URL, preserving a nested subgroup, from both origin forms",
+      "rust_test": "upstream_graph_api_history::gitlab"
+    },
+    {
+      "upstream_file": "tests/Unit/GitHistoryInspectorTest.php",
+      "upstream_case": "builds a Bitbucket commits/ URL",
+      "rust_test": "upstream_graph_api_history::bitbucket"
+    },
+    {
+      "upstream_file": "tests/Unit/GitHistoryInspectorTest.php",
+      "upstream_case": "never leaks embedded credentials from the origin URL into the commit URL",
+      "rust_test": "upstream_graph_api_history::credentials"
+    },
+    {
+      "upstream_file": "tests/Unit/GitHistoryInspectorTest.php",
+      "upstream_case": "returns a null remoteCommitUrl for an origin with no parseable host",
+      "rust_test": "upstream_graph_api_history::invalid_remote"
+    },
+    {
+      "upstream_file": "tests/Unit/GitChurnAnalyzerTest.php",
+      "upstream_case": "counts commits per file and records the most recent date",
+      "rust_test": "upstream_graph_api_history::churn_counts"
+    },
+    {
+      "upstream_file": "tests/Unit/GitChurnAnalyzerTest.php",
+      "upstream_case": "records the author of the most recent commit, not an earlier one",
+      "rust_test": "upstream_graph_api_history::latest_author"
+    },
+    {
+      "upstream_file": "tests/Unit/GitChurnAnalyzerTest.php",
+      "upstream_case": "excludes merge commits from the count",
+      "rust_test": "upstream_graph_api_history::excludes_merges"
+    },
+    {
+      "upstream_file": "tests/Unit/GitChurnAnalyzerTest.php",
+      "upstream_case": "excludes commits older than the since window",
+      "rust_test": "upstream_graph_api_history::since_window"
+    },
+    {
+      "upstream_file": "tests/Unit/GitChurnAnalyzerTest.php",
+      "upstream_case": "returns an empty array for an untracked directory with no commits",
+      "rust_test": "upstream_graph_api_history::empty_churn"
+    },
+    {
+      "upstream_file": "tests/Unit/GitChurnAnalyzerTest.php",
+      "upstream_case": "returns an empty array when the directory is not a git repository at all",
+      "rust_test": "upstream_graph_api_history::missing_churn"
+    },
+    {
+      "upstream_file": "tests/Unit/GitChurnAnalyzerTest.php",
+      "upstream_case": "keys results by the scanned root joined with git relative paths, not the outer repo root",
+      "rust_test": "upstream_graph_api_history::nested_project_churn"
+    },
+    {
+      "upstream_file": "tests/Unit/GitChurnAnalyzerTest.php",
+      "upstream_case": "truncates output beyond the byte cap without crashing",
+      "rust_test": "upstream_graph_api_history::bounded_churn"
+    },
+    {
+      "upstream_file": "tests/Unit/ProjectAnalyzerChurnTest.php",
+      "upstream_case": "ranks the controller file and stamps churn on its node, inside a subgraph, not only the full graph",
+      "rust_test": "upstream_graph_api_history::churn_in_subgraphs"
+    },
+    {
+      "upstream_file": "tests/Unit/ProjectAnalyzerChurnTest.php",
+      "upstream_case": "produces no riskiestFiles when churn is disabled",
+      "rust_test": "upstream_graph_api_history::disabled_churn"
+    },
+    {
+      "upstream_file": "tests/Unit/ReachabilityAnalyzerTest.php",
+      "upstream_case": "reaches what a chain from an entry point arrives at, and nothing else",
+      "rust_test": "upstream_graph_api_reachability::chain"
+    },
+    {
+      "upstream_file": "tests/Unit/ReachabilityAnalyzerTest.php",
+      "upstream_case": "counts an entry point class as reached even when no node carries its name",
+      "rust_test": "upstream_graph_api_reachability::target_without_node"
+    },
+    {
+      "upstream_file": "tests/Unit/ReachabilityAnalyzerTest.php",
+      "upstream_case": "names every reference it found and could not follow, so unreached is never read as dead",
+      "rust_test": "upstream_graph_api_reachability::reference_hints",
+      "adaptation": "Rust trait references replace PHP inheritance; concrete bindings/config/string references keep their source evidence."
+    },
+    {
+      "upstream_file": "tests/Unit/ReachabilityAnalyzerTest.php",
+      "upstream_case": "files kinds the tracer has no edge for apart from the ones it does",
+      "rust_test": "upstream_graph_api_reachability::blind_kinds"
+    },
+    {
+      "upstream_file": "tests/Unit/ReachabilityAnalyzerTest.php",
+      "upstream_case": "groups the unreached largest kind first",
+      "rust_test": "upstream_graph_api_reachability::largest_first"
+    },
+    {
+      "upstream_file": "tests/Unit/ReachabilityAnalyzerTest.php",
+      "upstream_case": "starts a walk from an entry point that has no node id, only a class",
+      "rust_test": "upstream_graph_api_reachability::entry_class_walk"
+    },
+    {
+      "upstream_file": "tests/Unit/ReachabilityTabTest.php",
+      "upstream_case": "lays the tab out as entry points, then what nothing reaches, then what it cannot follow",
+      "rust_test": "upstream_graph_api_reachability::sections"
+    },
+    {
+      "upstream_file": "tests/Unit/ReachabilityTabTest.php",
+      "upstream_case": "carries the caveat onto every unreached node rather than leaving it in a heading",
+      "rust_test": "upstream_graph_api_reachability::caveat"
+    },
+    {
+      "upstream_file": "tests/Unit/ReachabilityTabTest.php",
+      "upstream_case": "omits a section that has nothing in it",
+      "rust_test": "upstream_graph_api_reachability::empty_section"
+    },
+    {
+      "upstream_file": "tests/Unit/ReachabilityTabTest.php",
+      "upstream_case": "builds no tab at all for a project with neither entry points nor classes",
+      "rust_test": "upstream_graph_api_reachability::empty_project"
+    },
+    {
+      "upstream_file": "tests/Unit/ReachabilityTabTest.php",
+      "upstream_case": "asks the viewer to open the inventory folded to its groups",
+      "rust_test": "upstream_graph_api_reachability::folded"
+    },
+    {
+      "upstream_file": "tests/Unit/ReachabilityTabTest.php",
+      "upstream_case": "surfaces the tab under its own sidebar category",
+      "rust_test": "upstream_graph_api_reachability::sidebar_category"
+    },
+    {
+      "upstream_file": "tests/Unit/ReachabilityTabTest.php",
+      "upstream_case": "reports a real project end to end",
+      "rust_test": "upstream_graph_api_reachability::end_to_end",
+      "adaptation": "Rust free-function command and handler roots; runtime class-name strings retain hints, no PHP inheritance invented."
+    },
+    {
+      "upstream_file": "tests/Unit/ReachabilityTabTest.php",
+      "upstream_case": "builds no reachability tab when the feature is switched off",
+      "rust_test": "upstream_graph_api_reachability::disabled"
+    },
+    {
+      "upstream_file": "tests/Unit/SourceDirectoriesTest.php",
+      "upstream_case": "keeps a path that names an existing directory",
+      "rust_test": "upstream_graph_api_sources::keep_directory"
+    },
+    {
+      "upstream_file": "tests/Unit/SourceDirectoriesTest.php",
+      "upstream_case": "expands a glob pattern into every directory it matches",
+      "rust_test": "upstream_graph_api_sources::expand_pattern"
+    },
+    {
+      "upstream_file": "tests/Unit/SourceDirectoriesTest.php",
+      "upstream_case": "drops a path that does not exist",
+      "rust_test": "upstream_graph_api_sources::missing_directory"
+    },
+    {
+      "upstream_file": "tests/Unit/SourceDirectoriesTest.php",
+      "upstream_case": "yields each directory once when patterns overlap",
+      "rust_test": "upstream_graph_api_sources::overlapping_patterns"
+    },
+    {
+      "upstream_file": "tests/Unit/SourceDirectoriesTest.php",
+      "upstream_case": "answers whether a path sits inside one of the directories",
+      "rust_test": "upstream_graph_api_sources::containment"
+    },
+    {
+      "upstream_file": "tests/Unit/SourceDirectoriesTest.php",
+      "upstream_case": "anchors containment at the project root rather than matching a substring",
+      "rust_test": "upstream_graph_api_sources::anchored_containment"
+    },
+    {
+      "upstream_file": "tests/Unit/SourceDirectoriesTest.php",
+      "upstream_case": "keeps the controller prefix while app is a source path",
+      "rust_test": "upstream_graph_api_sources::conventional_prefixes",
+      "adaptation": "Rust's conventional src/http/handlers and src replace app/Http/Controllers and app."
+    },
+    {
+      "upstream_file": "tests/Unit/SourceDirectoriesTest.php",
+      "upstream_case": "builds prefixes from the configured directories",
+      "rust_test": "upstream_graph_api_sources::configured_prefixes"
+    },
+    {
+      "upstream_file": "tests/Unit/SourceDirectoriesTest.php",
+      "upstream_case": "reuses a resolved glob rather than scanning the tree again",
+      "rust_test": "upstream_graph_api_sources::memoized_roots"
+    },
+    {
+      "upstream_file": "tests/Unit/SourceDirectoriesTest.php",
+      "upstream_case": "sees a directory that appeared once the memo is cleared",
+      "rust_test": "upstream_graph_api_sources::clear_roots"
+    },
+    {
+      "upstream_file": "tests/Unit/SourceDirectoriesTest.php",
+      "upstream_case": "keeps separate answers for different roots and different patterns",
+      "rust_test": "upstream_graph_api_sources::separate_roots"
+    },
+    {
+      "upstream_file": "tests/Unit/GlobDirectoriesTest.php",
+      "upstream_case": "expands a wildcard into the directories that exist",
+      "rust_test": "upstream_graph_api_sources::glob_directories_only"
+    },
+    {
+      "upstream_file": "tests/Unit/GlobDirectoriesTest.php",
+      "upstream_case": "returns directories only, never files",
+      "rust_test": "upstream_graph_api_sources::glob_ignores_files"
+    },
+    {
+      "upstream_file": "tests/Unit/GlobDirectoriesTest.php",
+      "upstream_case": "returns an empty array when nothing matches",
+      "rust_test": "upstream_graph_api_sources::glob_absent"
+    },
+    {
+      "upstream_file": "tests/Unit/GlobDirectoriesTest.php",
+      "upstream_case": "expands a brace pattern where the platform defines GLOB_BRACE",
+      "rust_test": "upstream_graph_api_sources::glob_braces",
+      "adaptation": "Portable Rust expansion supports braces independently of libc's optional GLOB_BRACE."
+    },
+    {
+      "upstream_file": "tests/Unit/ProjectFileIndexTest.php",
+      "upstream_case": "honours the caller's directory precedence",
+      "rust_test": "upstream_graph_api_sources::file_precedence"
+    },
+    {
+      "upstream_file": "tests/Unit/ProjectFileIndexTest.php",
+      "upstream_case": "finds files in nested directories and reports misses as null",
+      "rust_test": "upstream_graph_api_sources::nested_files"
+    },
+    {
+      "upstream_file": "tests/Unit/ProjectFileIndexTest.php",
+      "upstream_case": "sees files added after a previous build once cleared",
+      "rust_test": "upstream_graph_api_sources::file_index_clear"
+    },
+    {
+      "upstream_file": "tests/Unit/ComposerPsr4MapTest.php",
+      "upstream_case": "maps the namespaces declared in the root composer.json",
+      "rust_test": "upstream_graph_api_sources::root_package",
+      "adaptation": "Cargo's selected crate namespace and explicit library source root replace Composer PSR-4."
+    },
+    {
+      "upstream_file": "tests/Unit/ComposerPsr4MapTest.php",
+      "upstream_case": "maps a local package installed from a path repository",
+      "rust_test": "upstream_graph_api_sources::local_package"
+    },
+    {
+      "upstream_file": "tests/Unit/ComposerPsr4MapTest.php",
+      "upstream_case": "leaves regular vendor dependencies out of the map",
+      "rust_test": "upstream_graph_api_sources::registry_dependency_excluded"
+    },
+    {
+      "upstream_file": "tests/Unit/ComposerPsr4MapTest.php",
+      "upstream_case": "reads a path repository package that installed.json does not list",
+      "rust_test": "upstream_graph_api_sources::fresh_checkout_path",
+      "adaptation": "Declared local path dependencies are read without Cargo.lock, building, or registry installation."
+    },
+    {
+      "upstream_file": "tests/Unit/ComposerPsr4MapTest.php",
+      "upstream_case": "returns an empty map for a directory with no composer.json",
+      "rust_test": "upstream_graph_api_sources::missing_manifest"
+    },
+    {
+      "upstream_file": "tests/Unit/PhpFileParserSharedCacheTest.php",
+      "upstream_case": "parses a settled file once across parser instances",
+      "rust_test": "upstream_graph_api_sources::shared_ast_parsed_once",
+      "adaptation": "A scan's module readers/analyzers share a per-build syn AST cache; no process-global non-Send AST crosses analysis threads."
+    },
+    {
+      "upstream_file": "tests/Unit/FileGraphStoreTest.php",
+      "upstream_case": "drops a stored subgraph the scan no longer wrote",
+      "rust_test": "upstream_graph_api_store::prune_removed",
+      "adaptation": "Replacing the atomic JSON snapshot replaces its complete tab set; no orphan split files are read."
+    },
+    {
+      "upstream_file": "tests/Unit/FileGraphStoreTest.php",
+      "upstream_case": "keeps every subgraph the scan wrote",
+      "rust_test": "upstream_graph_api_store::keep_written"
+    },
+    {
+      "upstream_file": "tests/Unit/FileGraphStoreTest.php",
+      "upstream_case": "never prunes the manifest",
+      "rust_test": "upstream_graph_api_store::keep_manifest"
+    },
+    {
+      "upstream_file": "tests/Unit/FileGraphStoreTest.php",
+      "upstream_case": "is a no-op on a store that holds nothing yet",
+      "rust_test": "upstream_graph_api_store::empty_store",
+      "adaptation": "Empty whole-snapshot publication has no stale per-tab files to prune."
+    },
+    {
+      "upstream_file": "tests/Unit/FileGraphStoreTest.php",
+      "upstream_case": "leaves a subgraph whose id was written again under a new scan",
+      "rust_test": "upstream_graph_api_store::replace_same_tab"
+    },
+    {
+      "upstream_file": "tests/Unit/MergedGraphTest.php",
+      "upstream_case": "merges split graph files, de-duplicating shared nodes and edges",
+      "rust_test": "upstream_graph_api_store::merged_graph_unique",
+      "adaptation": "Full graph is retained alongside tabs in one atomic snapshot; callers receive the same deduplicated union."
+    },
+    {
+      "upstream_file": "tests/Unit/MergedGraphTest.php",
+      "upstream_case": "ignores the manifest and any stale .graph-all.json",
+      "rust_test": "upstream_graph_api_store::merged_ignores_stale"
+    },
+    {
+      "upstream_file": "tests/Unit/MergedGraphTest.php",
+      "upstream_case": "throws when no scan data is present",
+      "rust_test": "upstream_graph_api_store::missing_scan"
+    },
+    {
+      "upstream_file": "tests/Unit/GetFileHistoryToolTest.php",
+      "upstream_case": "resolves a node id to its file path",
+      "rust_test": "upstream_graph_api_store::history_resolve"
+    },
+    {
+      "upstream_file": "tests/Unit/GetFileHistoryToolTest.php",
+      "upstream_case": "returns null for an unknown node id",
+      "rust_test": "upstream_graph_api_store::history_unknown"
+    },
+    {
+      "upstream_file": "tests/Unit/GetFileHistoryToolTest.php",
+      "upstream_case": "returns null when the node has no file in its data",
+      "rust_test": "upstream_graph_api_store::history_missing_file"
+    },
+    {
+      "upstream_file": "tests/Unit/GetFileHistoryToolTest.php",
+      "upstream_case": "returns null when the node has no data at all",
+      "rust_test": "upstream_graph_api_store::history_missing_data"
+    },
+    {
+      "upstream_file": "tests/Unit/GetFileHistoryToolTest.php",
+      "upstream_case": "returns null from an empty graph",
+      "rust_test": "upstream_graph_api_store::history_empty"
+    },
+    {
+      "upstream_file": "tests/Unit/ContextExporterSourceTest.php",
+      "upstream_case": "refuses a file outside the project being analysed",
+      "rust_test": "upstream_graph_api_store::context_outside"
+    },
+    {
+      "upstream_file": "tests/Unit/ContextExporterSourceTest.php",
+      "upstream_case": "reads nothing when the node names no file",
+      "rust_test": "upstream_graph_api_store::context_no_file"
+    },
+    {
+      "upstream_file": "tests/Unit/ContextExporterSourceTest.php",
+      "upstream_case": "names a table it could not fit at all rather than omitting it silently",
+      "rust_test": "upstream_graph_api_store::context_unfittable_packages"
+    },
+    {
+      "upstream_file": "tests/Unit/BladeViewAnalyzerTest.php",
+      "upstream_case": "maps @include and <x-...> references that resolve to a real Blade file",
+      "rust_test": "upstream_graph_api_views::included_components",
+      "adaptation": "Laravel Rust uses Jinja includes/imported macros instead of Blade directives/component tags."
+    },
+    {
+      "upstream_file": "tests/Unit/BladeViewAnalyzerTest.php",
+      "upstream_case": "resolves a <x-...> tag to its folder-index view when that is the real file",
+      "rust_test": "upstream_graph_api_views::folder_index",
+      "adaptation": "Jinja include fallback lists explicitly name the folder-index candidate."
+    },
+    {
+      "upstream_file": "tests/Unit/BladeViewAnalyzerTest.php",
+      "upstream_case": "does not link a reference with no matching Blade file, nor a namespaced tag",
+      "rust_test": "upstream_graph_api_views::missing_references"
+    },
+    {
+      "upstream_file": "tests/Unit/BladeViewAnalyzerTest.php",
+      "upstream_case": "parses referenced view names purely from source, offering both component forms",
+      "rust_test": "upstream_graph_api_views::source_names",
+      "adaptation": "Source-only Jinja include fallback list offers literal candidates; dynamic targets and non-view tags are skipped."
+    },
+    {
+      "upstream_file": "tests/Unit/BladeViewAnalyzerTest.php",
+      "upstream_case": "wires transitive view \u2192 view \"renders\" edges from a rendered view",
+      "rust_test": "upstream_graph_api_views::transitive"
+    },
+    {
+      "upstream_file": "tests/Unit/BladeViewAnalyzerTest.php",
+      "upstream_case": "links @each, @includeWhen and @includeFirst targets",
+      "rust_test": "upstream_graph_api_views::conditional_and_fallback",
+      "adaptation": "Jinja for/if blocks and include fallback lists are the native equivalents."
+    },
+    {
+      "upstream_file": "tests/Unit/BladeViewAnalyzerTest.php",
+      "upstream_case": "does not duplicate a child referenced by both @include and <x-...>",
+      "rust_test": "upstream_graph_api_views::duplicate_child"
+    },
+    {
+      "upstream_file": "tests/Unit/BladeViewAnalyzerTest.php",
+      "upstream_case": "terminates and links both edges on a view cycle",
+      "rust_test": "upstream_graph_api_views::view_cycle"
+    },
+    {
+      "upstream_file": "tests/Unit/BladeViewAnalyzerTest.php",
+      "upstream_case": "reaches a shared child from more than one seed view without duplicating it",
+      "rust_test": "upstream_graph_api_views::shared_child"
+    },
+    {
+      "upstream_file": "tests/Unit/BladeViewAnalyzerTest.php",
+      "upstream_case": "does not create nodes for views that no rendered view reaches",
+      "rust_test": "upstream_graph_api_views::orphan"
+    },
+    {
+      "upstream_file": "tests/Unit/BladeViewAnalyzerTest.php",
+      "upstream_case": "finds nothing in a packaged application while the default resources/views path is used",
+      "rust_test": "upstream_graph_api_views::default_roots"
+    },
+    {
+      "upstream_file": "tests/Unit/BladeViewAnalyzerTest.php",
+      "upstream_case": "scans every view root a glob pattern matches",
+      "rust_test": "upstream_graph_api_views::glob_roots"
+    },
+    {
+      "upstream_file": "tests/Unit/BladeViewAnalyzerTest.php",
+      "upstream_case": "links an include that resolves under a different view root",
+      "rust_test": "upstream_graph_api_views::cross_root"
+    },
+    {
+      "upstream_file": "tests/Unit/BladeViewAnalyzerTest.php",
+      "upstream_case": "still refuses an include with no matching Blade file under any root",
+      "rust_test": "upstream_graph_api_views::missing_all_roots"
+    },
+    {
+      "upstream_file": "tests/Unit/ResolveBladePathTest.php",
+      "upstream_case": "resolves module-style namespaced views under Modules/{studly}/resources/views",
+      "rust_test": "upstream_graph_api_views::module_namespace",
+      "adaptation": "Rust namespace roots are explicitly registered by ViewConfig, not guessed from PHP module conventions."
+    },
+    {
+      "upstream_file": "tests/Unit/ResolveBladePathTest.php",
+      "upstream_case": "resolves namespaced views under resources/views/vendor/{hint}",
+      "rust_test": "upstream_graph_api_views::vendor_override"
+    },
+    {
+      "upstream_file": "tests/Unit/ResolveBladePathTest.php",
+      "upstream_case": "falls back to scanning Modules/*/resources/views when studly folder name differs",
+      "rust_test": "upstream_graph_api_views::custom_module_folder",
+      "adaptation": "Rust explicitly maps namespaces to directories; a custom folder need not match its namespace."
+    },
+    {
+      "upstream_file": "tests/Unit/ResolveBladePathTest.php",
+      "upstream_case": "resolves a view that only one configured root holds",
+      "rust_test": "upstream_graph_api_views::unique_root"
+    },
+    {
+      "upstream_file": "tests/Unit/ResolveBladePathTest.php",
+      "upstream_case": "refuses to guess when more than one root holds the same view",
+      "rust_test": "upstream_graph_api_views::ambiguous_root"
+    },
+    {
+      "upstream_file": "tests/Unit/ResolveBladePathTest.php",
+      "upstream_case": "lets a namespace hint pick the root it names",
+      "rust_test": "upstream_graph_api_views::namespace_root"
+    },
+    {
+      "upstream_file": "tests/Unit/ResolveBladePathTest.php",
+      "upstream_case": "takes the package half of a vendor-prefixed namespace hint",
+      "rust_test": "upstream_graph_api_views::vendor_namespace",
+      "adaptation": "A native Rust namespace may be vendor-prefixed while pointing at a package's directory."
+    },
+    {
+      "upstream_file": "tests/Unit/ResolveBladePathTest.php",
+      "upstream_case": "does not accept a root whose name merely starts the hint",
+      "rust_test": "upstream_graph_api_views::namespace_not_prefix"
+    },
+    {
+      "upstream_file": "tests/Unit/ResolveBladePathTest.php",
+      "upstream_case": "matches a hint against whole path segments, not a substring of the root",
+      "rust_test": "upstream_graph_api_views::namespace_exact"
+    },
+    {
+      "upstream_file": "tests/Unit/HttpCallExtractorTest.php",
+      "upstream_case": "reports the verb and the literal URL of a facade call",
+      "rust_test": "upstream_http::literal_http_call_reaches_flow_with_verb_host_and_provenance"
+    },
+    {
+      "upstream_file": "tests/Unit/HttpCallExtractorTest.php",
+      "upstream_case": "folds a literal base URL into the path the verb was given",
+      "rust_test": "upstream_http::literal_base_and_path_remain_literal"
+    },
+    {
+      "upstream_file": "tests/Unit/HttpCallExtractorTest.php",
+      "upstream_case": "sees through the builder to the verb, and keeps what the builder declared",
+      "rust_test": "upstream_http::http_builder_preserves_timeout_and_retry_units"
+    },
+    {
+      "upstream_file": "tests/Unit/HttpCallExtractorTest.php",
+      "upstream_case": "keeps the readable prefix of a constructed URL and marks it as partly computed",
+      "rust_test": "upstream_http::concatenated_url_preserves_readable_prefix"
+    },
+    {
+      "upstream_file": "tests/Unit/HttpCallExtractorTest.php",
+      "upstream_case": "reads an interpolated URL the same way as a concatenated one",
+      "rust_test": "upstream_http::interpolated_url_preserves_readable_prefix"
+    },
+    {
+      "upstream_file": "tests/Unit/HttpCallExtractorTest.php",
+      "upstream_case": "names the config key when that is where the address comes from",
+      "rust_test": "upstream_http::configured_base_names_its_source_without_reading_configuration",
+      "adaptation": "Laravel Rust exposes typed config sections; the reported key is the section type plus field path, without reading configuration."
+    },
+    {
+      "upstream_file": "tests/Unit/HttpCallExtractorTest.php",
+      "upstream_case": "leaves retry and timeout null when the code declares neither",
+      "rust_test": "upstream_http::missing_http_policy_stays_unknown"
+    },
+    {
+      "upstream_file": "tests/Unit/HttpCallExtractorTest.php",
+      "upstream_case": "claims nothing about a URL held in a variable",
+      "rust_test": "upstream_http::unknown_url_does_not_invent_an_address"
+    },
+    {
+      "upstream_file": "tests/Unit/HttpCallExtractorTest.php",
+      "upstream_case": "takes the verb out of send()",
+      "rust_test": "upstream_http::explicit_http_method_is_reported",
+      "adaptation": "Laravel Rust's method-and-URL constructor is request(Method, url); send() executes the pending request."
+    },
+    {
+      "upstream_file": "tests/Unit/HttpCallExtractorTest.php",
+      "upstream_case": "ignores facade calls that are not requests",
+      "rust_test": "upstream_http::non_request_http_helpers_do_not_create_calls"
+    },
+    {
+      "upstream_file": "tests/Unit/HttpCallExtractorTest.php",
+      "upstream_case": "does not mistake an ordinary get() for a request",
+      "rust_test": "upstream_http::unrelated_get_is_not_an_http_call"
+    },
+    {
+      "upstream_file": "tests/Unit/HttpCallExtractorTest.php",
+      "upstream_case": "leaves file_get_contents alone when nothing proves it is a URL",
+      "rust_test": "upstream_http::filesystem_reads_are_not_http_calls",
+      "adaptation": "std::fs is the Rust file-reading boundary; it must never produce an outgoing HTTP annotation."
+    },
+    {
+      "upstream_file": "tests/Unit/HttpCallExtractorTest.php",
+      "upstream_case": "finds a call inside a loop",
+      "rust_test": "upstream_http::http_inside_loop_is_visible"
+    },
+    {
+      "upstream_file": "tests/Unit/HttpCallExtractorTest.php",
+      "upstream_case": "finds a call inside a closure passed to another call",
+      "rust_test": "upstream_http::http_inside_callback_is_visible"
+    },
+    {
+      "upstream_file": "tests/Unit/HttpCallExtractorTest.php",
+      "upstream_case": "counts a call in a closure once, not once per enclosing step",
+      "rust_test": "upstream_http::http_callback_is_not_double_counted"
+    },
+    {
+      "upstream_file": "tests/Unit/HttpCallExtractorTest.php",
+      "upstream_case": "finds a call used as a condition",
+      "rust_test": "upstream_http::http_condition_is_visible"
+    },
+    {
+      "upstream_file": "tests/Unit/HttpCallExtractorTest.php",
+      "upstream_case": "finds a call in a return statement",
+      "rust_test": "upstream_http::http_return_is_visible"
+    },
+    {
+      "upstream_file": "tests/Unit/HttpCallExtractorTest.php",
+      "upstream_case": "detects outgoing calls by default",
+      "rust_test": "upstream_http::outgoing_http_is_enabled_by_default",
+      "adaptation": "Rust's published configuration is the Cargo metadata contract exercised through scan(), not a publishable PHP config file."
+    },
+    {
+      "upstream_file": "tests/Unit/HttpCallExtractorTest.php",
+      "upstream_case": "detects outgoing calls when the entry is absent",
+      "rust_test": "upstream_http::outgoing_http_is_enabled_by_default",
+      "adaptation": "Rust's published configuration is the Cargo metadata contract exercised through scan(), not a publishable PHP config file."
+    },
+    {
+      "upstream_file": "tests/Unit/HttpCallExtractorTest.php",
+      "upstream_case": "ships the key the analyzer reads, defaulting to on",
+      "rust_test": "upstream_http::outgoing_http_is_enabled_by_default",
+      "adaptation": "Rust's published configuration is the Cargo metadata contract exercised through scan(), not a publishable PHP config file."
+    },
+    {
+      "upstream_file": "tests/Unit/HttpCallExtractorTest.php",
+      "upstream_case": "detects outgoing calls when the entry is true",
+      "rust_test": "upstream_http::outgoing_http_accepts_explicit_enable"
+    },
+    {
+      "upstream_file": "tests/Unit/HttpCallExtractorTest.php",
+      "upstream_case": "reports nothing when detection is switched off",
+      "rust_test": "upstream_http::outgoing_http_disable_removes_flow_and_graph_annotations"
+    },
+    {
+      "upstream_file": "tests/Unit/HttpCallExtractorTest.php",
+      "upstream_case": "reports none when the entry is false",
+      "rust_test": "upstream_http::outgoing_http_disable_removes_flow_and_graph_annotations"
+    },
+    {
+      "upstream_file": "tests/Unit/HttpCallExtractorTest.php",
+      "upstream_case": "leaves the key off every node when the graph builder is told to skip detection",
+      "rust_test": "upstream_http::outgoing_http_disable_removes_flow_and_graph_annotations"
+    },
+    {
+      "upstream_file": "tests/Unit/HttpCallExtractorTest.php",
+      "upstream_case": "still charts the flow when detection is switched off",
+      "rust_test": "upstream_http::outgoing_http_disable_keeps_flow"
+    },
+    {
+      "upstream_file": "tests/Unit/HttpCallExtractorTest.php",
+      "upstream_case": "leaves the key off nodes that call nobody",
+      "rust_test": "upstream_http::functions_without_requests_have_no_http_metadata"
+    },
+    {
+      "upstream_file": "tests/Unit/HttpCallExtractorTest.php",
+      "upstream_case": "follows a pending request parked in a variable",
+      "rust_test": "upstream_http::pending_request_variable_keeps_builder_settings"
+    },
+    {
+      "upstream_file": "tests/Unit/HttpCallExtractorTest.php",
+      "upstream_case": "reports a call on a client constructed in the same method",
+      "rust_test": "upstream_http::constructed_client_keeps_its_defaults",
+      "adaptation": "Laravel Rust's Client/PendingRequest supplies base URL defaults; reqwest has no Guzzle-style base_uri constructor option."
+    },
+    {
+      "upstream_file": "tests/Unit/HttpCallExtractorTest.php",
+      "upstream_case": "reports an inline client and marks the async verbs async",
+      "rust_test": "upstream_http::inline_async_client_is_recognized",
+      "adaptation": "reqwest's async Client replaces Guzzle; Rust awaits the request rather than spelling getAsync."
+    },
+    {
+      "upstream_file": "tests/Unit/HttpCallExtractorTest.php",
+      "upstream_case": "prefers a per-request timeout over the client default",
+      "rust_test": "upstream_http::request_timeout_overrides_the_client"
+    },
+    {
+      "upstream_file": "tests/Unit/HttpCallExtractorTest.php",
+      "upstream_case": "says nothing about a client it never saw constructed",
+      "rust_test": "upstream_http::unknown_client_is_not_guessed_from_its_name",
+      "adaptation": "An untyped unresolved receiver stays unknown; a declared Rust reqwest::Client type is positive evidence even when injected."
+    },
+    {
+      "upstream_file": "tests/Unit/HttpCallExtractorTest.php",
+      "upstream_case": "does not carry a client from one method into the next",
+      "rust_test": "upstream_http::client_settings_do_not_leak_between_functions"
+    },
+    {
+      "upstream_file": "tests/Unit/HttpCallExtractorTest.php",
+      "upstream_case": "follows a client assigned to a property of this class",
+      "rust_test": "upstream_http::assigned_client_field_keeps_its_base"
+    },
+    {
+      "upstream_file": "tests/Unit/HttpCallExtractorTest.php",
+      "upstream_case": "recognises the call once the project declares api(): PendingRequest",
+      "rust_test": "upstream_http::declared_request_factory_carries_settings_to_its_caller"
+    },
+    {
+      "upstream_file": "tests/Unit/PendingRequestAnalyzerTest.php",
+      "upstream_case": "finds a method that declares it returns a pending request",
+      "rust_test": "upstream_http::declared_request_factory_carries_settings_to_its_caller"
+    },
+    {
+      "upstream_file": "tests/Unit/PendingRequestAnalyzerTest.php",
+      "upstream_case": "keeps the base URL, timeout and retry the builder declares",
+      "rust_test": "upstream_http::declared_request_factory_carries_settings_to_its_caller"
+    },
+    {
+      "upstream_file": "tests/Unit/HttpCallExtractorTest.php",
+      "upstream_case": "does not recognise a call through a client method on its own",
+      "rust_test": "upstream_http::unknown_factory_does_not_invent_http"
+    },
+    {
+      "upstream_file": "tests/Unit/PendingRequestAnalyzerTest.php",
+      "upstream_case": "ignores a method with the same name that returns something else",
+      "rust_test": "upstream_http::factory_name_without_http_return_type_is_not_evidence"
+    },
+    {
+      "upstream_file": "tests/Unit/PendingRequestAnalyzerTest.php",
+      "upstream_case": "ignores a method with no return type at all",
+      "rust_test": "upstream_http::factory_without_return_type_is_not_evidence"
+    },
+    {
+      "upstream_file": "tests/Unit/PendingRequestAnalyzerTest.php",
+      "upstream_case": "reads through a nullable return type",
+      "rust_test": "upstream_http::optional_request_factory_is_recognized",
+      "adaptation": "Option<PendingRequest> is Rust's nullable request type."
+    },
+    {
+      "upstream_file": "tests/Unit/PendingRequestAnalyzerTest.php",
+      "upstream_case": "reads through a union return type",
+      "rust_test": "upstream_http::result_request_factory_is_recognized",
+      "adaptation": "Result<PendingRequest, Error> is the explicit Rust success/error union; settings come only from its known request branch."
+    },
+    {
+      "upstream_file": "tests/Unit/PendingRequestAnalyzerTest.php",
+      "upstream_case": "does not accept a class of the project's own that happens to be called PendingRequest",
+      "rust_test": "upstream_http::unrelated_pending_request_name_is_not_http"
+    },
+    {
+      "upstream_file": "tests/Unit/PendingRequestAnalyzerTest.php",
+      "upstream_case": "reads a request parked in a variable before it is returned",
+      "rust_test": "upstream_http::factory_local_variable_keeps_settings"
+    },
+    {
+      "upstream_file": "tests/Unit/PendingRequestAnalyzerTest.php",
+      "upstream_case": "reads the policy a wrapper applies to a request handed to it",
+      "rust_test": "upstream_http::declared_wrapper_preserves_base_and_applies_its_policy"
+    },
+    {
+      "upstream_file": "tests/Unit/PendingRequestAnalyzerTest.php",
+      "upstream_case": "carries the settings of a builder that leans on another builder",
+      "rust_test": "upstream_http::declared_wrapper_preserves_base_and_applies_its_policy"
+    },
+    {
+      "upstream_file": "tests/Unit/HttpCallExtractorTest.php",
+      "upstream_case": "follows a pending request handed through a wrapper",
+      "rust_test": "upstream_http::declared_wrapper_preserves_base_and_applies_its_policy"
+    },
+    {
+      "upstream_file": "tests/Unit/HttpCallExtractorTest.php",
+      "upstream_case": "keeps the base url the wrapped request was built with",
+      "rust_test": "upstream_http::declared_wrapper_preserves_base_and_applies_its_policy"
+    },
+    {
+      "upstream_file": "tests/Unit/PendingRequestAnalyzerTest.php",
+      "upstream_case": "reports a builder it cannot read with no settings rather than guessed ones",
+      "rust_test": "upstream_http::opaque_factory_keeps_call_without_guessed_settings"
+    },
+    {
+      "upstream_file": "tests/Unit/HttpCallExtractorTest.php",
+      "upstream_case": "lets the call site override what the builder declared",
+      "rust_test": "upstream_http::call_site_overrides_factory_settings"
+    },
+    {
+      "upstream_file": "tests/Unit/HttpCallExtractorTest.php",
+      "upstream_case": "recognises a static factory declared the same way",
+      "rust_test": "upstream_http::static_factory_is_recognized"
+    },
+    {
+      "upstream_file": "tests/Unit/HttpCallExtractorTest.php",
+      "upstream_case": "does not call a wrapper that never held a request an outgoing call",
+      "rust_test": "upstream_http::unrelated_wrapper_is_not_a_request"
+    },
+    {
+      "upstream_file": "tests/Unit/PendingRequestAnalyzerTest.php",
+      "upstream_case": "accepts a declaration on an interface",
+      "rust_test": "upstream_http::trait_request_return_type_is_evidence_without_implementation"
+    },
+    {
+      "upstream_file": "tests/Unit/HttpCallExtractorTest.php",
+      "upstream_case": "puts the calls a route reaches on its nodes, deduplicated",
+      "rust_test": "upstream_http::graph_http_facts_are_deduplicated_in_source_order_and_stay_on_their_owner"
+    },
+    {
+      "upstream_file": "tests/Unit/HttpCallExtractorTest.php",
+      "upstream_case": "reports curl_exec with what the handle was told",
+      "rust_test": "upstream_http::curl_handle_settings_reach_the_perform_step",
+      "adaptation": "curl::easy::Easy's url/post/timeout/perform methods are the Rust libcurl handle API (docs.rs/curl/0.4.51/curl/easy/struct.Easy.html)."
+    },
+    {
+      "upstream_file": "tests/Unit/HttpCallExtractorTest.php",
+      "upstream_case": "takes the URL from a later curl_setopt as readily as from curl_init",
+      "rust_test": "upstream_http::curl_later_url_replaces_an_earlier_one"
+    },
+    {
+      "upstream_file": "tests/Unit/HttpCallExtractorTest.php",
+      "upstream_case": "reports file_get_contents on a visible http URL",
+      "rust_test": "upstream_http::free_http_get_reports_literal_destination",
+      "adaptation": "Rust's free reqwest::get is the URL-reading convenience function; std::fs does not implement PHP's HTTP stream wrapper."
+    },
+    {
+      "upstream_file": "tests/Unit/HttpCallExtractorTest.php",
+      "upstream_case": "carries the builder settings to the call site",
+      "rust_test": "upstream_http::cross_file_client_wrapper_and_service_preserve_http_facts_and_disable_together"
+    },
+    {
+      "upstream_file": "tests/Unit/HttpCallExtractorTest.php",
+      "upstream_case": "finds the call a client class builds and a service sends, end to end",
+      "rust_test": "upstream_http::cross_file_client_wrapper_and_service_preserve_http_facts_and_disable_together"
+    },
+    {
+      "upstream_file": "tests/Unit/HttpCallExtractorTest.php",
+      "upstream_case": "scans for request builders as part of a build, and not when detection is off",
+      "rust_test": "upstream_http::cross_file_client_wrapper_and_service_preserve_http_facts_and_disable_together"
+    },
+    {
+      "upstream_file": "tests/Unit/HttpCallExtractorTest.php",
+      "upstream_case": "still prefers a chain it can see over what a builder name promises",
+      "rust_test": "upstream_http::visible_wrapper_input_is_not_overwritten_by_an_unrelated_same_named_factory",
+      "adaptation": "Rust resolves wrapper receivers by type; same-named unrelated factories cannot override the actual input request."
+    },
+    {
+      "upstream_file": "tests/Unit/HttpCallExtractorTest.php",
+      "upstream_case": "prefers the visible chain for an instance wrapper as well as a static one",
+      "rust_test": "upstream_http::visible_wrapper_input_is_not_overwritten_by_an_unrelated_same_named_factory",
+      "adaptation": "Rust resolves wrapper receivers by type; same-named unrelated factories cannot override the actual input request."
+    },
+    {
+      "upstream_file": "tests/Unit/PendingRequestAnalyzerTest.php",
+      "upstream_case": "finds nothing in a project whose source directories do not exist",
+      "rust_test": "upstream_http::empty_source_library_has_no_http_builders",
+      "adaptation": "An empty Cargo library has a mandatory entry file; unlike a PHP collector, a missing Cargo entry is an invalid project. The valid empty library has no request builders or HTTP annotations."
+    },
+    {
+      "upstream_file": "tests/Unit/ScopedRebuildTest.php",
+      "upstream_case": "refuses that same edit when the caller normalised the path",
+      "rust_test": "upstream_incremental::normalized_symlink_scope_cannot_hide_changed_call"
+    },
+    {
+      "upstream_file": "tests/Unit/ScopedRebuildTest.php",
+      "upstream_case": "refuses a scope naming a file that is not there",
+      "rust_test": "upstream_incremental::missing_scope_is_rejected"
+    },
+    {
+      "upstream_file": "tests/Unit/ScopedRebuildTest.php",
+      "upstream_case": "refuses a scope naming a file outside the project",
+      "rust_test": "upstream_incremental::outside_scope_is_rejected"
+    },
+    {
+      "upstream_file": "tests/Unit/ScopedRebuildTest.php",
+      "upstream_case": "refuses an empty scope",
+      "rust_test": "upstream_incremental::empty_scope_is_rejected"
+    },
+    {
+      "upstream_file": "tests/Unit/ScopedRebuildTest.php",
+      "upstream_case": "still rebuilds scoped for a file the graph attributes nothing to",
+      "rust_test": "upstream_incremental::unowned_source_edit_does_not_refuse_valid_scope"
+    },
+    {
+      "upstream_file": "tests/Unit/ScopedRebuildTest.php",
+      "upstream_case": "refuses an edit that added a call inside a file declaring no controller",
+      "rust_test": "upstream_incremental::new_service_call_refuses_narrow_merge"
+    },
+    {
+      "upstream_file": "tests/Unit/ScopedRebuildTest.php",
+      "upstream_case": "rebuilds a non-controller file through the chain that reaches it",
+      "rust_test": "upstream_incremental::service_body_is_rebuilt_with_unchanged_call_graph"
+    },
+    {
+      "upstream_file": "tests/Unit/ScopedRebuildTest.php",
+      "upstream_case": "refuses when a file the previous build could not parse comes back",
+      "rust_test": "upstream_incremental::corrected_parse_with_new_edges_refuses_narrow_merge",
+      "adaptation": "Rust rejects malformed scans atomically; recovery compares against the retained last-good graph."
+    },
+    {
+      "upstream_file": "tests/Unit/IncrementalAnalyzerTest.php",
+      "upstream_case": "takes the scoped path for a change inside the configured source paths",
+      "rust_test": "upstream_incremental::configured_cargo_source_root_reuses_unchanged_functions",
+      "adaptation": "Cargo's lib.path selects a nonstandard source root."
+    },
+    {
+      "upstream_file": "tests/Unit/IncrementalAnalyzerTest.php",
+      "upstream_case": "forces a full rebuild for a change outside the configured source paths",
+      "rust_test": "upstream_incremental::configured_root_does_not_hide_configuration_changes",
+      "adaptation": "Cargo metadata is structural configuration and invalidates the whole analysis."
+    },
+    {
+      "upstream_file": "tests/Unit/IncrementalMergeTest.php",
+      "upstream_case": "reconstructs a full rebuild from cached graph + one changed file \u2014 incl. a cross-file job dispatch (the escaping case)",
+      "rust_test": "upstream_incremental::cross_file_dispatch_target_survives_merge",
+      "adaptation": "Rust indexes declared jobs before reachability; adding dispatch grows edges, not a duplicate job declaration."
+    },
+    {
+      "upstream_file": "tests/Unit/ClassInventoryTest.php",
+      "upstream_case": "finds every class-like declaration under the source paths with its surface and kind",
+      "rust_test": "upstream_inventory::declaration_inventory_retains_native_surfaces_and_kinds",
+      "adaptation": "Rust structs implement contracts/default behavior with traits rather than PHP interfaces/abstract base classes."
+    },
+    {
+      "upstream_file": "tests/Unit/ClassInventoryTest.php",
+      "upstream_case": "records what a declaration extends, implements and uses",
+      "rust_test": "upstream_inventory::implemented_contracts_and_default_behavior_are_recorded",
+      "adaptation": "Rust composition is explicit impl traits and supertraits; no class inheritance is fabricated."
+    },
+    {
+      "upstream_file": "tests/Unit/ClassInventoryTest.php",
+      "upstream_case": "names middleware and API resources before the controller heuristic claims them",
+      "rust_test": "upstream_inventory::http_types_keep_specific_roles"
+    },
+    {
+      "upstream_file": "tests/Unit/ClassInventoryTest.php",
+      "upstream_case": "reports the declaration surface rather than a name-based kind for non-classes",
+      "rust_test": "upstream_inventory::non_struct_surface_precedes_module_convention",
+      "adaptation": "Rust traits replace both PHP contracts/traits; enum remains an enum inside a jobs module."
+    },
+    {
+      "upstream_file": "tests/Unit/ClassInventoryTest.php",
+      "upstream_case": "knows which kinds the tracer has no edge for",
+      "rust_test": "upstream_inventory::unfollowed_categories_are_separate_from_normal_jobs"
+    },
+    {
+      "upstream_file": "tests/Unit/ClassInventoryTest.php",
+      "upstream_case": "finds a class named as ::class and as a quoted FQCN, but not by its own file",
+      "rust_test": "upstream_inventory::symbol_strings_exclude_own_file",
+      "adaptation": "Native fully qualified Rust symbol strings are reference hints; a declaration's own source is excluded."
+    },
+    {
+      "upstream_file": "tests/Unit/ClassInventoryTest.php",
+      "upstream_case": "does not read a path or a regex as a class name",
+      "rust_test": "upstream_inventory::paths_regex_and_short_strings_are_not_symbols"
+    },
+    {
+      "upstream_file": "tests/Unit/EntryPointInventoryTest.php",
+      "upstream_case": "treats a queued listener as a root and a synchronous one as not",
+      "rust_test": "upstream_inventory::queued_listener_is_entry_but_sync_listener_is_not"
+    },
+    {
+      "upstream_file": "tests/Unit/EntryPointInventoryTest.php",
+      "upstream_case": "gives routes, commands, channels and schedule entries the node id the graph built them under",
+      "rust_test": "upstream_inventory::entry_points_use_actual_graph_ids",
+      "adaptation": "IDs are the actual Rust graph IDs, not independently reconstructed PHP md5/signature spellings."
+    },
+    {
+      "upstream_file": "tests/Unit/EntryPointInventoryTest.php",
+      "upstream_case": "takes a scheduled job class as its own root but leaves a scheduled command to its own entry",
+      "rust_test": "upstream_inventory::scheduled_jobs_have_symbol_roots_commands_do_not"
+    },
+    {
+      "upstream_file": "tests/Unit/AiAnalyzerTest.php",
+      "upstream_case": "reports detected=false for a project that never names laravel/ai",
+      "rust_test": "upstream_lifecycle_absence::absent_extensions_do_not_invent_nodes_or_tabs",
+      "adaptation": "Laravel Rust0.2 has neither optional PHP extension; scanning similarly named ordinary modules must not invent extension nodes/tabs."
+    },
+    {
+      "upstream_file": "tests/Unit/AiGraphTest.php",
+      "upstream_case": "leaves the graph untouched for a project that does not use the SDK",
+      "rust_test": "upstream_lifecycle_absence::absent_extensions_do_not_invent_nodes_or_tabs",
+      "adaptation": "Laravel Rust0.2 has neither optional PHP extension; scanning similarly named ordinary modules must not invent extension nodes/tabs."
+    },
+    {
+      "upstream_file": "tests/Unit/AiGraphTest.php",
+      "upstream_case": "builds no AI tab for a project without agents",
+      "rust_test": "upstream_lifecycle_absence::absent_extensions_do_not_invent_nodes_or_tabs",
+      "adaptation": "Laravel Rust0.2 has neither optional PHP extension; scanning similarly named ordinary modules must not invent extension nodes/tabs."
+    },
+    {
+      "upstream_file": "tests/Unit/FilamentAnalyzerTest.php",
+      "upstream_case": "returns detected=false when Filament is not installed",
+      "rust_test": "upstream_lifecycle_absence::absent_extensions_do_not_invent_nodes_or_tabs",
+      "adaptation": "Laravel Rust0.2 has neither optional PHP extension; scanning similarly named ordinary modules must not invent extension nodes/tabs."
+    },
+    {
+      "upstream_file": "tests/Unit/ActionClassesTest.php",
+      "upstream_case": "classifies a class under Actions/ as its own kind rather than a service",
+      "rust_test": "upstream_lifecycle_actions::action_placement_recognizes_four_eligible_classes"
+    },
+    {
+      "upstream_file": "tests/Unit/ActionClassesTest.php",
+      "upstream_case": "is on by default",
+      "rust_test": "upstream_lifecycle_actions::action_placement_recognizes_four_eligible_classes"
+    },
+    {
+      "upstream_file": "tests/Unit/ActionClassesTest.php",
+      "upstream_case": "recognises none when it is off, with the roots left alone",
+      "rust_test": "upstream_lifecycle_actions::disabling_actions_preserves_services"
+    },
+    {
+      "upstream_file": "tests/Unit/ActionClassesTest.php",
+      "upstream_case": "reads the flag from laravel-brain.actions.enabled",
+      "rust_test": "upstream_lifecycle_actions::disabling_actions_preserves_services"
+    },
+    {
+      "upstream_file": "tests/Unit/ActionClassesTest.php",
+      "upstream_case": "leaves the controller-action kind alone",
+      "rust_test": "upstream_lifecycle_actions::action_switch_does_not_reclassify_controllers"
+    },
+    {
+      "upstream_file": "tests/Unit/ActionClassesTest.php",
+      "upstream_case": "only ever takes nodes that would otherwise be plain services",
+      "rust_test": "upstream_lifecycle_actions::action_switch_only_transfers_service_nodes"
+    },
+    {
+      "upstream_file": "tests/Unit/ActionClassesTest.php",
+      "upstream_case": "finds action classes in nested subdirectories",
+      "rust_test": "upstream_lifecycle_actions::nested_action_is_classified"
+    },
+    {
+      "upstream_file": "tests/Unit/ActionClassesTest.php",
+      "upstream_case": "leaves a class outside the action roots as a service",
+      "rust_test": "upstream_lifecycle_actions::unrelated_service_has_no_action_metadata"
+    },
+    {
+      "upstream_file": "tests/Unit/ActionClassesTest.php",
+      "upstream_case": "answers nothing for a file outside the action roots",
+      "rust_test": "upstream_lifecycle_actions::unrelated_service_has_no_action_metadata"
+    },
+    {
+      "upstream_file": "tests/Unit/ActionClassesTest.php",
+      "upstream_case": "keeps a job that happens to live under Actions/",
+      "rust_test": "upstream_lifecycle_actions::job_in_actions_keeps_its_kind"
+    },
+    {
+      "upstream_file": "tests/Unit/ActionClassesTest.php",
+      "upstream_case": "keeps a form request that happens to live under Actions/",
+      "rust_test": "upstream_lifecycle_actions::validated_input_in_actions_keeps_its_kind"
+    },
+    {
+      "upstream_file": "tests/Unit/ActionClassesTest.php",
+      "upstream_case": "turns the kind off entirely when the configured paths are empty",
+      "rust_test": "upstream_lifecycle_actions::empty_action_roots_disable_classification"
+    },
+    {
+      "upstream_file": "tests/Unit/ActionClassesTest.php",
+      "upstream_case": "recognises action classes when it is on, with the roots left alone",
+      "rust_test": "upstream_lifecycle_actions::configured_action_roots_work_with_or_without_enable_flag"
+    },
+    {
+      "upstream_file": "tests/Unit/ActionClassesTest.php",
+      "upstream_case": "reads the action roots from laravel-brain.actions.paths",
+      "rust_test": "upstream_lifecycle_actions::configured_action_roots_work_with_or_without_enable_flag"
+    },
+    {
+      "upstream_file": "tests/Unit/ActionClassesTest.php",
+      "upstream_case": "treats the flag as on when the published config predates it",
+      "rust_test": "upstream_lifecycle_actions::configured_action_roots_work_with_or_without_enable_flag"
+    },
+    {
+      "upstream_file": "tests/Unit/ActionClassesTest.php",
+      "upstream_case": "gives back exactly the graph a scan without the kind produces",
+      "rust_test": "upstream_lifecycle_actions::disabled_actions_match_empty_roots"
+    },
+    {
+      "upstream_file": "tests/Unit/ActionClassesTest.php",
+      "upstream_case": "surfaces the single entry method the class is invoked through",
+      "rust_test": "upstream_lifecycle_actions::action_entry_methods_cover_all_original_dataset_variants",
+      "adaptation": "Rust uses the explicit callable entry method call() in place of PHP's magic __invoke()."
+    },
+    {
+      "upstream_file": "tests/Unit/ActionClassesTest.php",
+      "upstream_case": "claims no entry method when the class declares more than one",
+      "rust_test": "upstream_lifecycle_actions::multiple_public_entries_remain_ambiguous"
+    },
+    {
+      "upstream_file": "tests/Unit/ActionClassesTest.php",
+      "upstream_case": "does not count a non-public method as a way in",
+      "rust_test": "upstream_lifecycle_actions::private_handle_does_not_hide_public_call"
+    },
+    {
+      "upstream_file": "tests/Unit/ActionClassesTest.php",
+      "upstream_case": "labels the edge that invokes an action class",
+      "rust_test": "upstream_lifecycle_actions::action_invocation_is_labeled_runs"
+    },
+    {
+      "upstream_file": "tests/Unit/ActionClassesTest.php",
+      "upstream_case": "expands a glob pattern so packages can hold action classes",
+      "rust_test": "upstream_lifecycle_actions::configured_glob_recognizes_package_actions"
+    },
+    {
+      "upstream_file": "tests/Unit/ActionClassesTest.php",
+      "upstream_case": "recognises a file reached through a symlinked package directory",
+      "rust_test": "upstream_lifecycle_actions::symlink_spelling_uses_the_same_action_root"
+    },
+    {
+      "upstream_file": "tests/Unit/ActionClassesTest.php",
+      "upstream_case": "anchors containment at the project root instead of matching a substring",
+      "rust_test": "upstream_lifecycle_actions::action_roots_do_not_claim_other_projects"
+    },
+    {
+      "upstream_file": "tests/Unit/ActionClassesTest.php",
+      "upstream_case": "produces no action classes when the configured roots hold nothing eligible",
+      "rust_test": "upstream_lifecycle_actions::model_root_does_not_turn_models_into_actions"
+    },
+    {
+      "upstream_file": "tests/Unit/BroadcastAnalyzerTest.php",
+      "upstream_case": "reads only the events that advertise themselves as broadcasting",
+      "rust_test": "upstream_lifecycle_broadcast::plain_events_have_no_broadcast_metadata"
+    },
+    {
+      "upstream_file": "tests/Unit/BroadcastAnalyzerTest.php",
+      "upstream_case": "renders a channel built from a property with the property in its place",
+      "rust_test": "upstream_lifecycle_broadcast::channel_patterns_preserve_field_placeholders",
+      "adaptation": "Rust's broadcast derive accepts field interpolation in literal channel patterns."
+    },
+    {
+      "upstream_file": "tests/Unit/BroadcastAnalyzerTest.php",
+      "upstream_case": "renders an interpolated channel the same as a concatenated one",
+      "rust_test": "upstream_lifecycle_broadcast::channel_patterns_preserve_field_placeholders",
+      "adaptation": "Rust's broadcast derive accepts field interpolation in literal channel patterns."
+    },
+    {
+      "upstream_file": "tests/Unit/BroadcastAnalyzerTest.php",
+      "upstream_case": "reads the name subscribers actually listen for",
+      "rust_test": "upstream_lifecycle_broadcast::explicit_broadcast_name"
+    },
+    {
+      "upstream_file": "tests/Unit/BroadcastEdgesTest.php",
+      "upstream_case": "joins an event to the channel route that authorises it, across two spellings",
+      "rust_test": "upstream_lifecycle_broadcast::channel_placeholder_names_match_authorization_pattern"
+    },
+    {
+      "upstream_file": "tests/Unit/BroadcastEdgesTest.php",
+      "upstream_case": "joins a presence channel and a plain one the same way",
+      "rust_test": "upstream_lifecycle_broadcast::presence_channel_matches_authorization_pattern",
+      "adaptation": "Rust public broadcasts have no authorization route; the applicable presence/private route joins share pattern matching."
+    },
+    {
+      "upstream_file": "tests/Unit/BroadcastEdgesTest.php",
+      "upstream_case": "does not let a placeholder match a literal segment",
+      "rust_test": "upstream_lifecycle_broadcast::literal_event_segment_does_not_match_route_placeholder"
+    },
+    {
+      "upstream_file": "tests/Unit/BroadcastEdgesTest.php",
+      "upstream_case": "does not let a placeholder on the event side swallow a declared literal",
+      "rust_test": "upstream_lifecycle_broadcast::event_placeholder_does_not_match_literal_route_segment"
+    },
+    {
+      "upstream_file": "tests/Unit/BroadcastEdgesTest.php",
+      "upstream_case": "refuses a computed name even when its shape would fit a declared channel",
+      "rust_test": "upstream_lifecycle_broadcast::entirely_computed_pattern_is_not_a_proven_channel"
+    },
+    {
+      "upstream_file": "tests/Unit/BroadcastChannelTabTest.php",
+      "upstream_case": "shows the events that broadcast onto a channel in that channel\u2019s tab",
+      "rust_test": "upstream_lifecycle_broadcast::channel_tab_contains_incoming_event"
+    },
+    {
+      "upstream_file": "tests/Unit/BroadcastChannelTabTest.php",
+      "upstream_case": "does not drag the broadcasting event\u2019s own subtree into the channel tab",
+      "rust_test": "upstream_lifecycle_broadcast::channel_tab_does_not_follow_event_listeners"
+    },
+    {
+      "upstream_file": "tests/Unit/BroadcastAnalyzerTest.php",
+      "upstream_case": "reports a channel it cannot read as computed instead of guessing one",
+      "rust_test": "upstream_lifecycle_broadcast::dynamic_channel_is_explicit_and_unwired"
+    },
+    {
+      "upstream_file": "tests/Unit/BroadcastEdgesTest.php",
+      "upstream_case": "draws no edge for a channel whose name is only known at runtime",
+      "rust_test": "upstream_lifecycle_broadcast::dynamic_channel_is_explicit_and_unwired"
+    },
+    {
+      "upstream_file": "tests/Unit/BroadcastAnalyzerTest.php",
+      "upstream_case": "tells a queued broadcast from one sent there and then",
+      "rust_test": "upstream_lifecycle_broadcast::immediate_broadcast_differs_from_queued_default"
+    },
+    {
+      "upstream_file": "tests/Unit/BroadcastAnalyzerTest.php",
+      "upstream_case": "reports the promises an event makes about its payload and its queue",
+      "rust_test": "upstream_lifecycle_broadcast::manual_broadcast_facts_and_pattern",
+      "adaptation": "Rust queue placement is global/per-dispatch, not a per-event property; custom payload, conditional delivery and immediate delivery are per-event trait/macro contracts."
+    },
+    {
+      "upstream_file": "tests/Unit/BroadcastEdgesTest.php",
+      "upstream_case": "carries what the event promises onto the node",
+      "rust_test": "upstream_lifecycle_broadcast::manual_broadcast_facts_and_pattern",
+      "adaptation": "Rust queue placement is global/per-dispatch, not a per-event property; custom payload, conditional delivery and immediate delivery are per-event trait/macro contracts."
+    },
+    {
+      "upstream_file": "tests/Unit/ChannelAnalyzerTest.php",
+      "upstream_case": "finds channels registered through the Broadcast facade",
+      "rust_test": "upstream_lifecycle_broadcast::native_channel_registration",
+      "adaptation": "Rust registers channel authorization through a typed Channels receiver."
+    },
+    {
+      "upstream_file": "tests/Unit/ChannelAnalyzerTest.php",
+      "upstream_case": "ignores a wrapper class that was not configured as a registrar",
+      "rust_test": "upstream_lifecycle_broadcast::unconfigured_channel_wrapper_is_not_assumed"
+    },
+    {
+      "upstream_file": "tests/Unit/ChannelAnalyzerTest.php",
+      "upstream_case": "finds channels registered through a configured registrar",
+      "rust_test": "upstream_lifecycle_broadcast::configured_registrar_short_and_qualified_names"
+    },
+    {
+      "upstream_file": "tests/Unit/ChannelAnalyzerTest.php",
+      "upstream_case": "accepts a registrar written as a fully qualified class name",
+      "rust_test": "upstream_lifecycle_broadcast::configured_registrar_short_and_qualified_names"
+    },
+    {
+      "upstream_file": "tests/Unit/ChannelAnalyzerTest.php",
+      "upstream_case": "keeps recognising the Broadcast facade when registrars are configured",
+      "rust_test": "upstream_lifecycle_broadcast::configured_registrar_short_and_qualified_names"
+    },
+    {
+      "upstream_file": "tests/Unit/QueueDeferralTest.php",
+      "upstream_case": "reports not observable when the event defers itself, whatever listens to it",
+      "rust_test": "upstream_lifecycle_deferral::deferred_event_and_normal_listener_wait",
+      "adaptation": "Rust's default event/listener pair defers until commit; #[listener(at_dispatch)] is an explicit override, unlike PHP's forced after-commit event contract."
+    },
+    {
+      "upstream_file": "tests/Unit/QueueDeferralTest.php",
+      "upstream_case": "reports not observable when nothing listens, because nobody can act early",
+      "rust_test": "upstream_lifecycle_deferral::immediate_orphan_is_not_observable"
+    },
+    {
+      "upstream_file": "tests/Unit/QueueDeferralTest.php",
+      "upstream_case": "reports not observable when every listener is queued and the queue waits for the commit",
+      "rust_test": "upstream_lifecycle_deferral::queued_listener_waits_even_when_event_is_immediate"
+    },
+    {
+      "upstream_file": "tests/Unit/QueueDeferralTest.php",
+      "upstream_case": "reports observable when a listener runs synchronously, however the queue is configured",
+      "rust_test": "upstream_lifecycle_deferral::synchronous_immediate_listener_observes"
+    },
+    {
+      "upstream_file": "tests/Unit/QueueDeferralTest.php",
+      "upstream_case": "reports observable when one listener of several is synchronous",
+      "rust_test": "upstream_lifecycle_deferral::one_early_listener_is_enough"
+    },
+    {
+      "upstream_file": "tests/Unit/QueueDeferralTest.php",
+      "upstream_case": "reads ShouldQueue through inheritance",
+      "rust_test": "upstream_lifecycle_deferral::queued_contract_distinguishes_function_and_impl",
+      "adaptation": "Rust expresses the queued contract directly on #[listener(queued)] functions/impls, with no class inheritance."
+    },
+    {
+      "upstream_file": "tests/Unit/EventAnalyzerTest.php",
+      "upstream_case": "finds every event class in the configured directories",
+      "rust_test": "upstream_lifecycle_events::event_inventory_includes_undispatched_events"
+    },
+    {
+      "upstream_file": "tests/Unit/EventAnalyzerTest.php",
+      "upstream_case": "skips an abstract base event, which is never dispatched",
+      "rust_test": "upstream_lifecycle_events::abstract_event_contract_is_not_event_instance",
+      "adaptation": "Rust's non-instantiable trait is the abstract contract; concrete Event implementations are dispatchable."
+    },
+    {
+      "upstream_file": "tests/Unit/EventAnalyzerTest.php",
+      "upstream_case": "reads promoted constructor properties as payload",
+      "rust_test": "upstream_lifecycle_events::event_payload_is_public_fields"
+    },
+    {
+      "upstream_file": "tests/Unit/EventAnalyzerTest.php",
+      "upstream_case": "leaves out non-public properties, which a consumer cannot read",
+      "rust_test": "upstream_lifecycle_events::event_payload_is_public_fields"
+    },
+    {
+      "upstream_file": "tests/Unit/EventAnalyzerTest.php",
+      "upstream_case": "finds the events a listener dispatches, continuing the chain",
+      "rust_test": "upstream_lifecycle_events::event_chain_dispatches_second_event"
+    },
+    {
+      "upstream_file": "tests/Unit/EventsTabTest.php",
+      "upstream_case": "links a listener back to the event it fires, so a chain is visible",
+      "rust_test": "upstream_lifecycle_events::event_chain_dispatches_second_event"
+    },
+    {
+      "upstream_file": "tests/Unit/EventAnalyzerTest.php",
+      "upstream_case": "ignores a constructed class that is not a known event",
+      "rust_test": "upstream_lifecycle_events::ordinary_construction_is_not_event_dispatch"
+    },
+    {
+      "upstream_file": "tests/Unit/EventsTabTest.php",
+      "upstream_case": "does not invent a second hop to an event it does not know",
+      "rust_test": "upstream_lifecycle_events::ordinary_construction_is_not_event_dispatch"
+    },
+    {
+      "upstream_file": "tests/Unit/EventFactsTest.php",
+      "upstream_case": "stamps an event node on a graph that is not the events tab",
+      "rust_test": "upstream_lifecycle_events::route_tab_keeps_event_metadata_and_listener"
+    },
+    {
+      "upstream_file": "tests/Unit/EventFactsTest.php",
+      "upstream_case": "keeps the data the graph builder already put on the node",
+      "rust_test": "upstream_lifecycle_events::route_tab_keeps_event_metadata_and_listener"
+    },
+    {
+      "upstream_file": "tests/Unit/ListenerReachesTheRouteTabTest.php",
+      "upstream_case": "keeps the listener reachable from the tab of the route that dispatches it",
+      "rust_test": "upstream_lifecycle_events::route_tab_keeps_event_metadata_and_listener"
+    },
+    {
+      "upstream_file": "tests/Unit/EventFactsTest.php",
+      "upstream_case": "leaves nodes of every other type alone",
+      "rust_test": "upstream_lifecycle_events::event_facts_do_not_leak_to_other_kinds"
+    },
+    {
+      "upstream_file": "tests/Unit/EventFactsTest.php",
+      "upstream_case": "treats an event it has never heard of as an orphan rather than failing",
+      "rust_test": "upstream_lifecycle_events::undispatched_unconsumed_event_is_orphan"
+    },
+    {
+      "upstream_file": "tests/Unit/EventsTabTest.php",
+      "upstream_case": "marks an event nothing listens to",
+      "rust_test": "upstream_lifecycle_events::undispatched_unconsumed_event_is_orphan"
+    },
+    {
+      "upstream_file": "tests/Unit/EventsTabTest.php",
+      "upstream_case": "counts the listeners attached to an event",
+      "rust_test": "upstream_lifecycle_events::event_counts_listener"
+    },
+    {
+      "upstream_file": "tests/Unit/EventsTabTest.php",
+      "upstream_case": "builds no tab when the application has no events",
+      "rust_test": "upstream_lifecycle_events::no_empty_events_tab"
+    },
+    {
+      "upstream_file": "tests/Unit/EventsTabTest.php",
+      "upstream_case": "keeps an event named only by a listener edge",
+      "rust_test": "upstream_lifecycle_events::events_tab_contains_listener_node"
+    },
+    {
+      "upstream_file": "tests/Unit/ListenerReachesTheRouteTabTest.php",
+      "upstream_case": "puts the dispatched event on one node, not two",
+      "rust_test": "upstream_lifecycle_events::event_has_one_canonical_identity"
+    },
+    {
+      "upstream_file": "tests/Unit/ListenerAnalyzerTest.php",
+      "upstream_case": "connects a dispatched event to its listener in the graph",
+      "rust_test": "upstream_lifecycle_events::event_listener_edge_is_labeled"
+    },
+    {
+      "upstream_file": "tests/Unit/ListenerAnalyzerTest.php",
+      "upstream_case": "discovers an event \u2192 listener edge by convention",
+      "rust_test": "upstream_lifecycle_events::tagged_listener_discovery",
+      "adaptation": "Rust discovers tagged function listeners; a Rust function value is its invokable callback."
+    },
+    {
+      "upstream_file": "tests/Unit/ListenerAnalyzerTest.php",
+      "upstream_case": "discovers an invokable listener",
+      "rust_test": "upstream_lifecycle_events::tagged_listener_discovery",
+      "adaptation": "Rust discovers tagged function listeners; a Rust function value is its invokable callback."
+    },
+    {
+      "upstream_file": "tests/Unit/ListenerAnalyzerTest.php",
+      "upstream_case": "discovers a listener registered via the #[AsEventListener] attribute",
+      "rust_test": "upstream_lifecycle_events::tagged_listener_discovery",
+      "adaptation": "Rust discovers tagged function listeners; a Rust function value is its invokable callback."
+    },
+    {
+      "upstream_file": "tests/Unit/ListenerAnalyzerTest.php",
+      "upstream_case": "discovers a listener registered via the $listen array",
+      "rust_test": "upstream_lifecycle_events::explicit_listener_registration_resolves_alias_and_method",
+      "adaptation": "Rust's explicit Dispatcher::listen(callback) receives a typed callback rather than PHP's array/string representations."
+    },
+    {
+      "upstream_file": "tests/Unit/ListenerAnalyzerTest.php",
+      "upstream_case": "resolves a single (non-array) listener value in $listen",
+      "rust_test": "upstream_lifecycle_events::explicit_listener_registration_resolves_alias_and_method",
+      "adaptation": "Rust's explicit Dispatcher::listen(callback) receives a typed callback rather than PHP's array/string representations."
+    },
+    {
+      "upstream_file": "tests/Unit/ListenerAnalyzerTest.php",
+      "upstream_case": "resolves an aliased event import and the [Class, method] tuple form",
+      "rust_test": "upstream_lifecycle_events::explicit_listener_registration_resolves_alias_and_method",
+      "adaptation": "Rust's explicit Dispatcher::listen(callback) receives a typed callback rather than PHP's array/string representations."
+    },
+    {
+      "upstream_file": "tests/Unit/EventFactsTest.php",
+      "upstream_case": "counts a listener once when several edges name it",
+      "rust_test": "upstream_lifecycle_events::automatic_and_explicit_listener_edges_deduplicate"
+    },
+    {
+      "upstream_file": "tests/Unit/ListenerAnalyzerTest.php",
+      "upstream_case": "does not duplicate a listener registered by both convention and $listen",
+      "rust_test": "upstream_lifecycle_events::automatic_and_explicit_listener_edges_deduplicate"
+    },
+    {
+      "upstream_file": "tests/Unit/ListenerAnalyzerTest.php",
+      "upstream_case": "does not emit an edge for a listener registered nowhere",
+      "rust_test": "upstream_lifecycle_events::unregistered_listener_looking_function_has_no_subscription"
+    },
+    {
+      "upstream_file": "tests/Unit/EventAnalyzerTest.php",
+      "upstream_case": "names events that only a listener edge knows about",
+      "rust_test": "upstream_lifecycle_events::event_outside_conventional_module_is_linked"
+    },
+    {
+      "upstream_file": "tests/Unit/ListenerAnalyzerTest.php",
+      "upstream_case": "discovers a listener registered via a class-level #[AsEventListener] attribute",
+      "rust_test": "upstream_lifecycle_events::queued_impl_registers_handle_not_failed_hook",
+      "adaptation": "Rust permits #[listener(queued)] on an impl block with the handle callback."
+    },
+    {
+      "upstream_file": "tests/Unit/ListenerAnalyzerTest.php",
+      "upstream_case": "reads the positional method argument of #[AsEventListener]",
+      "rust_test": "upstream_lifecycle_events::explicit_registration_keeps_selected_callback",
+      "adaptation": "The selected Rust callback is a function path; it does not have PHP's string/Class@method encoding."
+    },
+    {
+      "upstream_file": "tests/Unit/ListenerAnalyzerTest.php",
+      "upstream_case": "resolves the Class@method and string-FQCN-key forms in $listen",
+      "rust_test": "upstream_lifecycle_events::explicit_registration_keeps_selected_callback",
+      "adaptation": "The selected Rust callback is a function path; it does not have PHP's string/Class@method encoding."
+    },
+    {
+      "upstream_file": "tests/Unit/ListenerAnalyzerTest.php",
+      "upstream_case": "discovers subscriber handlers from listen() calls and the returned map",
+      "rust_test": "upstream_lifecycle_events::subscriber_registration_lists_multiple_handlers",
+      "adaptation": "Rust has imperative Dispatcher::listen registrations; its dispatcher has no returned subscriber-map API."
+    },
+    {
+      "upstream_file": "tests/Unit/JobGroupsTest.php",
+      "upstream_case": "reads a chain dispatched through the Bus facade, in order",
+      "rust_test": "upstream_lifecycle_groups::chain_keeps_order",
+      "adaptation": "Rust accepts heterogeneous tuples through queue::chain."
+    },
+    {
+      "upstream_file": "tests/Unit/MethodTracerJobGroupsTest.php",
+      "upstream_case": "records a Bus chain as one region, in dispatch order",
+      "rust_test": "upstream_lifecycle_groups::chain_keeps_order",
+      "adaptation": "Rust accepts heterogeneous tuples through queue::chain."
+    },
+    {
+      "upstream_file": "tests/Unit/JobGroupsTest.php",
+      "upstream_case": "reads a batch, and the entries written as ::class",
+      "rust_test": "upstream_lifecycle_groups::batch_members_have_no_order_numbers",
+      "adaptation": "Rust unit values replace PHP class references in the typed batch tuple."
+    },
+    {
+      "upstream_file": "tests/Unit/MethodTracerJobGroupsTest.php",
+      "upstream_case": "numbers two chains in one method apart",
+      "rust_test": "upstream_lifecycle_groups::two_chains_same_line_have_distinct_regions"
+    },
+    {
+      "upstream_file": "tests/Unit/JobGroupsTest.php",
+      "upstream_case": "reports a chain holding an entry it cannot name, and keeps the ones it can",
+      "rust_test": "upstream_lifecycle_groups::unknown_job_consumes_its_position"
+    },
+    {
+      "upstream_file": "tests/Unit/MethodTracerJobGroupsTest.php",
+      "upstream_case": "keeps the readable jobs of a chain and flags the method as dispatching an unknown one",
+      "rust_test": "upstream_lifecycle_groups::unknown_job_consumes_its_position"
+    },
+    {
+      "upstream_file": "tests/Unit/MethodTracerUnresolvedDispatchTest.php",
+      "upstream_case": "resolves the literal job of a partial chain and still flags the opaque entry",
+      "rust_test": "upstream_lifecycle_groups::unknown_job_consumes_its_position"
+    },
+    {
+      "upstream_file": "tests/Unit/JobGroupsTest.php",
+      "upstream_case": "reports a group whose argument is not an array literal at all",
+      "rust_test": "upstream_lifecycle_groups::opaque_collection_is_unresolved_without_invented_jobs"
+    },
+    {
+      "upstream_file": "tests/Unit/JobGroupsTest.php",
+      "upstream_case": "is not a dispatch site when nothing was passed",
+      "rust_test": "upstream_lifecycle_groups::empty_invalid_group_call_does_not_invent_dispatch"
+    },
+    {
+      "upstream_file": "tests/Unit/JobGroupsTest.php",
+      "upstream_case": "leaves a domain method named chain alone",
+      "rust_test": "upstream_lifecycle_groups::domain_chain_is_not_job_group"
+    },
+    {
+      "upstream_file": "tests/Unit/MethodTracerJobGroupsTest.php",
+      "upstream_case": "records nothing for a domain method that happens to be called chain",
+      "rust_test": "upstream_lifecycle_groups::domain_chain_is_not_job_group"
+    },
+    {
+      "upstream_file": "tests/Unit/MethodTracerJobGroupsTest.php",
+      "upstream_case": "reads no chain at all when the feature is switched off",
+      "rust_test": "upstream_lifecycle_groups::disabled_group_boundary_preserves_jobs"
+    },
+    {
+      "upstream_file": "tests/Unit/ProjectAnalyzerJobGroupsConfigTest.php",
+      "upstream_case": "switches the tracer off when the config says so",
+      "rust_test": "upstream_lifecycle_groups::disabled_group_boundary_preserves_jobs"
+    },
+    {
+      "upstream_file": "tests/Unit/MethodTracerJobGroupsTest.php",
+      "upstream_case": "reads no batch either, and still says when an entry could not be read",
+      "rust_test": "upstream_lifecycle_groups::disabled_batch_keeps_uncertainty"
+    },
+    {
+      "upstream_file": "tests/Unit/ProjectAnalyzerJobGroupsConfigTest.php",
+      "upstream_case": "switches the tracer on when the config says so",
+      "rust_test": "upstream_lifecycle_groups::group_boundary_defaults_on"
+    },
+    {
+      "upstream_file": "tests/Unit/ProjectAnalyzerJobGroupsConfigTest.php",
+      "upstream_case": "reads chains and batches when nothing was configured at all",
+      "rust_test": "upstream_lifecycle_groups::group_boundary_defaults_on"
+    },
+    {
+      "upstream_file": "tests/Unit/MethodTracerJobGroupsTest.php",
+      "upstream_case": "names the head of a pending dispatch without dispatching it twice",
+      "rust_test": "upstream_lifecycle_groups::appended_chain_has_one_head",
+      "adaptation": "Rust appends work through PendingChain::then before awaiting the chain."
+    },
+    {
+      "upstream_file": "tests/Unit/MethodTracerBusDispatchTest.php",
+      "upstream_case": "traces jobs dispatched through the Bus facade (dispatch, chain, batch)",
+      "rust_test": "upstream_lifecycle_groups::native_dispatch_chain_batch_all_reach_jobs"
+    },
+    {
+      "upstream_file": "tests/Unit/MethodTracerJobGroupsTest.php",
+      "upstream_case": "still reads the chain and batch forms of the older Bus fixture",
+      "rust_test": "upstream_lifecycle_groups::native_dispatch_chain_batch_all_reach_jobs"
+    },
+    {
+      "upstream_file": "tests/Unit/MethodTracerDispatchHelpersTest.php",
+      "upstream_case": "traces $this->dispatch(), $this->dispatchSync() and dispatch_sync() job dispatches",
+      "rust_test": "upstream_lifecycle_groups::native_dispatch_helpers",
+      "adaptation": "Rust generated job methods and native queue dispatch_sync replace DispatchesJobs trait helpers."
+    },
+    {
+      "upstream_file": "tests/Unit/MethodTracerJobGroupsTest.php",
+      "upstream_case": "records a batch, and the transaction it was dispatched inside, as separate regions",
+      "rust_test": "upstream_lifecycle_groups::batch_and_transaction_are_both_present"
+    },
+    {
+      "upstream_file": "tests/Unit/MethodTracerUnresolvedDispatchTest.php",
+      "upstream_case": "reports a method that dispatches a job it cannot resolve statically",
+      "rust_test": "upstream_lifecycle_groups::unknown_dispatch_remains_diagnostic_and_known_job_survives"
+    },
+    {
+      "upstream_file": "tests/Unit/MethodTracerUnresolvedDispatchTest.php",
+      "upstream_case": "flags a single Bus::dispatch of an opaque job",
+      "rust_test": "upstream_lifecycle_groups::unknown_dispatch_remains_diagnostic_and_known_job_survives"
+    },
+    {
+      "upstream_file": "tests/Unit/MethodTracerUnresolvedDispatchTest.php",
+      "upstream_case": "never emits the unresolved marker as a real edge",
+      "rust_test": "upstream_lifecycle_groups::unknown_dispatch_remains_diagnostic_and_known_job_survives"
+    },
+    {
+      "upstream_file": "tests/Unit/MethodTracerUnresolvedDispatchTest.php",
+      "upstream_case": "does not flag a fully-resolved dispatcher as unresolved",
+      "rust_test": "upstream_lifecycle_groups::fully_known_dispatch_is_not_uncertain"
+    },
+    {
+      "upstream_file": "tests/Unit/MethodTracerUnresolvedDispatchTest.php",
+      "upstream_case": "accumulates unresolved dispatchers across traceMethod calls",
+      "rust_test": "upstream_lifecycle_groups::uncertainty_keeps_multiple_callers"
+    },
+    {
+      "upstream_file": "tests/Unit/MethodTracerUnresolvedDispatchTest.php",
+      "upstream_case": "resolves and flags a configured custom dispatch helper",
+      "rust_test": "upstream_lifecycle_groups::configured_custom_dispatch_helper"
+    },
+    {
+      "upstream_file": "tests/Unit/MethodTracerUnresolvedDispatchTest.php",
+      "upstream_case": "ignores a custom dispatch helper that is not configured",
+      "rust_test": "upstream_lifecycle_groups::unconfigured_custom_dispatch_helper_is_ordinary_call"
+    },
+    {
+      "upstream_file": "tests/Unit/MethodTracerUnresolvedDispatchTest.php",
+      "upstream_case": "does not flag Livewire-style event dispatches or no-arg calls",
+      "rust_test": "upstream_lifecycle_groups::domain_dispatch_methods_are_not_queue_calls",
+      "adaptation": "No Livewire runtime in Rust; ordinary application dispatch methods must not become job-dispatch diagnostics."
+    },
+    {
+      "upstream_file": "tests/Unit/JobGroupsTest.php",
+      "upstream_case": "puts the job withChain was called on at the head of the sequence",
+      "rust_test": "upstream_lifecycle_groups::native_chain_forms_keep_head_and_tail",
+      "adaptation": "Rust has one PendingChain API: queue::chain(head).then(tail), or a tuple/iterable. Preserve head order and one dispatch edge across its native forms; PHP pending-dispatch/withChain spellings do not exist."
+    },
+    {
+      "upstream_file": "tests/Unit/JobGroupsTest.php",
+      "upstream_case": "puts the dispatched job at the head of a chain appended to it",
+      "rust_test": "upstream_lifecycle_groups::native_chain_forms_keep_head_and_tail",
+      "adaptation": "Rust has one PendingChain API: queue::chain(head).then(tail), or a tuple/iterable. Preserve head order and one dispatch edge across its native forms; PHP pending-dispatch/withChain spellings do not exist."
+    },
+    {
+      "upstream_file": "tests/Unit/JobGroupsTest.php",
+      "upstream_case": "reads the head through the static dispatch verb",
+      "rust_test": "upstream_lifecycle_groups::native_chain_forms_keep_head_and_tail",
+      "adaptation": "Rust has one PendingChain API: queue::chain(head).then(tail), or a tuple/iterable. Preserve head order and one dispatch edge across its native forms; PHP pending-dispatch/withChain spellings do not exist."
+    },
+    {
+      "upstream_file": "tests/Unit/JobGroupsTest.php",
+      "upstream_case": "takes the head of a facade dispatch from its argument, not from the facade",
+      "rust_test": "upstream_lifecycle_groups::native_chain_forms_keep_head_and_tail",
+      "adaptation": "Rust has one PendingChain API: queue::chain(head).then(tail), or a tuple/iterable. Preserve head order and one dispatch edge across its native forms; PHP pending-dispatch/withChain spellings do not exist."
+    },
+    {
+      "upstream_file": "tests/Unit/MethodTracerJobGroupsTest.php",
+      "upstream_case": "records the head of withChain, which no dispatch verb would report",
+      "rust_test": "upstream_lifecycle_groups::native_chain_forms_keep_head_and_tail",
+      "adaptation": "Rust has one PendingChain API: queue::chain(head).then(tail), or a tuple/iterable. Preserve head order and one dispatch edge across its native forms; PHP pending-dispatch/withChain spellings do not exist."
+    },
+    {
+      "upstream_file": "tests/Unit/JobAnalyzerTest.php",
+      "upstream_case": "reads the retry envelope a job declares as properties",
+      "rust_test": "upstream_lifecycle_jobs::retry_envelope",
+      "adaptation": "Rust declares typed retry/timeout options on #[job], not PHP public properties."
+    },
+    {
+      "upstream_file": "tests/Unit/JobAnalyzerTest.php",
+      "upstream_case": "reads a typed property, not only an untyped one",
+      "rust_test": "upstream_lifecycle_jobs::retry_envelope",
+      "adaptation": "Rust declares typed retry/timeout options on #[job], not PHP public properties."
+    },
+    {
+      "upstream_file": "tests/Unit/JobAnalyzerTest.php",
+      "upstream_case": "treats a true property as the flag it is",
+      "rust_test": "upstream_lifecycle_jobs::queued_jobs_defer_by_native_default",
+      "adaptation": "Laravel Rust queue::dispatch defers inside a transaction by default; no per-job PHP afterCommit property exists."
+    },
+    {
+      "upstream_file": "tests/Unit/JobAnalyzerTest.php",
+      "upstream_case": "takes the value from a method whose body is just a return",
+      "rust_test": "upstream_lifecycle_jobs::constant_backoff_is_readable",
+      "adaptation": "The Rust #[job] option is a typed source expression; a one-delay backoff is represented as an array."
+    },
+    {
+      "upstream_file": "tests/Unit/JobAnalyzerTest.php",
+      "upstream_case": "reports a fact the class computes rather than inventing a number for it",
+      "rust_test": "upstream_lifecycle_jobs::computed_retry_duration_is_uncertain",
+      "adaptation": "Rust retry_for is the retry lifetime option corresponding to PHP retryUntil."
+    },
+    {
+      "upstream_file": "tests/Unit/JobAnalyzerTest.php",
+      "upstream_case": "names the middleware class, not the chained configuration around it",
+      "rust_test": "upstream_lifecycle_jobs::middleware_types_are_named_from_typed_return"
+    },
+    {
+      "upstream_file": "tests/Unit/JobAnalyzerTest.php",
+      "upstream_case": "reads middleware declared as a class name without constructing it",
+      "rust_test": "upstream_lifecycle_jobs::middleware_types_are_named_from_typed_return"
+    },
+    {
+      "upstream_file": "tests/Unit/JobAnalyzerTest.php",
+      "upstream_case": "says nothing at all about a job that declares nothing",
+      "rust_test": "upstream_lifecycle_jobs::plain_job_has_no_invented_envelope",
+      "adaptation": "Preserve native queue semantics but emit no invented retry/timeout values for an unconfigured job."
+    },
+    {
+      "upstream_file": "tests/Unit/ObserverAnalyzerTest.php",
+      "upstream_case": "discovers an observer registered via a single #[ObservedBy] attribute",
+      "rust_test": "upstream_lifecycle_observers::single_model_observer",
+      "adaptation": "Laravel Rust observes model events through tagged typed listeners."
+    },
+    {
+      "upstream_file": "tests/Unit/ObserverAnalyzerTest.php",
+      "upstream_case": "discovers every observer in an #[ObservedBy([...])] array attribute",
+      "rust_test": "upstream_lifecycle_observers::every_observer_of_model_is_present"
+    },
+    {
+      "upstream_file": "tests/Unit/ObserverAnalyzerTest.php",
+      "upstream_case": "discovers an observer registered via Model::observe() in a provider",
+      "rust_test": "upstream_lifecycle_observers::explicit_model_event_observer",
+      "adaptation": "Explicit Rust Dispatcher::listen callbacks replace Model::observe registration forms."
+    },
+    {
+      "upstream_file": "tests/Unit/ObserverAnalyzerTest.php",
+      "upstream_case": "discovers an observer from the array form of Model::observe()",
+      "rust_test": "upstream_lifecycle_observers::explicit_model_event_observer",
+      "adaptation": "Explicit Rust Dispatcher::listen callbacks replace Model::observe registration forms."
+    },
+    {
+      "upstream_file": "tests/Unit/ObserverAnalyzerTest.php",
+      "upstream_case": "de-duplicates an observer registered by both #[ObservedBy] and observe()",
+      "rust_test": "upstream_lifecycle_observers::discovered_and_explicit_observer_deduplicates"
+    },
+    {
+      "upstream_file": "tests/Unit/ObserverAnalyzerTest.php",
+      "upstream_case": "does not invent observers for a model that registers none",
+      "rust_test": "upstream_lifecycle_observers::observer_does_not_leak_between_models"
+    },
+    {
+      "upstream_file": "tests/Unit/ObserverAnalyzerTest.php",
+      "upstream_case": "resolves an aliased #[ObservedBy] import to the real observer FQCN",
+      "rust_test": "upstream_lifecycle_observers::aliased_model_event_resolves",
+      "adaptation": "Rust uses resolved function/type paths rather than runtime string callback names."
+    },
+    {
+      "upstream_file": "tests/Unit/ObserverAnalyzerTest.php",
+      "upstream_case": "resolves a string-literal observer reference in observe()",
+      "rust_test": "upstream_lifecycle_observers::aliased_model_event_resolves",
+      "adaptation": "Rust uses resolved function/type paths rather than runtime string callback names."
+    },
+    {
+      "upstream_file": "tests/Unit/ObserverAnalyzerTest.php",
+      "upstream_case": "wires a model \u2192 observer edge into the graph",
+      "rust_test": "upstream_lifecycle_observers::canonical_model_connects_event_and_observer"
+    },
+    {
+      "upstream_file": "tests/Unit/ObserverAnalyzerTest.php",
+      "upstream_case": "hangs the observer edge off the same model node as the fired-event edge",
+      "rust_test": "upstream_lifecycle_observers::canonical_model_connects_event_and_observer"
+    },
+    {
+      "upstream_file": "tests/Unit/ObserverAnalyzerTest.php",
+      "upstream_case": "discovers a self/static::observe() call inside the model itself",
+      "rust_test": "upstream_lifecycle_observers::model_registers_own_event_callback_by_self"
+    },
+    {
+      "upstream_file": "tests/Unit/ServiceMemberInspectorTest.php",
+      "upstream_case": "attaches the service class's own member list to its node, private methods included",
+      "rust_test": "upstream_lifecycle_resolution::own_members_include_private"
+    },
+    {
+      "upstream_file": "tests/Unit/ServiceMemberInspectorTest.php",
+      "upstream_case": "carries each member's visibility, params, and return type",
+      "rust_test": "upstream_lifecycle_resolution::member_signature"
+    },
+    {
+      "upstream_file": "tests/Unit/ServiceMemberInspectorTest.php",
+      "upstream_case": "marks the traced method invoked and its uncalled sibling not invoked",
+      "rust_test": "upstream_lifecycle_resolution::invoked_is_based_on_call_edges"
+    },
+    {
+      "upstream_file": "tests/Unit/ControllerAnalyzerTest.php",
+      "upstream_case": "resolves controller files from routes",
+      "rust_test": "upstream_lifecycle_resolution::route_handler_file_resolves"
+    },
+    {
+      "upstream_file": "tests/Unit/ControllerAnalyzerTest.php",
+      "upstream_case": "extracts constructor dependencies",
+      "rust_test": "upstream_lifecycle_resolution::constructor_field_dependency_resolves",
+      "adaptation": "Rust constructor-initialized struct fields preserve dependency type identity."
+    },
+    {
+      "upstream_file": "tests/Unit/MethodTracerResolutionTest.php",
+      "upstream_case": "resolves a same-namespace sibling injected as a constructor dependency",
+      "rust_test": "upstream_lifecycle_resolution::constructor_field_dependency_resolves",
+      "adaptation": "Rust constructor-initialized struct fields preserve dependency type identity."
+    },
+    {
+      "upstream_file": "tests/Unit/ControllerAnalyzerTest.php",
+      "upstream_case": "finds methods on controllers",
+      "rust_test": "upstream_lifecycle_resolution::controller_member_methods"
+    },
+    {
+      "upstream_file": "tests/Unit/MethodTracerResolutionTest.php",
+      "upstream_case": "resolves a same-namespace sibling so the call chain is not lost",
+      "rust_test": "upstream_lifecycle_resolution::same_module_service_static_and_local_calls"
+    },
+    {
+      "upstream_file": "tests/Unit/MethodTracerResolutionTest.php",
+      "upstream_case": "resolves a same-namespace type stored in a variable (assign then call)",
+      "rust_test": "upstream_lifecycle_resolution::same_module_service_static_and_local_calls"
+    },
+    {
+      "upstream_file": "tests/Unit/MethodTracerResolutionTest.php",
+      "upstream_case": "traces a same-namespace reference exactly as it traces the same class imported",
+      "rust_test": "upstream_lifecycle_resolution::direct_and_imported_service_have_same_target"
+    },
+    {
+      "upstream_file": "tests/Unit/MethodTracerResolutionTest.php",
+      "upstream_case": "resolves a same-namespace job passed to dispatch()",
+      "rust_test": "upstream_lifecycle_resolution::same_namespace_job_dispatch"
+    },
+    {
+      "upstream_file": "tests/Unit/MethodTracerResolutionTest.php",
+      "upstream_case": "resolves a method-level dependency injected into an Artisan Command handle()",
+      "rust_test": "upstream_lifecycle_resolution::command_injected_service_is_traced"
+    },
+    {
+      "upstream_file": "tests/Unit/MethodTracerResolutionTest.php",
+      "upstream_case": "does not trace a Console Command self-call to its own inherited I/O methods",
+      "rust_test": "upstream_lifecycle_resolution::console_io_does_not_create_application_methods",
+      "adaptation": "Rust console output comes from the external Console dependency; no application method should be invented for it."
+    },
+    {
+      "upstream_file": "tests/Unit/MethodTracerAnonymousClassTest.php",
+      "upstream_case": "traces the real method body, not a same-named method of an anonymous class inside it",
+      "rust_test": "upstream_lifecycle_resolution::local_type_method_cannot_replace_enclosing_method",
+      "adaptation": "Rust local type with a same-named method exercises declaration-body isolation without PHP anonymous classes."
+    },
+    {
+      "upstream_file": "tests/Unit/MethodTracerResolutionTest.php",
+      "upstream_case": "resolves a same-namespace model named in authorize()",
+      "rust_test": "upstream_lifecycle_resolution::authorization_model_and_callback_resolve_with_or_without_import",
+      "adaptation": "Rust authorizes a typed ability callback and model value, never a PHP model-class string."
+    },
+    {
+      "upstream_file": "tests/Unit/MethodTracerResolutionTest.php",
+      "upstream_case": "treats a same-namespace authorize() target the same as an imported one",
+      "rust_test": "upstream_lifecycle_resolution::authorization_model_and_callback_resolve_with_or_without_import",
+      "adaptation": "Rust authorizes a typed ability callback and model value, never a PHP model-class string."
+    },
+    {
+      "upstream_file": "tests/Unit/ScheduleExtractionTest.php",
+      "upstream_case": "reads the cadence off a legacy Kernel::schedule() chain",
+      "rust_test": "upstream_lifecycle_schedule::typed_scheduler_has_cadence",
+      "adaptation": "Rust receives a typed Schedule parameter instead of extending Console Kernel."
+    },
+    {
+      "upstream_file": "tests/Unit/ScheduleExtractionTest.php",
+      "upstream_case": "records the guards that decide whether a due task actually runs",
+      "rust_test": "upstream_lifecycle_schedule::scheduler_guards_preserve_source_order",
+      "adaptation": "on_one_runner is Rust's onOneServer API."
+    },
+    {
+      "upstream_file": "tests/Unit/ScheduleExtractionTest.php",
+      "upstream_case": "keeps the cron expression, not the word cron",
+      "rust_test": "upstream_lifecycle_schedule::cron_cadence_is_expression"
+    },
+    {
+      "upstream_file": "tests/Unit/ScheduleExtractionTest.php",
+      "upstream_case": "finds a scheduling closure passed to withSchedule() in bootstrap/app.php",
+      "rust_test": "upstream_lifecycle_schedule::bootstrap_schedule_closure"
+    },
+    {
+      "upstream_file": "tests/Unit/ScheduleExtractionTest.php",
+      "upstream_case": "resolves a job scheduled by class name and keeps its timezone out of the cadence",
+      "rust_test": "upstream_lifecycle_schedule::job_schedule_resolves_type_and_timezone",
+      "adaptation": "Laravel Rust schedules run in UTC; its Task has no timezone modifier. Preserve the job/cadence contract and report no overridden timezone."
+    },
+    {
+      "upstream_file": "tests/Unit/ScheduleExtractionTest.php",
+      "upstream_case": "ignores a ->call() made on something that is not the scheduler",
+      "rust_test": "upstream_lifecycle_schedule::ignores_other_call_receivers"
+    },
+    {
+      "upstream_file": "tests/Unit/ScheduleExtractionTest.php",
+      "upstream_case": "separates two runs of one command by their cadence arguments",
+      "rust_test": "upstream_lifecycle_schedule::separate_runs_even_on_one_line"
+    },
+    {
+      "upstream_file": "tests/Unit/ScheduleSidebarTabsTest.php",
+      "upstream_case": "seeds each tab from its own schedule node",
+      "rust_test": "upstream_lifecycle_schedule::separate_runs_even_on_one_line"
+    },
+    {
+      "upstream_file": "tests/Unit/ScheduleExtractionTest.php",
+      "upstream_case": "reads the body of a scheduled closure, which has no class to read instead",
+      "rust_test": "upstream_lifecycle_schedule::closure_has_flow"
+    },
+    {
+      "upstream_file": "tests/Unit/ScheduleExtractionTest.php",
+      "upstream_case": "leaves a command task without a closure body rather than inventing one",
+      "rust_test": "upstream_lifecycle_schedule::command_has_no_invented_closure"
+    },
+    {
+      "upstream_file": "tests/Unit/ScheduleExtractionTest.php",
+      "upstream_case": "leaves a command task carrying no closure to descend into",
+      "rust_test": "upstream_lifecycle_schedule::command_has_no_invented_closure"
+    },
+    {
+      "upstream_file": "tests/Unit/ScheduleCommandLinkTest.php",
+      "upstream_case": "links a schedule to a command whose signature declares options",
+      "rust_test": "upstream_lifecycle_schedule::optioned_command_is_linked"
+    },
+    {
+      "upstream_file": "tests/Unit/ScheduleCommandLinkTest.php",
+      "upstream_case": "draws no edge to a command the application does not define",
+      "rust_test": "upstream_lifecycle_schedule::vendor_command_is_not_invented"
+    },
+    {
+      "upstream_file": "tests/Unit/ScheduleSidebarTabsTest.php",
+      "upstream_case": "gives every scheduled task its own sidebar row",
+      "rust_test": "upstream_lifecycle_schedule::every_task_has_own_sidebar_row"
+    },
+    {
+      "upstream_file": "tests/Unit/ScheduleSidebarTabsTest.php",
+      "upstream_case": "carries when and how a task runs on the row itself",
+      "rust_test": "upstream_lifecycle_schedule::sidebar_carries_cadence_guards"
+    },
+    {
+      "upstream_file": "tests/Unit/ScheduleSidebarTabsTest.php",
+      "upstream_case": "emits the schedule payload in the manifest JSON, and only on schedule tabs",
+      "rust_test": "upstream_lifecycle_schedule::schedule_payload_only_on_schedule_rows"
+    },
+    {
+      "upstream_file": "tests/Unit/ScheduleSidebarTabsTest.php",
+      "upstream_case": "does not repeat a task that was analysed twice",
+      "rust_test": "upstream_lifecycle_schedule::duplicate_task_declarations_deduplicate"
+    },
+    {
+      "upstream_file": "tests/Unit/ConsoleAnalyzerTest.php",
+      "upstream_case": "extracts a command declared with the Signature and Description attributes",
+      "rust_test": "upstream_lifecycle_schedule::command_name_and_description_attributes",
+      "adaptation": "Rust command macros accept a leading name or clap name = syntax and an about description; arguments are typed function parameters."
+    },
+    {
+      "upstream_file": "tests/Unit/ConsoleAnalyzerTest.php",
+      "upstream_case": "extracts a command declared with the AsCommand attribute",
+      "rust_test": "upstream_lifecycle_schedule::command_name_and_description_attributes",
+      "adaptation": "Rust command macros accept a leading name or clap name = syntax and an about description; arguments are typed function parameters."
+    },
+    {
+      "upstream_file": "tests/Unit/ConsoleAnalyzerTest.php",
+      "upstream_case": "reads schedule entries out of routes/schedule.php",
+      "rust_test": "upstream_lifecycle_schedule::schedule_in_separate_linked_module",
+      "adaptation": "Explicit Rust module linkage determines source files, including a non-console schedule module."
+    },
+    {
+      "upstream_file": "tests/Unit/ConsoleAnalyzerTest.php",
+      "upstream_case": "reads the cadence off the scheduling chain",
+      "rust_test": "upstream_lifecycle_schedule::schedule_cadence_and_arguments_are_structured",
+      "adaptation": "Rust's #[schedule::tasks] registration replaces the PHP static Schedule facade form."
+    },
+    {
+      "upstream_file": "tests/Unit/ConsoleAnalyzerTest.php",
+      "upstream_case": "reads the time a cadence was given, and the guard wrapped around it",
+      "rust_test": "upstream_lifecycle_schedule::schedule_cadence_and_arguments_are_structured",
+      "adaptation": "Rust's #[schedule::tasks] registration replaces the PHP static Schedule facade form."
+    },
+    {
+      "upstream_file": "tests/Unit/ScheduleExtractionTest.php",
+      "upstream_case": "reads the Schedule facade form out of routes/console.php",
+      "rust_test": "upstream_lifecycle_schedule::schedule_cadence_and_arguments_are_structured",
+      "adaptation": "Rust's #[schedule::tasks] registration replaces the PHP static Schedule facade form."
+    },
+    {
+      "upstream_file": "tests/Unit/ScheduleExtractionTest.php",
+      "upstream_case": "carries the closure so the tracer can descend from it",
+      "rust_test": "upstream_lifecycle_schedule::scheduled_closure_reaches_its_own_service_calls"
+    },
+    {
+      "upstream_file": "tests/Unit/GraphBuilderRegionsTest.php",
+      "upstream_case": "numbers the members of a chain by the order they run in",
+      "rust_test": "upstream_regions::chain_positions_match_execution_order"
+    },
+    {
+      "upstream_file": "tests/Unit/GraphBuilderRegionsTest.php",
+      "upstream_case": "gives both members of a chain the same region id",
+      "rust_test": "upstream_regions::chain_identity_is_shared_and_owned",
+      "adaptation": "Rust span IDs encode caller and source line/column instead of PHP caller#chain ordinal."
+    },
+    {
+      "upstream_file": "tests/Unit/GraphBuilderRegionsTest.php",
+      "upstream_case": "leaves the members of a batch unnumbered, because a batch states no order",
+      "rust_test": "upstream_regions::batch_members_have_no_position"
+    },
+    {
+      "upstream_file": "tests/Unit/GraphBuilderRegionsTest.php",
+      "upstream_case": "keeps a job in the transaction it was batched inside as well as in the batch",
+      "rust_test": "upstream_regions::batch_and_transaction_are_separate_boundaries"
+    },
+    {
+      "upstream_file": "tests/Unit/GraphBuilderRegionsTest.php",
+      "upstream_case": "draws the compensation path as a region of its own kind",
+      "rust_test": "upstream_regions::compensation_jobs_are_outside_the_transaction",
+      "adaptation": "Explicit native rollback followed by compensation in the same Result arm/block."
+    },
+    {
+      "upstream_file": "tests/Unit/GraphBuilderRegionsTest.php",
+      "upstream_case": "calls a span a rollback once anything in it ran after the rollback",
+      "rust_test": "upstream_regions::rollback_wins_for_same_job_same_span"
+    },
+    {
+      "upstream_file": "tests/Unit/GraphBuilderRegionsTest.php",
+      "upstream_case": "keeps every region a job was reached through, not just the first",
+      "rust_test": "upstream_regions::distinct_calls_keep_distinct_regions"
+    },
+    {
+      "upstream_file": "tests/Unit/GraphBuilderRegionsTest.php",
+      "upstream_case": "counts the place of a chain member the graph does not hold, so the rest keep their order",
+      "rust_test": "upstream_regions::graph_subset_does_not_renumber_chain"
+    },
+    {
+      "upstream_file": "tests/Unit/GraphBuilderRegionsTest.php",
+      "upstream_case": "counts the place of a chain entry it could not name, end to end",
+      "rust_test": "upstream_regions::unknown_chain_slot_preserves_following_position"
+    },
+    {
+      "upstream_file": "tests/Unit/GraphBuilderRegionsTest.php",
+      "upstream_case": "does not stamp a region twice when the same group is stamped again",
+      "rust_test": "upstream_regions::persisted_region_is_not_duplicated_on_replay",
+      "adaptation": "Scan, persist, and replay cached facts; internal PHP stamp method is not exposed."
+    },
+    {
+      "upstream_file": "tests/Unit/GraphBuilderRegionsTest.php",
+      "upstream_case": "draws the transaction when chain and batch detection is switched off",
+      "rust_test": "upstream_regions::group_switch_does_not_disable_transaction"
+    },
+    {
+      "upstream_file": "tests/Unit/GraphBuilderRegionsTest.php",
+      "upstream_case": "draws the batch when detection is left on, on the same method",
+      "rust_test": "upstream_regions::default_keeps_transaction_and_batch"
+    },
+    {
+      "upstream_file": "tests/Unit/TableSchemaTest.php",
+      "upstream_case": "flags a foreign key with no index at all",
+      "rust_test": "upstream_routes_models_catalogue::foreign_key_index_coverage_respects_order_and_leading_prefix"
+    },
+    {
+      "upstream_file": "tests/Unit/TableSchemaTest.php",
+      "upstream_case": "accepts an index on exactly the key",
+      "rust_test": "upstream_routes_models_catalogue::foreign_key_index_coverage_respects_order_and_leading_prefix"
+    },
+    {
+      "upstream_file": "tests/Unit/TableSchemaTest.php",
+      "upstream_case": "accepts a composite index that leads with the key",
+      "rust_test": "upstream_routes_models_catalogue::foreign_key_index_coverage_respects_order_and_leading_prefix"
+    },
+    {
+      "upstream_file": "tests/Unit/TableSchemaTest.php",
+      "upstream_case": "still flags a composite index that does not lead with the key",
+      "rust_test": "upstream_routes_models_catalogue::foreign_key_index_coverage_respects_order_and_leading_prefix"
+    },
+    {
+      "upstream_file": "tests/Unit/TableSchemaTest.php",
+      "upstream_case": "accepts a leading prefix match for a composite key",
+      "rust_test": "upstream_routes_models_catalogue::foreign_key_index_coverage_respects_order_and_leading_prefix"
+    },
+    {
+      "upstream_file": "tests/Unit/TableSchemaTest.php",
+      "upstream_case": "flags a composite key whose columns appear in the wrong order",
+      "rust_test": "upstream_routes_models_catalogue::foreign_key_index_coverage_respects_order_and_leading_prefix"
+    },
+    {
+      "upstream_file": "tests/Unit/TableSchemaTest.php",
+      "upstream_case": "raises nothing at all for a table whose keys are covered",
+      "rust_test": "upstream_routes_models_catalogue::foreign_key_index_coverage_respects_order_and_leading_prefix"
+    },
+    {
+      "upstream_file": "tests/Unit/TableSchemaTest.php",
+      "upstream_case": "raises a finding in the shape the graph already uses for routes",
+      "rust_test": "upstream_routes_models_catalogue::foreign_key_finding_uses_upstream_rule_identifier_and_context"
+    },
+    {
+      "upstream_file": "tests/Unit/TableStatsCollectorTest.php",
+      "upstream_case": "carries every measured figure through to the array the graph stores",
+      "rust_test": "upstream_routes_models_catalogue::measured_figures_survive_catalogue_application"
+    },
+    {
+      "upstream_file": "tests/Unit/TableStatsCollectorTest.php",
+      "upstream_case": "reports a total size for every table the connection holds",
+      "rust_test": "upstream_routes_models_catalogue::sqlite_catalogue_lists_tables_and_preserves_unknown_measurements"
+    },
+    {
+      "upstream_file": "tests/Unit/TableStatsCollectorTest.php",
+      "upstream_case": "leaves a figure the driver cannot answer for as null rather than zero",
+      "rust_test": "upstream_routes_models_catalogue::sqlite_catalogue_lists_tables_and_preserves_unknown_measurements"
+    },
+    {
+      "upstream_file": "tests/Unit/TableStatsCollectorTest.php",
+      "upstream_case": "hands back no collector at all when the connection cannot be resolved",
+      "rust_test": "upstream_routes_models_catalogue::unavailable_database_yields_no_catalogue_and_source_scan_still_works",
+      "adaptation": "Rust exposes Result instead of PHP null; a connection failure supplies no catalogue and does not affect source scanning."
+    },
+    {
+      "upstream_file": "tests/Unit/SchemaInspectorConnectionTest.php",
+      "upstream_case": "reads no schema rather than failing when the connection cannot be opened",
+      "rust_test": "upstream_routes_models_catalogue::unavailable_database_yields_no_catalogue_and_source_scan_still_works",
+      "adaptation": "Rust exposes Result instead of PHP null; a connection failure supplies no catalogue and does not affect source scanning."
+    },
+    {
+      "upstream_file": "tests/Unit/ModelAnalyzerTest.php",
+      "upstream_case": "detects relationships on User model",
+      "rust_test": "upstream_routes_models_models::native_relationships_resolve_same_module_models"
+    },
+    {
+      "upstream_file": "tests/Unit/ModelAnalyzerTest.php",
+      "upstream_case": "detects belongsTo relationship on Order model",
+      "rust_test": "upstream_routes_models_models::native_relationships_resolve_same_module_models"
+    },
+    {
+      "upstream_file": "tests/Unit/ModelAnalyzerTest.php",
+      "upstream_case": "resolves a related model in the same namespace",
+      "rust_test": "upstream_routes_models_models::native_relationships_resolve_same_module_models"
+    },
+    {
+      "upstream_file": "tests/Unit/ModelAnalyzerTest.php",
+      "upstream_case": "carries the alias the application registered for the model",
+      "rust_test": "upstream_routes_models_models::explicit_native_morph_alias_reaches_model_metadata"
+    },
+    {
+      "upstream_file": "tests/Unit/MorphMapTest.php",
+      "upstream_case": "answers the alias a mapped model persists under",
+      "rust_test": "upstream_routes_models_models::explicit_native_morph_alias_reaches_model_metadata"
+    },
+    {
+      "upstream_file": "tests/Unit/ModelAnalyzerTest.php",
+      "upstream_case": "detects dispatchesEvents on Order model",
+      "rust_test": "upstream_routes_models_models::native_model_event_reaches_its_registered_listener",
+      "adaptation": "Laravel Rust emits typed Created<M>/Updated<M>/Deleted<M> model events; listener registration makes the source event visible."
+    },
+    {
+      "upstream_file": "tests/Unit/PolicyAnalyzerTest.php",
+      "upstream_case": "resolves a policy by the App\\\\Models \u2192 App\\\\Policies convention",
+      "rust_test": "upstream_routes_models_policies::typed_policy_subject_crosses_namespaces_and_preserves_graph_contract",
+      "adaptation": "Rust policies explicitly declare their subject in #[policy] ability signatures; conventional names remain supported without guessing based on names. Canonical Rust declaration IDs are type:: paths."
+    },
+    {
+      "upstream_file": "tests/Unit/PolicyAnalyzerTest.php",
+      "upstream_case": "resolves a nested-namespace model to a flat App\\\\Policies policy by convention",
+      "rust_test": "upstream_routes_models_policies::typed_policy_subject_crosses_namespaces_and_preserves_graph_contract",
+      "adaptation": "Rust policies explicitly declare their subject in #[policy] ability signatures; conventional names remain supported without guessing based on names. Canonical Rust declaration IDs are type:: paths."
+    },
+    {
+      "upstream_file": "tests/Unit/PolicyAnalyzerTest.php",
+      "upstream_case": "wires a model \u2192 policy edge into the graph",
+      "rust_test": "upstream_routes_models_policies::typed_policy_subject_crosses_namespaces_and_preserves_graph_contract",
+      "adaptation": "Rust policies explicitly declare their subject in #[policy] ability signatures; conventional names remain supported without guessing based on names. Canonical Rust declaration IDs are type:: paths."
+    },
+    {
+      "upstream_file": "tests/Unit/PolicyAnalyzerTest.php",
+      "upstream_case": "recognises an aliased Gate facade import in a registration",
+      "rust_test": "upstream_routes_models_policies::framework_policy_attribute_alias_is_resolved",
+      "adaptation": "Rust has no Gate registration: its actual framework policy attribute can be imported under an alias and still declares a typed model policy."
+    },
+    {
+      "upstream_file": "tests/Unit/PolicyAnalyzerTest.php",
+      "upstream_case": "does not invent a policy for a model whose conventional policy is absent",
+      "rust_test": "upstream_routes_models_policies::unrelated_policy_calls_and_naming_lookalikes_do_not_register_policies"
+    },
+    {
+      "upstream_file": "tests/Unit/PolicyAnalyzerTest.php",
+      "upstream_case": "does not treat an unrelated ::policy() call as a Gate registration",
+      "rust_test": "upstream_routes_models_policies::unrelated_policy_calls_and_naming_lookalikes_do_not_register_policies"
+    },
+    {
+      "upstream_file": "tests/Unit/PolicyAnalyzerTest.php",
+      "upstream_case": "hangs the policy edge off the same model node as the fired-event edge",
+      "rust_test": "upstream_routes_models_policies::policy_and_model_event_share_one_canonical_model"
+    },
+    {
+      "upstream_file": "tests/Unit/ResourceEdgeTest.php",
+      "upstream_case": "emits a resource edge for new Resource()",
+      "rust_test": "upstream_routes_models_resources::json_response_and_nested_serializable_payloads_are_resource_nodes",
+      "adaptation": "Json<T> and Serialize structs are native response resources; nested payload structs replace JsonResource composition."
+    },
+    {
+      "upstream_file": "tests/Unit/ResourceEdgeTest.php",
+      "upstream_case": "wires action \u2192 resource and resource \u2192 resource edges into the graph",
+      "rust_test": "upstream_routes_models_resources::json_response_and_nested_serializable_payloads_are_resource_nodes",
+      "adaptation": "Json<T> and Serialize structs are native response resources; nested payload structs replace JsonResource composition."
+    },
+    {
+      "upstream_file": "tests/Unit/ResourceEdgeTest.php",
+      "upstream_case": "descends into a resource to link its nested resource composition",
+      "rust_test": "upstream_routes_models_resources::json_response_and_nested_serializable_payloads_are_resource_nodes",
+      "adaptation": "Json<T> and Serialize structs are native response resources; nested payload structs replace JsonResource composition."
+    },
+    {
+      "upstream_file": "tests/Unit/ResourceEdgeTest.php",
+      "upstream_case": "emits a resource edge for Resource::make()",
+      "rust_test": "upstream_routes_models_resources::constructed_and_collection_resources_are_traced",
+      "adaptation": "Native Json<Response> / Json<Vec<Response>> identify serializer boundaries, including values obtained through associated constructors."
+    },
+    {
+      "upstream_file": "tests/Unit/ResourceEdgeTest.php",
+      "upstream_case": "emits a resource edge for Resource::collection()",
+      "rust_test": "upstream_routes_models_resources::constructed_and_collection_resources_are_traced",
+      "adaptation": "Native Json<Response> / Json<Vec<Response>> identify serializer boundaries, including values obtained through associated constructors."
+    },
+    {
+      "upstream_file": "tests/Unit/ResourcePayloadKeysTest.php",
+      "upstream_case": "reads the keys a resource writes, in the order it writes them",
+      "rust_test": "upstream_routes_models_resources::payload_keys_preserve_order_renames_values_conditions_and_flatten",
+      "adaptation": "Serde struct field order, rename, conditional omission and flatten are the native payload description."
+    },
+    {
+      "upstream_file": "tests/Unit/ResourcePayloadKeysTest.php",
+      "upstream_case": "keeps what fills each key",
+      "rust_test": "upstream_routes_models_resources::payload_keys_preserve_order_renames_values_conditions_and_flatten",
+      "adaptation": "Serde struct field order, rename, conditional omission and flatten are the native payload description."
+    },
+    {
+      "upstream_file": "tests/Unit/ResourcePayloadKeysTest.php",
+      "upstream_case": "marks a spread rather than pretending the rows above are the whole payload",
+      "rust_test": "upstream_routes_models_resources::payload_keys_preserve_order_renames_values_conditions_and_flatten",
+      "adaptation": "Serde struct field order, rename, conditional omission and flatten are the native payload description."
+    },
+    {
+      "upstream_file": "tests/Unit/ResourcePayloadKeysTest.php",
+      "upstream_case": "puts the payload on the resource node the graph builds",
+      "rust_test": "upstream_routes_models_resources::payload_keys_preserve_order_renames_values_conditions_and_flatten",
+      "adaptation": "Serde struct field order, rename, conditional omission and flatten are the native payload description."
+    },
+    {
+      "upstream_file": "tests/Unit/ResourceEdgeTest.php",
+      "upstream_case": "does not emit a self-loop edge for a recursively composed resource",
+      "rust_test": "upstream_routes_models_resources::recursive_resource_has_no_self_or_phantom_resource_edge"
+    },
+    {
+      "upstream_file": "tests/Unit/ResourceEdgeTest.php",
+      "upstream_case": "does not resolve a new self()/static() to a phantom resource",
+      "rust_test": "upstream_routes_models_resources::recursive_resource_has_no_self_or_phantom_resource_edge"
+    },
+    {
+      "upstream_file": "tests/Unit/ResourceEdgeTest.php",
+      "upstream_case": "does not emit an edge for the framework JsonResource base class",
+      "rust_test": "upstream_routes_models_resources::primitive_json_does_not_invent_framework_resource_nodes",
+      "adaptation": "Json itself is a framework wrapper, not an application resource; primitives do not invent resource nodes."
+    },
+    {
+      "upstream_file": "tests/Unit/ResourcePayloadKeysTest.php",
+      "upstream_case": "says nothing about a payload the parent builds",
+      "rust_test": "upstream_routes_models_resources::custom_serialization_does_not_claim_private_fields_are_payload",
+      "adaptation": "Native custom Serialize implementations build payloads imperatively; source analysis must not label private struct fields as serialized keys."
+    },
+    {
+      "upstream_file": "tests/Unit/ResourcePayloadKeysTest.php",
+      "upstream_case": "says nothing about a payload built up over several statements",
+      "rust_test": "upstream_routes_models_resources::custom_serialization_does_not_claim_private_fields_are_payload",
+      "adaptation": "Native custom Serialize implementations build payloads imperatively; source analysis must not label private struct fields as serialized keys."
+    },
+    {
+      "upstream_file": "tests/Unit/ResourceEdgeTest.php",
+      "upstream_case": "still traces the model queried alongside the resource",
+      "rust_test": "upstream_routes_models_resources::resource_output_does_not_hide_its_model_query"
+    },
+    {
+      "upstream_file": "tests/Unit/ResourcePayloadKeysTest.php",
+      "upstream_case": "prints a key that is not a literal as the expression it is",
+      "rust_test": "upstream_routes_models_resources::dynamic_json_payload_keys_remain_visible_as_expressions",
+      "adaptation": "serde_json::json! expression keys are preserved alongside literal keys instead of omitted."
+    },
+    {
+      "upstream_file": "tests/Unit/RouteAnalyzerTest.php",
+      "upstream_case": "collapses trailing slash when Route::get('/') is inside a prefix group",
+      "rust_test": "upstream_routes_models_routes::group_root_normalizes_trailing_slashes"
+    },
+    {
+      "upstream_file": "tests/Unit/RouteAnalyzerHttpMethodsTest.php",
+      "upstream_case": "expands Route::match() into one route per verb",
+      "rust_test": "upstream_routes_models_routes::on_routes_expand_literal_native_methods",
+      "adaptation": "Laravel Rust uses Router::on with Method enum constants, the native equivalent of PHP match."
+    },
+    {
+      "upstream_file": "tests/Unit/RouteAnalyzerTest.php",
+      "upstream_case": "expands Route::match into one route per HTTP verb",
+      "rust_test": "upstream_routes_models_routes::on_routes_expand_literal_native_methods",
+      "adaptation": "Laravel Rust uses Router::on with Method enum constants, the native equivalent of PHP match."
+    },
+    {
+      "upstream_file": "tests/Unit/RouteAnalyzerTest.php",
+      "upstream_case": "expands Route::resource with distinct URIs and tab groups per action",
+      "rust_test": "upstream_routes_models_routes::resource_builder_expands_all_actions_into_distinct_tabs"
+    },
+    {
+      "upstream_file": "tests/Unit/RouteAnalyzerHttpMethodsTest.php",
+      "upstream_case": "extracts a Route::options() route as OPTIONS",
+      "rust_test": "upstream_routes_models_routes::options_route_preserves_handler_and_tab_label"
+    },
+    {
+      "upstream_file": "tests/Unit/RouteAnalyzerHttpMethodsTest.php",
+      "upstream_case": "extracts a Route::query() route as QUERY even though the installed Laravel cannot register one",
+      "rust_test": "upstream_routes_models_routes::query_source_declaration_is_preserved",
+      "adaptation": "Both upstream and Rust scan future QUERY declaration syntax without invoking an unsupported runtime method."
+    },
+    {
+      "upstream_file": "tests/Unit/RouteAnalyzerHttpMethodsTest.php",
+      "upstream_case": "drops HEAD from a Route::match() verb list",
+      "rust_test": "upstream_routes_models_routes::redundant_head_is_hidden"
+    },
+    {
+      "upstream_file": "tests/Unit/RouteAnalyzerHttpMethodsTest.php",
+      "upstream_case": "expands Route::any() into the verbs the running router actually answers",
+      "rust_test": "upstream_routes_models_routes::any_expands_pinned_runtime_verbs",
+      "adaptation": "Source scanner pins Rust0.2 Router::ANY (GET HEAD POST PUT PATCH DELETE OPTIONS); it never boots the target router."
+    },
+    {
+      "upstream_file": "tests/Unit/RouteAnalyzerHttpMethodsTest.php",
+      "upstream_case": "reads the any() verb list from the router rather than assuming one",
+      "rust_test": "upstream_routes_models_routes::any_expands_pinned_runtime_verbs",
+      "adaptation": "Source scanner pins Rust0.2 Router::ANY (GET HEAD POST PUT PATCH DELETE OPTIONS); it never boots the target router."
+    },
+    {
+      "upstream_file": "tests/Unit/RouteAnalyzerHttpMethodsTest.php",
+      "upstream_case": "applies group prefix and chained middleware to every verb of a match route",
+      "rust_test": "upstream_routes_models_routes::on_postfixed_middleware_applies_to_every_verb"
+    },
+    {
+      "upstream_file": "tests/Unit/RouteAnalyzerHttpMethodsTest.php",
+      "upstream_case": "skips a Route::match() whose verb list is built at runtime",
+      "rust_test": "upstream_routes_models_routes::dynamic_method_list_is_not_guessed"
+    },
+    {
+      "upstream_file": "tests/Unit/RouteAnalyzerTest.php",
+      "upstream_case": "expands Route::apiResource without create or edit routes",
+      "rust_test": "upstream_routes_models_routes::api_resource_omits_form_actions",
+      "adaptation": "Rust Resource explicitly lists its available handlers; omitting create/edit is the native API-resource declaration."
+    },
+    {
+      "upstream_file": "tests/Unit/RouteAnalyzerTest.php",
+      "upstream_case": "extracts basic routes from api.php",
+      "rust_test": "upstream_routes_models_routes::thirteen_route_fixture_preserves_group_and_postfix_configuration"
+    },
+    {
+      "upstream_file": "tests/Unit/RouteAnalyzerTest.php",
+      "upstream_case": "finds the POST /login route",
+      "rust_test": "upstream_routes_models_routes::thirteen_route_fixture_preserves_group_and_postfix_configuration"
+    },
+    {
+      "upstream_file": "tests/Unit/RouteAnalyzerTest.php",
+      "upstream_case": "extracts middleware from groups",
+      "rust_test": "upstream_routes_models_routes::thirteen_route_fixture_preserves_group_and_postfix_configuration"
+    },
+    {
+      "upstream_file": "tests/Unit/RouteAnalyzerTest.php",
+      "upstream_case": "applies prefix from nested group",
+      "rust_test": "upstream_routes_models_routes::thirteen_route_fixture_preserves_group_and_postfix_configuration"
+    },
+    {
+      "upstream_file": "tests/Unit/RouteAnalyzerTest.php",
+      "upstream_case": "finds 13 routes total",
+      "rust_test": "upstream_routes_models_routes::thirteen_route_fixture_preserves_group_and_postfix_configuration"
+    },
+    {
+      "upstream_file": "tests/Unit/RouteAnalyzerTest.php",
+      "upstream_case": "captures middleware chained after the HTTP method call",
+      "rust_test": "upstream_routes_models_routes::thirteen_route_fixture_preserves_group_and_postfix_configuration"
+    },
+    {
+      "upstream_file": "tests/Unit/RouteAnalyzerTest.php",
+      "upstream_case": "follows Route::group(base_path(...)) inside another routes file",
+      "rust_test": "upstream_routes_models_routes::delegated_route_modules_keep_context_without_duplicates",
+      "adaptation": "Rust modules and route-function delegation replace PHP require/base_path; both GET and POST retain parent and child middleware."
+    },
+    {
+      "upstream_file": "tests/Unit/RouteAnalyzerTest.php",
+      "upstream_case": "does not double-emit a Route::group(base_path(...)) target file",
+      "rust_test": "upstream_routes_models_routes::delegated_route_modules_keep_context_without_duplicates",
+      "adaptation": "Rust modules and route-function delegation replace PHP require/base_path; both GET and POST retain parent and child middleware."
+    },
+    {
+      "upstream_file": "tests/Unit/RouteAnalyzerTest.php",
+      "upstream_case": "follows require into a route file carrying parent group context, once",
+      "rust_test": "upstream_routes_models_routes::delegated_route_modules_keep_context_without_duplicates",
+      "adaptation": "Rust modules and route-function delegation replace PHP require/base_path; both GET and POST retain parent and child middleware."
+    },
+    {
+      "upstream_file": "tests/Unit/RouteAnalyzerTest.php",
+      "upstream_case": "applies prefix and middleware from a RouteServiceProvider chain-form group",
+      "rust_test": "upstream_routes_models_routes::application_api_mount_composes_nested_prefix",
+      "adaptation": "ApplicationBuilder::with_routing is the native Rust bootstrap mount boundary."
+    },
+    {
+      "upstream_file": "tests/Unit/RouteAnalyzerTest.php",
+      "upstream_case": "composes a provider-applied prefix with an inner Route::prefix group",
+      "rust_test": "upstream_routes_models_routes::application_api_mount_composes_nested_prefix",
+      "adaptation": "ApplicationBuilder::with_routing is the native Rust bootstrap mount boundary."
+    },
+    {
+      "upstream_file": "tests/Unit/RouteAnalyzerTest.php",
+      "upstream_case": "resolves a controller named in a namespaced routes file without an import",
+      "rust_test": "upstream_routes_models_routes::route_handler_paths_resolve_module_identity_once",
+      "adaptation": "Rust explicit module paths replace namespace groups; crate-qualified and locally qualified handlers resolve once."
+    },
+    {
+      "upstream_file": "tests/Unit/RouteAnalyzerTest.php",
+      "upstream_case": "does not prepend a group namespace to a controller that already carries it",
+      "rust_test": "upstream_routes_models_routes::route_handler_paths_resolve_module_identity_once",
+      "adaptation": "Rust explicit module paths replace namespace groups; crate-qualified and locally qualified handlers resolve once."
+    },
+    {
+      "upstream_file": "tests/Unit/RouteAnalyzerTest.php",
+      "upstream_case": "still qualifies a controller whose name merely begins with the namespace segment",
+      "rust_test": "upstream_routes_models_routes::route_handler_paths_resolve_module_identity_once",
+      "adaptation": "Rust explicit module paths replace namespace groups; crate-qualified and locally qualified handlers resolve once."
+    },
+    {
+      "upstream_file": "tests/Unit/RouteAnalyzerTest.php",
+      "upstream_case": "keys a controller written with a leading backslash without one",
+      "rust_test": "upstream_routes_models_routes::route_handler_paths_resolve_module_identity_once",
+      "adaptation": "Rust explicit module paths replace namespace groups; crate-qualified and locally qualified handlers resolve once."
+    },
+    {
+      "upstream_file": "tests/Unit/MiddlewareSourcePreferenceTest.php",
+      "upstream_case": "returns an empty registry when neither file configures middleware",
+      "rust_test": "upstream_routes_models_routes::absent_middleware_configuration_does_not_invent_guards",
+      "adaptation": "With no native with_middleware or Router::middleware declaration, routes gain no global/group guards and no middleware graph nodes."
+    },
+    {
+      "upstream_file": "tests/Unit/MiddlewareGroupExposureTest.php",
+      "upstream_case": "classifies a route guarded only by a group member as authed",
+      "rust_test": "upstream_routes_models_security::nested_native_middleware_groups_authenticate_the_route",
+      "adaptation": "Native nested MiddlewareGroup factories and Rust import aliases replace PHP named-group/string-alias maps."
+    },
+    {
+      "upstream_file": "tests/Unit/MiddlewareGroupExposureTest.php",
+      "upstream_case": "expands a group that lists another group",
+      "rust_test": "upstream_routes_models_security::nested_native_middleware_groups_authenticate_the_route",
+      "adaptation": "Native nested MiddlewareGroup factories and Rust import aliases replace PHP named-group/string-alias maps."
+    },
+    {
+      "upstream_file": "tests/Unit/MiddlewareGroupExposureTest.php",
+      "upstream_case": "resolves an alias inside a group through the alias map",
+      "rust_test": "upstream_routes_models_security::nested_native_middleware_groups_authenticate_the_route",
+      "adaptation": "Native nested MiddlewareGroup factories and Rust import aliases replace PHP named-group/string-alias maps."
+    },
+    {
+      "upstream_file": "tests/Unit/MiddlewareGroupExposureTest.php",
+      "upstream_case": "terminates on a group that lists itself",
+      "rust_test": "upstream_routes_models_security::cyclic_middleware_groups_terminate_and_keep_known_members"
+    },
+    {
+      "upstream_file": "tests/Unit/MiddlewareGroupExposureTest.php",
+      "upstream_case": "terminates on two groups that list each other",
+      "rust_test": "upstream_routes_models_security::cyclic_middleware_groups_terminate_and_keep_known_members"
+    },
+    {
+      "upstream_file": "tests/Unit/MiddlewareGroupExposureTest.php",
+      "upstream_case": "leaves a route behind an empty group public",
+      "rust_test": "upstream_routes_models_security::empty_native_group_stays_public"
+    },
+    {
+      "upstream_file": "tests/Unit/SecurityAnalyzerTest.php",
+      "upstream_case": "classifies a route with no auth middleware as public",
+      "rust_test": "upstream_routes_models_security::native_guard_and_guest_types_do_not_match_name_prefixes",
+      "adaptation": "Rust middleware types replace PHP aliases/subclasses; direct native authentication and guest wrappers retain those exposure semantics."
+    },
+    {
+      "upstream_file": "tests/Unit/SecurityAnalyzerTest.php",
+      "upstream_case": "classifies a route with auth:sanctum as authed",
+      "rust_test": "upstream_routes_models_security::native_guard_and_guest_types_do_not_match_name_prefixes",
+      "adaptation": "Rust middleware types replace PHP aliases/subclasses; direct native authentication and guest wrappers retain those exposure semantics."
+    },
+    {
+      "upstream_file": "tests/Unit/SecurityAnalyzerTest.php",
+      "upstream_case": "classifies a route with the Illuminate Authenticate FQCN as authed",
+      "rust_test": "upstream_routes_models_security::native_guard_and_guest_types_do_not_match_name_prefixes",
+      "adaptation": "Rust middleware types replace PHP aliases/subclasses; direct native authentication and guest wrappers retain those exposure semantics."
+    },
+    {
+      "upstream_file": "tests/Unit/SecurityAnalyzerTest.php",
+      "upstream_case": "does not treat a same-prefixed non-auth middleware as authentication",
+      "rust_test": "upstream_routes_models_security::native_guard_and_guest_types_do_not_match_name_prefixes",
+      "adaptation": "Rust middleware types replace PHP aliases/subclasses; direct native authentication and guest wrappers retain those exposure semantics."
+    },
+    {
+      "upstream_file": "tests/Unit/SecurityAnalyzerTest.php",
+      "upstream_case": "still classifies a middleware that authenticates nothing as public",
+      "rust_test": "upstream_routes_models_security::native_guard_and_guest_types_do_not_match_name_prefixes",
+      "adaptation": "Rust middleware types replace PHP aliases/subclasses; direct native authentication and guest wrappers retain those exposure semantics."
+    },
+    {
+      "upstream_file": "tests/Unit/SecurityAnalyzerTest.php",
+      "upstream_case": "classifies a custom auth alias as public when no extra patterns are configured",
+      "rust_test": "upstream_routes_models_security::explicit_auth_patterns_recognize_custom_native_guards",
+      "adaptation": "Config patterns match resolved native middleware function symbols, including an alias of the same function."
+    },
+    {
+      "upstream_file": "tests/Unit/SecurityAnalyzerTest.php",
+      "upstream_case": "classifies a custom auth alias as authed when the alias is in extra patterns",
+      "rust_test": "upstream_routes_models_security::explicit_auth_patterns_recognize_custom_native_guards",
+      "adaptation": "Config patterns match resolved native middleware function symbols, including an alias of the same function."
+    },
+    {
+      "upstream_file": "tests/Unit/SecurityAnalyzerTest.php",
+      "upstream_case": "classifies a custom auth alias as authed when its resolved FQCN is in extra patterns",
+      "rust_test": "upstream_routes_models_security::explicit_auth_patterns_recognize_custom_native_guards",
+      "adaptation": "Config patterns match resolved native middleware function symbols, including an alias of the same function."
+    },
+    {
+      "upstream_file": "tests/Unit/MiddlewareGroupExposureTest.php",
+      "upstream_case": "still honours a group named in security.auth_middleware",
+      "rust_test": "upstream_routes_models_security::explicit_auth_patterns_recognize_custom_native_guards",
+      "adaptation": "Config patterns match resolved native middleware function symbols, including an alias of the same function."
+    },
+    {
+      "upstream_file": "tests/Unit/SecurityAnalyzerTest.php",
+      "upstream_case": "does not raise PUBLIC_WRITE on a mutating route behind the app auth stack",
+      "rust_test": "upstream_routes_models_security::middleware_tuples_retain_authentication"
+    },
+    {
+      "upstream_file": "tests/Unit/SecurityAnalyzerTest.php",
+      "upstream_case": "still flags public mutating routes that are NOT trusted",
+      "rust_test": "upstream_routes_models_security::trusted_write_uri_glob_exempts_only_matching_endpoints"
+    },
+    {
+      "upstream_file": "tests/Unit/SecurityAnalyzerTest.php",
+      "upstream_case": "suppresses PUBLIC_WRITE on routes matching trusted_route_uris glob",
+      "rust_test": "upstream_routes_models_security::trusted_write_uri_glob_exempts_only_matching_endpoints"
+    },
+    {
+      "upstream_file": "tests/Unit/SecurityAnalyzerTest.php",
+      "upstream_case": "does not flag MISSING_THROTTLE when controller uses RateLimiter::tooManyAttempts",
+      "rust_test": "upstream_routes_models_security::enforced_rate_limit_before_action_suppresses_warning",
+      "adaptation": "Native rate_limit::check(...).await?? propagates both backend errors and the quota refusal before side effects."
+    },
+    {
+      "upstream_file": "tests/Unit/SecurityAnalyzerTest.php",
+      "upstream_case": "still flags MISSING_THROTTLE on sensitive routes with no rate-limiting",
+      "rust_test": "upstream_routes_models_security::sensitive_route_suffixes_still_need_rate_limiting"
+    },
+    {
+      "upstream_file": "tests/Unit/SecurityAnalyzerTest.php",
+      "upstream_case": "treats `signed` middleware as authentication, not public",
+      "rust_test": "upstream_routes_models_security::native_signed_and_verified_guards_are_recognized",
+      "adaptation": "Rust exposes Authenticate, AuthenticateVia<G>, RequireVerifiedEmail, and routing::ValidateSignature as typed guards."
+    },
+    {
+      "upstream_file": "tests/Unit/SecurityAnalyzerTest.php",
+      "upstream_case": "treats `ValidateSignature` FQCN middleware as authentication",
+      "rust_test": "upstream_routes_models_security::native_signed_and_verified_guards_are_recognized",
+      "adaptation": "Rust exposes Authenticate, AuthenticateVia<G>, RequireVerifiedEmail, and routing::ValidateSignature as typed guards."
+    },
+    {
+      "upstream_file": "tests/Unit/SecurityAnalyzerTest.php",
+      "upstream_case": "classifies the framework auth middlewares themselves as authed by class name",
+      "rust_test": "upstream_routes_models_security::native_signed_and_verified_guards_are_recognized",
+      "adaptation": "Rust exposes Authenticate, AuthenticateVia<G>, RequireVerifiedEmail, and routing::ValidateSignature as typed guards."
+    },
+    {
+      "upstream_file": "tests/Unit/MiddlewareAliasFormTest.php",
+      "upstream_case": "reads a group declared with $middleware->group()",
+      "rust_test": "upstream_routes_models_security::bootstrap_group_append_prepend_order_and_authentication_are_visible",
+      "adaptation": "ApplicationBuilder::with_middleware configures native web/api groups with append/prepend; middleware values are types/functions rather than PHP class strings."
+    },
+    {
+      "upstream_file": "tests/Unit/MiddlewareAliasFormTest.php",
+      "upstream_case": "appends and prepends to a declared group in the right order",
+      "rust_test": "upstream_routes_models_security::bootstrap_group_append_prepend_order_and_authentication_are_visible",
+      "adaptation": "ApplicationBuilder::with_middleware configures native web/api groups with append/prepend; middleware values are types/functions rather than PHP class strings."
+    },
+    {
+      "upstream_file": "tests/Unit/MiddlewareAliasFormTest.php",
+      "upstream_case": "accepts a bare class string, which Laravel wraps for the caller",
+      "rust_test": "upstream_routes_models_security::bootstrap_group_append_prepend_order_and_authentication_are_visible",
+      "adaptation": "ApplicationBuilder::with_middleware configures native web/api groups with append/prepend; middleware values are types/functions rather than PHP class strings."
+    },
+    {
+      "upstream_file": "tests/Unit/MiddlewareAliasFormTest.php",
+      "upstream_case": "records a group that only ever had members added to it",
+      "rust_test": "upstream_routes_models_security::bootstrap_group_append_prepend_order_and_authentication_are_visible",
+      "adaptation": "ApplicationBuilder::with_middleware configures native web/api groups with append/prepend; middleware values are types/functions rather than PHP class strings."
+    },
+    {
+      "upstream_file": "tests/Unit/SecurityAnalyzerTest.php",
+      "upstream_case": "does not flag Collection->values()->all() as UNVALIDATED_INPUT",
+      "rust_test": "upstream_routes_models_security::collection_methods_are_not_request_inputs"
+    },
+    {
+      "upstream_file": "tests/Unit/SecurityAnalyzerTest.php",
+      "upstream_case": "does not flag Eloquent Collection ->all() as UNVALIDATED_INPUT",
+      "rust_test": "upstream_routes_models_security::collection_methods_are_not_request_inputs"
+    },
+    {
+      "upstream_file": "tests/Unit/SecurityAnalyzerTest.php",
+      "upstream_case": "still flags request()->all() (helper) as UNVALIDATED_INPUT",
+      "rust_test": "upstream_routes_models_security::bulk_native_request_input_is_flagged",
+      "adaptation": "Rust gets Request through a handler argument, not a global PHP helper; bulk Request::content remains an unvalidated source."
+    },
+    {
+      "upstream_file": "tests/Unit/MiddlewareGroupExposureTest.php",
+      "upstream_case": "keeps a member parameter when it expands a group",
+      "rust_test": "upstream_routes_models_security::parameterized_native_throttle_inside_group_is_recognized",
+      "adaptation": "Native parameterized Throttle::per_minute(60) within MiddlewareGroup must retain its guard identity."
+    },
+    {
+      "upstream_file": "tests/Unit/SecurityAnalyzerTest.php",
+      "upstream_case": "does not flag MISSING_THROTTLE when the action FormRequest throttles",
+      "rust_test": "upstream_routes_models_security::validated_request_authorization_quota_protects_action",
+      "adaptation": "A Valid<T> extractor runs ValidatesRequest::authorize before the action; its unconditional native quota refusal protects the action."
+    },
+    {
+      "upstream_file": "tests/Unit/MiddlewareGroupExposureTest.php",
+      "upstream_case": "still matches a pattern against the group name itself",
+      "rust_test": "upstream_routes_models_security::custom_admin_group_pattern_survives_nested_group_expansion",
+      "adaptation": "Native module-qualified group symbols use explicit admin-middleware patterns; group identity survives expansion with its auth members."
+    },
+    {
+      "upstream_file": "tests/Unit/SecurityAnalyzerTest.php",
+      "upstream_case": "classifies a route guarded by an inherited group auth stack as admin, not public",
+      "rust_test": "upstream_routes_models_security::custom_admin_group_pattern_survives_nested_group_expansion",
+      "adaptation": "Native module-qualified group symbols use explicit admin-middleware patterns; group identity survives expansion with its auth members."
+    },
+    {
+      "upstream_file": "tests/Unit/PhpFileParserResolutionTest.php",
+      "upstream_case": "resolves a group-use imported class to its full FQCN",
+      "rust_test": "upstream_routes_models_source::parser_resolution_forms_reach_the_real_definitions",
+      "adaptation": "Rust use groups, aliases, local sibling and crate-qualified paths all preserve one resolved function identity."
+    },
+    {
+      "upstream_file": "tests/Unit/PhpFileParserResolutionTest.php",
+      "upstream_case": "resolves an aliased import to the real class",
+      "rust_test": "upstream_routes_models_source::parser_resolution_forms_reach_the_real_definitions",
+      "adaptation": "Rust use groups, aliases, local sibling and crate-qualified paths all preserve one resolved function identity."
+    },
+    {
+      "upstream_file": "tests/Unit/PhpFileParserResolutionTest.php",
+      "upstream_case": "resolves a same-namespace sibling against the current namespace",
+      "rust_test": "upstream_routes_models_source::parser_resolution_forms_reach_the_real_definitions",
+      "adaptation": "Rust use groups, aliases, local sibling and crate-qualified paths all preserve one resolved function identity."
+    },
+    {
+      "upstream_file": "tests/Unit/PhpFileParserResolutionTest.php",
+      "upstream_case": "resolves a fully-qualified name consistently, without a leading backslash",
+      "rust_test": "upstream_routes_models_source::parser_resolution_forms_reach_the_real_definitions",
+      "adaptation": "Rust use groups, aliases, local sibling and crate-qualified paths all preserve one resolved function identity."
+    },
+    {
+      "upstream_file": "tests/Unit/PhpFileParserResolutionTest.php",
+      "upstream_case": "does not abort on a semantically-invalid but parseable file (duplicate use alias)",
+      "rust_test": "upstream_routes_models_source::duplicate_use_alias_does_not_abort_or_guess_a_target"
+    },
+    {
+      "upstream_file": "tests/Unit/PhpFileParserResolutionTest.php",
+      "upstream_case": "is additive \u2014 the original node is untouched, toString() unchanged",
+      "rust_test": "upstream_routes_models_source::resolution_preserves_original_source_for_inspection"
+    },
+    {
+      "upstream_file": "tests/Unit/PhpFileParserSharedCacheTest.php",
+      "upstream_case": "re-parses a settled file after it is edited",
+      "rust_test": "upstream_routes_models_source::equal_length_same_timestamp_import_edit_never_serves_stale_calls",
+      "adaptation": "Rust source cache keys are content hashes; equal size/mtime edits must still change resolution."
+    },
+    {
+      "upstream_file": "tests/Unit/PhpFileParserSharedCacheTest.php",
+      "upstream_case": "does not cache a file edited within the current second",
+      "rust_test": "upstream_routes_models_source::equal_length_same_timestamp_import_edit_never_serves_stale_calls",
+      "adaptation": "Rust source cache keys are content hashes; equal size/mtime edits must still change resolution."
+    },
+    {
+      "upstream_file": "tests/Unit/ValidationRulesExtractorTest.php",
+      "upstream_case": "detects a concrete rules() method",
+      "rust_test": "upstream_routes_models_validation::concrete_native_rules_hook_lists_field_rules",
+      "adaptation": "Rust's explicit ValidatesRequest::rules hook adds fields through the typed Rules builder."
+    },
+    {
+      "upstream_file": "tests/Unit/ValidationRulesExtractorTest.php",
+      "upstream_case": "extracts validation rows from rules() return arrays",
+      "rust_test": "upstream_routes_models_validation::concrete_native_rules_hook_lists_field_rules",
+      "adaptation": "Rust's explicit ValidatesRequest::rules hook adds fields through the typed Rules builder."
+    },
+    {
+      "upstream_file": "tests/Unit/ValidationRulesExtractorTest.php",
+      "upstream_case": "separates a rules() it cannot read from no rules() at all",
+      "rust_test": "upstream_routes_models_validation::opaque_rules_are_distinct_from_absent_or_abstract_rules",
+      "adaptation": "A concrete ValidatesRequest::rules hook may be opaque; a trait declaration alone cannot supply a concrete request rule body."
+    },
+    {
+      "upstream_file": "tests/Unit/ValidationRulesExtractorTest.php",
+      "upstream_case": "does not mistake an abstract rules() for one it can read",
+      "rust_test": "upstream_routes_models_validation::opaque_rules_are_distinct_from_absent_or_abstract_rules",
+      "adaptation": "A concrete ValidatesRequest::rules hook may be opaque; a trait declaration alone cannot supply a concrete request rule body."
+    },
+    {
+      "upstream_file": "tests/Unit/ValidationRulesExtractorTest.php",
+      "upstream_case": "answers again once the file has changed",
+      "rust_test": "upstream_routes_models_validation::validation_rows_refresh_even_when_size_and_timestamp_do_not_change"
+    },
+    {
+      "upstream_file": "tests/Unit/ValidationRulesExtractorTest.php",
+      "upstream_case": "does not remember a file that is still being written",
+      "rust_test": "upstream_routes_models_validation::validation_rows_refresh_even_when_size_and_timestamp_do_not_change"
+    },
+    {
+      "upstream_file": "tests/Unit/ValidationRulesExtractorTest.php",
+      "upstream_case": "says no rather than throwing when the source does not parse",
+      "rust_test": "upstream_routes_models_validation::malformed_validation_source_is_an_error_without_panicking",
+      "adaptation": "Whole-project scanning reports a structured Result error instead of PHP helper false/[]; empty source yields no invented rules."
+    },
+    {
+      "upstream_file": "tests/Unit/FlowExtractorTest.php",
+      "upstream_case": "shows the work inside a DB::transaction, not just the wrapper",
+      "rust_test": "upstream_source::flow_transaction_callback_is_visible_with_its_real_children"
+    },
+    {
+      "upstream_file": "tests/Unit/FlowExtractorTest.php",
+      "upstream_case": "marks a step carrying a body as the type the viewer descends into",
+      "rust_test": "upstream_source::flow_transaction_callback_is_visible_with_its_real_children"
+    },
+    {
+      "upstream_file": "tests/Unit/FlowExtractorTest.php",
+      "upstream_case": "descends into an arrow function too",
+      "rust_test": "upstream_source::flow_descends_into_expression_closures"
+    },
+    {
+      "upstream_file": "tests/Unit/FlowExtractorTest.php",
+      "upstream_case": "leaves a call without a callback exactly as it was",
+      "rust_test": "upstream_source::flow_plain_calls_have_no_body"
+    },
+    {
+      "upstream_file": "tests/Unit/FlowExtractorTest.php",
+      "upstream_case": "keeps the calls a closure makes visible to the flow, nested one level",
+      "rust_test": "upstream_source::flow_preserves_nested_callback_work"
+    },
+    {
+      "upstream_file": "tests/Unit/FlowExtractorTest.php",
+      "upstream_case": "labels a closure by its signature rather than its whole body",
+      "rust_test": "upstream_source::flow_closure_labels_do_not_repeat_the_body"
+    },
+    {
+      "upstream_file": "tests/Unit/FlowExtractorTest.php",
+      "upstream_case": "labels an arrow function by its signature too",
+      "rust_test": "upstream_source::flow_expression_closure_labels_hide_implementation"
+    },
+    {
+      "upstream_file": "tests/Unit/FlowExtractorTest.php",
+      "upstream_case": "charts a cache call as its own step type, not an anonymous call",
+      "rust_test": "upstream_source::flow_cache_calls_expose_operation_payload"
+    },
+    {
+      "upstream_file": "tests/Unit/FlowExtractorTest.php",
+      "upstream_case": "charts an assignment from the cache as a cache step",
+      "rust_test": "upstream_source::flow_cache_assignments_retain_binding_and_cache_type"
+    },
+    {
+      "upstream_file": "tests/Unit/FlowExtractorTest.php",
+      "upstream_case": "leaves a returned cache read drawn as a return, with the details attached",
+      "rust_test": "upstream_source::flow_cache_returns_keep_terminal_type"
+    },
+    {
+      "upstream_file": "tests/Unit/FlowExtractorTest.php",
+      "upstream_case": "keeps the cache details on a remember() whose body it descends into",
+      "rust_test": "upstream_source::flow_cache_callbacks_preserve_effects_and_children"
+    },
+    {
+      "upstream_file": "tests/Unit/FlowExtractorTest.php",
+      "upstream_case": "leaves a step that touches no cache without a cache key",
+      "rust_test": "upstream_source::flow_does_not_invent_cache_payloads"
+    },
+    {
+      "upstream_file": "tests/Unit/FlowExtractorTest.php",
+      "upstream_case": "detects cache operations without being asked to",
+      "rust_test": "upstream_source::flow_cache_detection_is_on_by_default"
+    },
+    {
+      "upstream_file": "tests/Unit/FlowExtractorTest.php",
+      "upstream_case": "stops descending into callbacks nested past any depth real code reaches",
+      "rust_test": "upstream_source::flow_limits_pathological_callback_nesting",
+      "adaptation": "Checks the same 200-level input and 32-level output bound through the whole CLI; the PHP extractor-only 500ms timing assertion is not applied to a full Rust scan."
+    },
+    {
+      "upstream_file": "tests/Unit/CacheOperationGraphTest.php",
+      "upstream_case": "reports one row for a key the same method forgets twice",
+      "rust_test": "upstream_source::cache_operations_deduplicate_identical_facts_but_keep_different_keys"
+    },
+    {
+      "upstream_file": "tests/Unit/CacheOperationDetectorTest.php",
+      "upstream_case": "gives two calls that say the same thing the same signature",
+      "rust_test": "upstream_source::cache_operations_deduplicate_identical_facts_but_keep_different_keys"
+    },
+    {
+      "upstream_file": "tests/Unit/CacheOperationGraphTest.php",
+      "upstream_case": "leaves a node that touches no cache without the key entirely",
+      "rust_test": "upstream_source::cache_free_nodes_have_no_empty_cache_section"
+    },
+    {
+      "upstream_file": "tests/Unit/CacheOperationsConfigTest.php",
+      "upstream_case": "detects none when the config turns them off",
+      "rust_test": "upstream_source::disabling_cache_analysis_omits_node_and_flow_effects"
+    },
+    {
+      "upstream_file": "tests/Unit/CacheOperationGraphTest.php",
+      "upstream_case": "attaches nothing anywhere once the feature is switched off",
+      "rust_test": "upstream_source::disabling_cache_analysis_omits_node_and_flow_effects"
+    },
+    {
+      "upstream_file": "tests/Unit/CacheOperationGraphTest.php",
+      "upstream_case": "switched off means the detection never ran, not that its answers were dropped",
+      "rust_test": "upstream_source::disabling_cache_analysis_omits_node_and_flow_effects"
+    },
+    {
+      "upstream_file": "tests/Unit/FlowExtractorTest.php",
+      "upstream_case": "does not look for a cache call at all once detection is off",
+      "rust_test": "upstream_source::disabling_cache_analysis_omits_node_and_flow_effects"
+    },
+    {
+      "upstream_file": "tests/Unit/CacheOperationsConfigTest.php",
+      "upstream_case": "detects cache operations when the config says nothing at all",
+      "rust_test": "upstream_source::cache_analysis_defaults_on"
+    },
+    {
+      "upstream_file": "tests/Unit/CacheOperationGraphTest.php",
+      "upstream_case": "detects cache operations by default, with nobody asking for them",
+      "rust_test": "upstream_source::cache_analysis_defaults_on"
+    },
+    {
+      "upstream_file": "tests/Unit/CacheOperationsConfigTest.php",
+      "upstream_case": "detects cache operations when the config turns them on",
+      "rust_test": "upstream_source::cache_analysis_can_be_explicitly_enabled"
+    },
+    {
+      "upstream_file": "tests/Unit/CacheOperationsConfigTest.php",
+      "upstream_case": "treats a falsy config value as off",
+      "rust_test": "upstream_source::cache_analysis_accepts_zero_as_disabled"
+    },
+    {
+      "upstream_file": "tests/Unit/CacheOperationGraphTest.php",
+      "upstream_case": "charts the same flow either way, minus the cache typing",
+      "rust_test": "upstream_source::cache_toggle_preserves_flow_labels_order_and_non_cache_steps"
+    },
+    {
+      "upstream_file": "tests/Unit/FlowExtractorTest.php",
+      "upstream_case": "charts the same steps with detection off, minus the cache typing",
+      "rust_test": "upstream_source::cache_toggle_preserves_flow_labels_order_and_non_cache_steps"
+    },
+    {
+      "upstream_file": "tests/Unit/CacheOperationGraphTest.php",
+      "upstream_case": "reaches a cache call nested inside a branch",
+      "rust_test": "upstream_source::cache_analysis_finds_operations_inside_branches"
+    },
+    {
+      "upstream_file": "tests/Unit/CacheOperationGraphTest.php",
+      "upstream_case": "survives the round trip through the graph JSON",
+      "rust_test": "upstream_source::cache_facts_preserve_all_fields_in_serialized_graphs"
+    },
+    {
+      "upstream_file": "tests/Unit/CacheOperationGraphTest.php",
+      "upstream_case": "attributes a service cache call to the service, not to the action above it",
+      "rust_test": "upstream_source::cache_facts_stay_on_the_function_that_performs_them"
+    },
+    {
+      "upstream_file": "tests/Unit/CacheOperationDetectorTest.php",
+      "upstream_case": "classifies each cache method by what it does to cache state",
+      "rust_test": "upstream_source::cache_methods_have_the_original_operation_kinds",
+      "adaptation": "PHP forever/rememberForever have no named equivalent in Laravel Rust 0.2; the 11 shared operations are covered here."
+    },
+    {
+      "upstream_file": "tests/Unit/CacheOperationDetectorTest.php",
+      "upstream_case": "reads a literal key",
+      "rust_test": "upstream_source::cache_literal_keys_are_exact"
+    },
+    {
+      "upstream_file": "tests/Unit/CacheOperationDetectorTest.php",
+      "upstream_case": "says the key is computed instead of printing the variable holding it",
+      "rust_test": "upstream_source::cache_unknown_keys_are_marked_computed"
+    },
+    {
+      "upstream_file": "tests/Unit/CacheOperationDetectorTest.php",
+      "upstream_case": "reports no key at all for a call that clears the whole store",
+      "rust_test": "upstream_source::cache_flush_has_no_key"
+    },
+    {
+      "upstream_file": "tests/Unit/CacheOperationDetectorTest.php",
+      "upstream_case": "records a literal TTL against the argument each method puts it in",
+      "rust_test": "upstream_source::cache_ttl_uses_the_methods_actual_argument_position",
+      "adaptation": "The forever variant has no named Rust equivalent; no-TTL reads and computed durations remain unknown."
+    },
+    {
+      "upstream_file": "tests/Unit/CacheOperationDetectorTest.php",
+      "upstream_case": "records the store a chain names",
+      "rust_test": "upstream_source::cache_named_store_is_preserved"
+    },
+    {
+      "upstream_file": "tests/Unit/CacheOperationDetectorTest.php",
+      "upstream_case": "leaves the store empty when it is not a literal",
+      "rust_test": "upstream_source::cache_dynamic_store_is_not_guessed"
+    },
+    {
+      "upstream_file": "tests/Unit/CacheOperationDetectorTest.php",
+      "upstream_case": "resolves the facade through an import alias",
+      "rust_test": "upstream_source::cache_import_aliases_resolve_to_the_same_effects"
+    },
+    {
+      "upstream_file": "tests/Unit/CacheOperationDetectorTest.php",
+      "upstream_case": "ignores a get() on something that is not the cache",
+      "rust_test": "upstream_source::cache_lookalikes_do_not_generate_effects"
+    },
+    {
+      "upstream_file": "tests/Unit/FlowExtractorTest.php",
+      "upstream_case": "still refuses a chain that does not start at the cache",
+      "rust_test": "upstream_source::cache_lookalikes_do_not_generate_effects"
+    },
+    {
+      "upstream_file": "tests/Unit/CacheOperationDetectorTest.php",
+      "upstream_case": "does not choke on a first-class callable",
+      "rust_test": "upstream_source::cache_function_references_do_not_perform_operations"
+    },
+    {
+      "upstream_file": "tests/Unit/FlowExtractorTest.php",
+      "upstream_case": "sees through a memoising repository to the operation on it",
+      "rust_test": "upstream_source::cache_memo_repository_exposes_the_real_read"
+    },
+    {
+      "upstream_file": "tests/Unit/FlowExtractorTest.php",
+      "upstream_case": "keeps a used lock a lock, rather than reading the verb applied to it",
+      "rust_test": "upstream_source::cache_lock_get_is_a_lock_not_a_read"
+    },
+    {
+      "upstream_file": "tests/Unit/FlowExtractorTest.php",
+      "upstream_case": "reads a blocking lock the same way",
+      "rust_test": "upstream_source::blocking_cache_locks_remain_lock_operations"
+    },
+    {
+      "upstream_file": "tests/Unit/CacheOperationDetectorTest.php",
+      "upstream_case": "renders an interpolated key the same way as a concatenated one",
+      "rust_test": "upstream_source::cache_format_keys_keep_their_readable_pattern",
+      "adaptation": "Rust format! captures replace PHP string interpolation; braces identify source expressions, not runtime values."
+    },
+    {
+      "upstream_file": "tests/Unit/CacheOperationDetectorTest.php",
+      "upstream_case": "renders a concatenated key with its variable parts in braces",
+      "rust_test": "upstream_source::cache_concatenated_keys_show_the_variable_parts"
+    },
+    {
+      "upstream_file": "tests/Unit/CacheOperationDetectorTest.php",
+      "upstream_case": "names a key held in a class constant rather than guessing its value",
+      "rust_test": "upstream_source::cache_associated_constants_are_named_without_inventing_values"
+    },
+    {
+      "upstream_file": "tests/Unit/CacheOperationDetectorTest.php",
+      "upstream_case": "records a store named through driver() too",
+      "rust_test": "upstream_source::cache_manager_store_is_named",
+      "adaptation": "Rust names stores through CacheManager::store; it has no redundant driver alias."
+    },
+    {
+      "upstream_file": "tests/Unit/CacheOperationDetectorTest.php",
+      "upstream_case": "reads the cache() helper given one key",
+      "rust_test": "upstream_source::cache_free_read_helper",
+      "adaptation": "Rust's free helper is cache::get; arguments are statically typed rather than overloaded."
+    },
+    {
+      "upstream_file": "tests/Unit/CacheOperationDetectorTest.php",
+      "upstream_case": "treats the cache() helper given an array as a write, keyed by the array keys",
+      "rust_test": "upstream_source::cache_bulk_write_keys_and_ttl",
+      "adaptation": "Rust's typed bulk helper is put_many([(key,value),...],ttl)."
+    },
+    {
+      "upstream_file": "tests/Unit/CacheOperationDetectorTest.php",
+      "upstream_case": "follows an operation called on the bare cache() repository",
+      "rust_test": "upstream_source::cache_default_repository_operation",
+      "adaptation": "CacheManager::default_store exposes the native repository explicitly."
+    },
+    {
+      "upstream_file": "tests/Unit/CacheOperationGraphTest.php",
+      "upstream_case": "attaches every cache operation an action performs to its node",
+      "rust_test": "upstream_source::cache_action_keeps_all_operations_in_source_order",
+      "adaptation": "PHP cache(key) helper is the Rust free get(key) helper; preserve operation order."
+    },
+    {
+      "upstream_file": "tests/Unit/CacheOperationGraphTest.php",
+      "upstream_case": "separates reads, writes, invalidations and locks on one action",
+      "rust_test": "upstream_source::cache_action_retains_distinct_effect_kinds"
+    },
+    {
+      "upstream_file": "tests/Unit/TransactionScopesTest.php",
+      "upstream_case": "puts the body of a closure transaction inside the span",
+      "rust_test": "upstream_transactions::closure_transaction_carries_identified_span",
+      "adaptation": "Rust records provenance in cached trace region membership and stamps graph nodes at publication."
+    },
+    {
+      "upstream_file": "tests/Unit/TransactionSpanReachesTheNodeTest.php",
+      "upstream_case": "carries the span identity from a controller hop onto its edge",
+      "rust_test": "upstream_transactions::closure_transaction_carries_identified_span",
+      "adaptation": "Rust records provenance in cached trace region membership and stamps graph nodes at publication."
+    },
+    {
+      "upstream_file": "tests/Unit/TransactionScopeStampingTest.php",
+      "upstream_case": "marks a node with the span it was reached from",
+      "rust_test": "upstream_transactions::closure_transaction_carries_identified_span",
+      "adaptation": "Rust records provenance in cached trace region membership and stamps graph nodes at publication."
+    },
+    {
+      "upstream_file": "tests/Unit/TransactionScopesTest.php",
+      "upstream_case": "reads an arrow function the same way",
+      "rust_test": "upstream_transactions::expression_callback_has_span"
+    },
+    {
+      "upstream_file": "tests/Unit/TransactionScopesTest.php",
+      "upstream_case": "follows a transaction opened on a named connection",
+      "rust_test": "upstream_transactions::named_connection_transaction_has_span"
+    },
+    {
+      "upstream_file": "tests/Unit/TransactionScopesTest.php",
+      "upstream_case": "takes the statements between beginTransaction and commit",
+      "rust_test": "upstream_transactions::manual_commit_ends_span",
+      "adaptation": "Rust transaction handles own commit/rollback; global beginTransaction/commit facade is not used."
+    },
+    {
+      "upstream_file": "tests/Unit/TransactionSpanReachesTheNodeTest.php",
+      "upstream_case": "leaves a hop outside the transaction with neither the flag nor an id",
+      "rust_test": "upstream_transactions::manual_commit_ends_span",
+      "adaptation": "Rust transaction handles own commit/rollback; global beginTransaction/commit facade is not used."
+    },
+    {
+      "upstream_file": "tests/Unit/TransactionScopesTest.php",
+      "upstream_case": "closes the span at a rollback as well as at a commit",
+      "rust_test": "upstream_transactions::rollback_ends_transaction"
+    },
+    {
+      "upstream_file": "tests/Unit/TransactionScopesTest.php",
+      "upstream_case": "marks a catch block that rolls back as the compensation path",
+      "rust_test": "upstream_transactions::failure_arm_has_compensation_span",
+      "adaptation": "Rust handles failure in a Result arm, followed by explicit rollback and compensation."
+    },
+    {
+      "upstream_file": "tests/Unit/TransactionScopesTest.php",
+      "upstream_case": "does not treat some other object's transaction() as a database one",
+      "rust_test": "upstream_transactions::unrelated_transaction_method_is_not_database"
+    },
+    {
+      "upstream_file": "tests/Unit/TransactionScopesTest.php",
+      "upstream_case": "leaves a method with no transaction entirely unmarked",
+      "rust_test": "upstream_transactions::no_transaction_has_no_span"
+    },
+    {
+      "upstream_file": "tests/Unit/TransactionScopesTest.php",
+      "upstream_case": "does not run a span past the end of the block that opened it",
+      "rust_test": "upstream_transactions::manual_span_ends_with_its_lexical_block"
+    },
+    {
+      "upstream_file": "tests/Unit/TransactionSpanReachesTheNodeTest.php",
+      "upstream_case": "stamps that identity onto the node the builder makes",
+      "rust_test": "upstream_transactions::every_transaction_flag_has_matching_identity"
+    },
+    {
+      "upstream_file": "tests/Unit/TransactionSpanReachesTheNodeTest.php",
+      "upstream_case": "reads no spans at all when the detector is switched off",
+      "rust_test": "upstream_transactions::disabled_transactions_keep_calls_without_spans"
+    },
+    {
+      "upstream_file": "tests/Unit/TransactionScopeStampingTest.php",
+      "upstream_case": "does not dress a node in a rollback flag belonging to another span",
+      "rust_test": "upstream_transactions::transaction_and_rollback_identities_do_not_cross"
+    },
+    {
+      "upstream_file": "tests/Unit/TransactionScopeStampingTest.php",
+      "upstream_case": "reads the same whichever span reached the node first",
+      "rust_test": "upstream_transactions::transaction_and_rollback_identities_do_not_cross"
+    }
+  ]
+}

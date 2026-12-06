@@ -1,0 +1,290 @@
+{
+  "baseline": "07df09a40269db5bdac7ec242141bb825eae4e51",
+  "full_parity": false,
+  "meaning": "All applicable cases from the pinned upstream behavior inventory have Rust assertion mappings; explicit language/platform exclusions and static-analysis boundaries do not imply universal parity. scripts/verify-upstream-behavior.py --require-complete enforces zero pending cases.",
+  "upstream_unit_suites": {
+    "tests/Unit/ActionClassesTest.php": "fd9cc5c9c1059d1f77879ba76abcb268421c6cd5a8984e254d12f9e4f5438e50",
+    "tests/Unit/AiAnalyzerTest.php": "13b0bf4a7981c25b769fb8efc7667f95d0a422ceecf7751b3b1a93318b5f6b10",
+    "tests/Unit/AiGraphTest.php": "98c63cc3b1125ed8808d464146d1e76f966c490c171e25b7d63aa9256075fa48",
+    "tests/Unit/BenchmarkComparisonTest.php": "67bf34e741628be367789d072dfa5b25e5f8843ed7b8321211c7d397dd806db4",
+    "tests/Unit/BenchmarkCorpusFacadesTest.php": "5aabad3591b80f2a7bbe288c16c9761bb4da4eefb6b1b20212a98814f5e06f41",
+    "tests/Unit/BladeViewAnalyzerTest.php": "9a2e5757006d3a690beec2b6f6b3f43d847800b594cc9905f727e963a98e2d20",
+    "tests/Unit/BrainControllerSourcePathTest.php": "9872fe220982e092dabd59ab9ac1ef97d9da84db03981675e4e60438fd851326",
+    "tests/Unit/BrainControllerStressMethodRuleTest.php": "d63fa5da16c1ece3a595f178fa05f73c970fd4c1f77db8a4d9278e00fcd50921",
+    "tests/Unit/BroadcastAnalyzerTest.php": "809d245c3fc86a44fd7f93ef936e5a4a9632a4bf3d497ea8b9be47e194e11cbe",
+    "tests/Unit/BroadcastChannelTabTest.php": "81ff26d4b23c930b500bdfd95bc8dfda3de40ca55e681a7a00922c41187f452d",
+    "tests/Unit/BroadcastEdgesTest.php": "782d3245a4a79a980ad5c0f87fb430c35352ed7131c7b4a757556d9e4f145c13",
+    "tests/Unit/BuildFingerprintTest.php": "806a0ffa14f9f261cf09985a26e23d26f8b9fb1b1063f3c9d724e8e066c66f0e",
+    "tests/Unit/CacheOperationDetectorTest.php": "72fcba15ef0e8edf0ba6387b384e5f36ca92da4c89fc6fda816135caec5ac737",
+    "tests/Unit/CacheOperationGraphTest.php": "a583cfb94c53664e817a59f3651e6675e2a681c7008f57613c03596227d24c91",
+    "tests/Unit/CacheOperationsConfigTest.php": "59dc90e56d69bbad3c5fb6836dd5a7a713a3348e79c20bb0608db5e21392ba14",
+    "tests/Unit/ChannelAnalyzerTest.php": "42633230f847d84500d9fde59ea4d05b7482379777225cd8dac33df223bba3a6",
+    "tests/Unit/ClassInventoryTest.php": "68588d344a181ddf399f1b5c764b1d1847b7aac2f5fc27b43d95fb7c0a75a20f",
+    "tests/Unit/ComposerPsr4MapTest.php": "7cd65b19bf007499442b72112bc66bf3f26be217228dcbc12430ec7162dfba6f",
+    "tests/Unit/ConsoleAnalyzerTest.php": "48be5e727da6df8562b042afcbb3a4982c9704eacf422e3155e0bbb252a736b1",
+    "tests/Unit/ContainerBindingAnalyzerTest.php": "d923a0ce6a9bea8198ce1355bae128dbf43954bc875df5bca6d9a4f81816f2b9",
+    "tests/Unit/ContextExporterCacheTest.php": "f925e5b4ad79001c7ce4b0c9d23a5d622a6e2051d20d4d1a9c6791a3ed623b5f",
+    "tests/Unit/ContextExporterSourceTest.php": "0914749941591eeea94217762e6e6fcaba1150c03418bfbe4356bbc930b5456c",
+    "tests/Unit/ControllerAnalyzerTest.php": "ef2f42b5bfc118a4292fc17dafdf0ec4ddbf681d04bebe3a010cc4bbda3f4e14",
+    "tests/Unit/DatabaseGraphStoreTest.php": "196bfe2f72c7ce8033d28f84e77a5df6282255c4a23fbba4f8696d7a0b95dde8",
+    "tests/Unit/DeferredProviderGraphTest.php": "e60e5388cefe1b11a09b6e65bba99162bc5dbbb341328fa23fcbc0963a310eca",
+    "tests/Unit/DiagnosticStreamTest.php": "4b6800745d9d04fa990fd7de0632b7c704daacfe62551a68760b182c874477e1",
+    "tests/Unit/EnsureRequestIsSameOriginTest.php": "37e9f354a09bec060d518eb19043d8bf88da2d81419ad804fe0a2f2d9eb30628",
+    "tests/Unit/EntryPointInventoryTest.php": "a638b8d8b337ef69d3077ab188b0bd7e50d39cb9e45f0ee5e7d74be34708448b",
+    "tests/Unit/EventAnalyzerTest.php": "cb7e57e4b77372158ab67d7eb65dd7c992119de277b388a1dc2e0e2c7df0f987",
+    "tests/Unit/EventFactsTest.php": "91f6ba4a277399db9608405169d97c2a25f83ef96b6c023fe3d832861b87d530",
+    "tests/Unit/EventsTabTest.php": "85cd8f3fceec2b90e4c0fb003f5f37f979263aab196c34ab6f32f5c6459aa423",
+    "tests/Unit/FacadeAnalyzerTest.php": "70664a477a2708a24f972908a6fc83f0e1ca68878d4d5eb5dd935e61bd360ea5",
+    "tests/Unit/FilamentAnalyzerTest.php": "0d51448d31a9b7393c9ce33f7ecc98ee2b0c7f3dc04c9b5d5b9f962d2a7a77f3",
+    "tests/Unit/FileGraphStoreTest.php": "5a449f9c0e1a31dd3054a00ca30307d03d8e445e06b3d8be82a6988bd7208257",
+    "tests/Unit/FileRiskRankerTest.php": "8151f3b2fd17024a8dca02804fd6004b7ba6753f182462ad24d3af7465d914ac",
+    "tests/Unit/FindMethodNodeInChainTest.php": "b8cc20cd7eb4f02497052a9199367b329a01649f776f5c1c80549f2d9fff1469",
+    "tests/Unit/FlowExtractorTest.php": "89a721e22657d8d076cfc97877058fbee19936936147da819e0e0fe99e7f1082",
+    "tests/Unit/GetFileHistoryToolTest.php": "35afd2526d60bc4b2caabf3cde07d2537bb7a27d99cf2ff6c052cd042b8a2fba",
+    "tests/Unit/GetRiskiestFilesToolTest.php": "dccb732c0b1f42affb5750afdb6d978cfe3f0b0798ec153fc66026538dac5e88",
+    "tests/Unit/GetRouteSecurityToolTest.php": "fa90216e12a89ce9f76ba10c1beb5927049ca1ace68ef2c4610dc3842293f25f",
+    "tests/Unit/GitChurnAnalyzerTest.php": "d3246abfdeeabbaa7dfb0b5c6b80588bf1df79a5f53e6da56ee519df2c5079e1",
+    "tests/Unit/GitHistoryInspectorTest.php": "6426680efde9a0355716ab6e97285ae3659464dea9c8c6b92bf1fbf673d425b5",
+    "tests/Unit/GlobDirectoriesTest.php": "81c27aadc7d916b428076ebf9dae23477e6f1b07babb4ea17d5ec69f5fdbb8ea",
+    "tests/Unit/GraphBuilderRegionsTest.php": "3f639860b362c67ee3b37153b9bb8ba62ee47cba4764ac8966e9f1b17333541a",
+    "tests/Unit/GraphBuilderTest.php": "7f1435133d524fddf10f64c1ebe5e4b080de315257a9e721c119b6194c982b4f",
+    "tests/Unit/GraphProvenanceTest.php": "f81afed94670fc98cd8f19fb3233f7804052ad52797b684509af85b0d06d06d5",
+    "tests/Unit/GraphReachabilityTest.php": "7b69de11dfc3512c670475fede08eb66bfca32a1de45ac8886d27e60e691a415",
+    "tests/Unit/GraphSplitterTest.php": "60d5046efe67ee84bd72bc977164beb52f65c115b57d9c1ce6024433f8c1bf8f",
+    "tests/Unit/HttpCallExtractorTest.php": "dc18880bf04249be708ec454ee83960d825df09706455c1924e309eec7415f4a",
+    "tests/Unit/IncrementalAnalyzerTest.php": "58bbc8ebbfcb4dbd986351e5e4b7024ca8fce047d367c653d747f89095518ae7",
+    "tests/Unit/IncrementalMergeTest.php": "02d94011fb33df6b83ac3106090ae294d4f0bf45380e00040db7ebf744bae712",
+    "tests/Unit/JobAnalyzerTest.php": "2c688dcb7180a6b156529c003d5aaf325a0dacd6dabdc1c8c2fb331820057a28",
+    "tests/Unit/JobGroupsTest.php": "c4c148e4f8d07ec19e96be50721441378d00743f655c0e5e890adbf91d476c68",
+    "tests/Unit/ListenerAnalyzerTest.php": "78acfa398071adfc055e9daab4bb54a6eb07b10c30cf9c405edae746a47b8487",
+    "tests/Unit/ListenerReachesTheRouteTabTest.php": "4d1586e5b19d27bdf3368fa83dc533845ea9d3dd2f791f60fb9a05a4d2bb7ca3",
+    "tests/Unit/MacroAnalyzerTest.php": "3ba5ab19bb2a8fd269ee9db9fb6da94ab9e85ecfda27f9b0244facc0f28c6a33",
+    "tests/Unit/MacroTabTest.php": "49ebd884010f660ca02e77587768828653f930d54d36d51ac3ec10d56dd337b5",
+    "tests/Unit/MemoryExhaustionNoticeTest.php": "3e8a50f5e3b4e6d1a85ea5656a185a0779e028ea92836ce19db32aa1fbd0831c",
+    "tests/Unit/MergedGraphTest.php": "52647ad0d67200c551607396bcd35ad2b3114ed236e004307ff520beec67579b",
+    "tests/Unit/MethodTracerAnonymousClassTest.php": "826b3b19935f239b30a0d89ffe3094a7d58981a1f7d90603fbdd29151da69bc3",
+    "tests/Unit/MethodTracerBusDispatchTest.php": "5638a75393f9cb82467fd2fdcb344432d9ed3cd608b9ee504ff774d56d063cdc",
+    "tests/Unit/MethodTracerDispatchHelpersTest.php": "4ad546e371e903b2d1457215345e92f8ae2dee45be6d65abe87fbc506f764780",
+    "tests/Unit/MethodTracerJobGroupsTest.php": "2cbc94c6ac0bca13998d6f45900a95bdfae7feebd1dac633c745f80d8138dc6b",
+    "tests/Unit/MethodTracerResolutionTest.php": "8e00b41447790ba2a44a08e806b93fe683aa1b4bae723c7d70b8e83fd758b9d1",
+    "tests/Unit/MethodTracerUnresolvedDispatchTest.php": "0a89d41ed3461c2802954d943f1938b956488838ef54644b96d6c2543fc20434",
+    "tests/Unit/MiddlewareAliasFormTest.php": "c41ca0022778be30e804f338488453b7b7cb9a22489cc61cdf5a9c605851725f",
+    "tests/Unit/MiddlewareGroupExposureTest.php": "f3b89fec156ef280c9ea36f0c6f3d22e2392bdb30255eb3c2a41b9bd4f6026f7",
+    "tests/Unit/MiddlewareSourcePreferenceTest.php": "0d5da2636fb22140957c812ee585950992bcba4015db5c43a5663230b8441a22",
+    "tests/Unit/ModelAnalyzerTest.php": "d98901483c64438da3f7f8e318479bc2a66f4d4465ed32574e6a5975c86d7b33",
+    "tests/Unit/MorphMapTest.php": "c1327c0b13d53068495ed4ebe32ad9059f1a37e275a981595c11f43cb7ee6c09",
+    "tests/Unit/ObserverAnalyzerTest.php": "2a5fa4bb63574f738e9e9d1435026067421e6d470c5058f372dfedc4f67a01d6",
+    "tests/Unit/PendingRequestAnalyzerTest.php": "fc49803b4ee5e5956345b46bfe70c1691020b339d499b57ed69c57b99dc5520a",
+    "tests/Unit/PhpFileParserResolutionTest.php": "969a103fff3ddf6f90468208d66dd623d26cdb962e4610b38e324447c66e8a62",
+    "tests/Unit/PhpFileParserSharedCacheTest.php": "32549b930e3acd5ecde68fdc192dcd2e3a9e326b783567bfde1c1a5f4b6ef254",
+    "tests/Unit/PolicyAnalyzerTest.php": "d8e6104461f029d9403cf8bd49d9c2469fffd6652dd6ef526ec821a528bc55e9",
+    "tests/Unit/ProjectAnalyzerChurnTest.php": "5ebddce0345381e34c62ebee5115bb1b66d2b8d551c2689f174f478e1acb541d",
+    "tests/Unit/ProjectAnalyzerGcTest.php": "dea1d9cb7a16f6571baace2eaedf01a86a48a02d2119e227e5273c4f5e3d6df8",
+    "tests/Unit/ProjectAnalyzerJobGroupsConfigTest.php": "d33195c884fce2563d8b9574a74ef11042a0b2d2c4cd2bc466ea1d20462cd761",
+    "tests/Unit/ProjectFileIndexTest.php": "15dc58df0cb9eec4d2aeb905e190ee59788482abe1cc323cd6c71f76fd15ba34",
+    "tests/Unit/QueueDeferralTest.php": "bc046cea06c48d5bc98838305619de5c6c1ee2df0758000b44da1dc7e5b4959f",
+    "tests/Unit/ReachabilityAnalyzerTest.php": "aaa0d9ea0cdefe3e6f5962d6e8eaaf3bf2aa997c764f43b2af54bde9e7485948",
+    "tests/Unit/ReachabilityTabTest.php": "3943b2f561651cf4bc01348fefb02ae692f38cfca493fab465f44e05e000045b",
+    "tests/Unit/ResolveBladePathTest.php": "c7bf28e57fe3d75b6ac0a7d6ac4e9f58227114813d1c73464bad98902f0177f8",
+    "tests/Unit/ResourceEdgeTest.php": "5c684e84511147423dab2718d9ec84d5ca262107527555eba24ec238c8c1a26a",
+    "tests/Unit/ResourcePayloadKeysTest.php": "7f5fbef1cc4c09cef6916113598f29bb8d27d1394bb883ce66b76b7ac6ff5dea",
+    "tests/Unit/RouteAnalyzerHttpMethodsTest.php": "bac23f28b11d5921fe26a6e6b8a29ee80d0902d47042c5d83f03c347b3d5a7df",
+    "tests/Unit/RouteAnalyzerTest.php": "f60a1407cf3d758f294e89fb843d35eaa49a37a014d8304b7f0ff577007d2ec4",
+    "tests/Unit/ScheduleCommandLinkTest.php": "2c05aa9d53d7e7a9d6c3585dfcb1eec2129c4f5001f7744ff580ac34f3f12fab",
+    "tests/Unit/ScheduleExtractionTest.php": "2adc33411549239d44ad5dafd1dfafb3ed7503dfed5f5849f456f7627ed7c06d",
+    "tests/Unit/ScheduleSidebarTabsTest.php": "45988d69df4df665709fe29f423f9c4a770e2c31931457047208d19fd29b52d6",
+    "tests/Unit/SchemaInspectorConnectionTest.php": "8538b8b9838585ee029d4c4a5d38fdefa0d0597ff143b48df923c510c0475910",
+    "tests/Unit/ScopedRebuildTest.php": "8ede565e7c3f67bb23dba727901829e844fc7a4242e8767ea51f68baacbe1683",
+    "tests/Unit/SecurityAnalyzerTest.php": "9d2f7b0bca2300ba6c59a9714864653b7e6c59a7502bfed3cdd904b28344cc71",
+    "tests/Unit/ServiceMemberInspectorTest.php": "3689d2b6f0975297be3747a0944bc7754e222b2c0a4f55cd99edbd8860db50ed",
+    "tests/Unit/ServiceProviderAnalysisToggleTest.php": "2321b8db6839bea701a03e157ee6351c584c5c7163f57ed81cdf7c97da05cd7e",
+    "tests/Unit/ServiceProviderAnalyzerTest.php": "33a9b8d16a0a5944f7f1fdeeb438d5498f24cd4b3acf4a68629b6d88e2df67f7",
+    "tests/Unit/SourceDirectoriesTest.php": "cc4841763913c2412915409868f5d41ecaf243fd89cb4cc25292a52853cd3c2d",
+    "tests/Unit/TableSchemaTest.php": "5acf1ca0847caab48dd033200d012291922a39b336ca0f0713ed99d408b24df2",
+    "tests/Unit/TableStatsCollectorTest.php": "a5de0118d00c8baef2b5a921eb301f3fc370cf849bddd22c033322909ff653c4",
+    "tests/Unit/TransactionScopeStampingTest.php": "422ca6e46a9d260b7b8fed5661a2f876a79cad4eb1b1c6deccc5f54c742cefba",
+    "tests/Unit/TransactionScopesTest.php": "000fc9f1d6eb40ae7b7d572f556f5d3cabc82c9ee746b06bff197c457160fefd",
+    "tests/Unit/TransactionSpanReachesTheNodeTest.php": "19b857d8d3e24392a3a5cce0808bddf1d0080644b75fba713eb7bbb74782f851",
+    "tests/Unit/UsageFinderTest.php": "6e572743fbe0d5e567d89ea20bb750288f321a447be2c4317ce276ee15e8ecb7",
+    "tests/Unit/ValidationRulesExtractorTest.php": "64340a742747415372948bd08fccc41fab733986d76c0a5b792520883500d137"
+  },
+  "acceptance": [
+    {
+      "id": "viewer",
+      "status": "verified-with-boundaries",
+      "evidence": [
+        "frontend/tests/parity.test.tsx",
+        "frontend/verification/geometry.test.tsx",
+        "scripts/check-ui-fidelity.py",
+        "frontend/tests/interactions.test.tsx"
+      ],
+      "boundary": "User confirmed PNG export and resizing work. Automated DOM, geometry and interaction checks cover the shared viewer; every browser/operating-system combination is not a universal acceptance claim."
+    },
+    {
+      "id": "source-analysis",
+      "status": "verified-with-boundaries",
+      "evidence": [
+        "src/extract/source.rs",
+        "src/extract/source/brain.rs",
+        "tests/hardening.rs"
+      ],
+      "boundary": "One selected Cargo package/target per scan; extra targets are reported. Combined workspace graphs are an optional future scope decision, not a required Workhole parity fix. Arbitrary procedural macros, generated declarations, runtime choices and complex type/alias inference remain partial."
+    },
+    {
+      "id": "models-queries",
+      "status": "verified-with-boundaries",
+      "evidence": [
+        "src/extract/source/relationships.rs",
+        "tests/parity_regressions.rs",
+        "tests/hardening.rs"
+      ],
+      "boundary": "Typed and polymorphic relationships, paired Workhole ERD and query effects are tested. Arbitrary custom ORM builders and runtime schema changes cannot be proven from source; live catalogues are explicit snapshots."
+    },
+    {
+      "id": "providers-container",
+      "status": "verified-with-boundaries",
+      "evidence": [
+        "src/extract/source/brain.rs",
+        "src/extract/source/providers.rs",
+        "tests/providers.rs"
+      ],
+      "boundary": "Registrar bindings, provider registration, injection, resolution and explicit listeners are implemented. Runtime factory choices and overrides remain candidates, not proven selections."
+    },
+    {
+      "id": "events-jobs",
+      "status": "verified-with-boundaries",
+      "evidence": [
+        "src/extract/source/brain.rs",
+        "tests/scanner.rs",
+        "src/extract/source/metadata.rs",
+        "tests/hardening.rs"
+      ],
+      "boundary": "Literal job options/durations, queued/at_dispatch listeners, explicit registrations and Rust broadcast timing are covered. Runtime option expressions and registration remain unknown; no transaction-safety guarantee is made."
+    },
+    {
+      "id": "transactions-job-groups",
+      "status": "verified-with-boundaries",
+      "evidence": [
+        "src/extract/source/brain.rs",
+        "tests/scanner.rs",
+        "tests/hardening.rs"
+      ],
+      "boundary": "Closure and straight-line manual scopes, unit/vector jobs and chained appends are tested. Path-dependent transaction lifetimes and repeated runtime job instances remain source approximations."
+    },
+    {
+      "id": "views-mail-notifications",
+      "status": "verified-with-boundaries",
+      "evidence": [
+        "src/extract/source/brain.rs",
+        "src/extract/source/views.rs",
+        "src/extract/source/delivery.rs",
+        "tests/providers.rs"
+      ],
+      "boundary": "Recursive literal Jinja references, derived mail and declared notification channel metadata are implemented. Arbitrary JS/component execution, computed template loaders and delivery options are not evaluated."
+    },
+    {
+      "id": "security",
+      "status": "verified-with-boundaries",
+      "evidence": [
+        "src/extract/source/brain_security.rs",
+        "tests/hardening.rs"
+      ],
+      "boundary": "Ten bounded source rules, contextual HTML sanitization and helper propagation are tested. Heap aliasing, arbitrary sanitizers/guards, JSX taint and unseen runtime behavior remain outside proof; zero findings is not clearance."
+    },
+    {
+      "id": "external-security",
+      "status": "verified-with-boundaries",
+      "evidence": [
+        "docs/PARITY.md",
+        "src/external_security.rs",
+        "tests/external_security.rs",
+        "scripts/smoke-security-report.py"
+      ],
+      "boundary": "Explicit SARIF, Semgrep, cargo-audit and generic findings reports are imported, scoped and fingerprinted. The producer controls report freshness and coverage; project scanners are never auto-executed."
+    },
+    {
+      "id": "flow-effects",
+      "status": "verified-with-boundaries",
+      "evidence": [
+        "src/extract/source/effects.rs",
+        "tests/scanner.rs",
+        "tests/hardening.rs"
+      ],
+      "boundary": "Supported macro control flow, composed HTTP URLs/timeouts/retries, and cache stores/duration TTLs are tested. Arbitrary builder state across assignments and unknown macros remain partial."
+    },
+    {
+      "id": "storage-incremental",
+      "status": "verified-with-boundaries",
+      "evidence": [
+        "src/store.rs",
+        "tests/scanner.rs",
+        "tests/watch.rs",
+        "tests/incremental.rs",
+        "tests/upstream_behavior.rs",
+        "docs/upstream-behavior-map.json",
+        "scripts/verify-upstream-behavior.py"
+      ],
+      "boundary": "Incremental file snapshots implemented: unchanged scans reuse the snapshot; safe body edits reuse unchanged-file function facts; structural or call-edge changes rebuild fully. Shared security/reachability refresh on changed scans. Database graph storage intentionally excluded by user preference; it is optional upstream too."
+    },
+    {
+      "id": "mcp",
+      "status": "verified-with-boundaries",
+      "evidence": [
+        "src/mcp.rs",
+        "scripts/smoke-package.py",
+        "tests/mcp.rs",
+        "scripts/mcp-client/verify.mjs",
+        "tests/mcp.rs"
+      ],
+      "boundary": "Official SDK and direct upstream-contract tests cover stdio/stateless HTTP, tabId/nodeTypes/format/limit, response envelopes and catalogue-preserving rescan. PHP memoryLimit/runtime autoDiscover options have no equivalent in this source-only Rust server; stateful SSE is not implemented."
+    },
+    {
+      "id": "live-schema",
+      "status": "verified-with-boundaries",
+      "evidence": [
+        "src/catalogue.rs",
+        "tests/catalogue.rs",
+        "scripts/smoke-mysql.py",
+        "scripts/smoke-postgres.py"
+      ],
+      "boundary": "SQLite, isolated MySQL 8.0.33 and PostgreSQL 18.4 metadata verified with read-only scanner access. Composite/partial/expression/covering indexes and identity keys tested. Other server versions/configurations are not universally verified."
+    },
+    {
+      "id": "git-stress-portability",
+      "status": "verified-with-boundaries",
+      "evidence": [
+        "src/history.rs",
+        "src/api.rs",
+        "tests/http.rs",
+        "frontend/tests/interactions.test.tsx"
+      ],
+      "boundary": "Git transport URL normalization, credential removal, Unicode history bounds and isolated HTTP stress checks pass on this macOS host. Other OS/toolchains, canvas/browser rendering, and every TLS/DNS failure mode remain unverified."
+    },
+    {
+      "id": "php-specific-adapters",
+      "status": "excluded",
+      "evidence": [
+        "docs/PARITY.md"
+      ],
+      "boundary": "PHP-only adapters are outside the current Rust-only scope. No Go/PHP platform work is authorized by this pass. Generic Rust symbols remain visible without specialized framework-specific cards."
+    },
+    {
+      "id": "upstream-conformance",
+      "status": "verified-with-boundaries",
+      "evidence": [
+        "scripts/compare-oracle.py",
+        "fixtures/expected/upstream-lifecycle.json",
+        "tests/incremental.rs",
+        "tests/upstream_behavior.rs",
+        "docs/upstream-behavior-map.json",
+        "scripts/verify-upstream-behavior.py",
+        "tests/upstream_source.rs",
+        "tests/upstream_contracts.rs",
+        "tests/upstream_boundaries.rs",
+        "docs/upstream-case-inventory.json"
+      ],
+      "boundary": "All applicable pinned upstream declarations have executable Rust mappings; every non-applicable PHP/runtime or user-excluded case has an individual reason and source evidence. Full language-output identity and arbitrary runtime behavior are outside this Rust source scanner contract."
+    }
+  ],
+  "applicable_behavior_complete": true
+}

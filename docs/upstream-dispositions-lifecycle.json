@@ -1,0 +1,964 @@
+{
+  "baseline": "07df09a40269db5bdac7ec242141bb825eae4e51",
+  "cases": [
+    {
+      "file": "tests/Unit/AiAnalyzerTest.php",
+      "case": "scans by default when the SDK is referenced",
+      "reason": "Tests the PHP Laravel AI SDK Agent/Tool/Promptable contracts. Laravel Rust0.2 has no corresponding framework extension or API; ordinary Rust modules are retained as source nodes, not fabricated SDK nodes.",
+      "evidence": [
+        "laravel-rust-0.2.0/src/lib.rs: exported modules (no ai/Filament)",
+        "laravel-rust-0.2.0/Cargo.toml: dependencies/features (neither SDK)",
+        "upstream/tests/Unit/AiAnalyzerTest.php"
+      ]
+    },
+    {
+      "file": "tests/Unit/AiAnalyzerTest.php",
+      "case": "reports nothing when the feature is switched off, even where the SDK is used",
+      "reason": "Tests the PHP Laravel AI SDK Agent/Tool/Promptable contracts. Laravel Rust0.2 has no corresponding framework extension or API; ordinary Rust modules are retained as source nodes, not fabricated SDK nodes.",
+      "evidence": [
+        "laravel-rust-0.2.0/src/lib.rs: exported modules (no ai/Filament)",
+        "laravel-rust-0.2.0/Cargo.toml: dependencies/features (neither SDK)",
+        "upstream/tests/Unit/AiAnalyzerTest.php"
+      ]
+    },
+    {
+      "file": "tests/Unit/AiAnalyzerTest.php",
+      "case": "parses nothing at all when the feature is switched off",
+      "reason": "Tests the PHP Laravel AI SDK Agent/Tool/Promptable contracts. Laravel Rust0.2 has no corresponding framework extension or API; ordinary Rust modules are retained as source nodes, not fabricated SDK nodes.",
+      "evidence": [
+        "laravel-rust-0.2.0/src/lib.rs: exported modules (no ai/Filament)",
+        "laravel-rust-0.2.0/Cargo.toml: dependencies/features (neither SDK)",
+        "upstream/tests/Unit/AiAnalyzerTest.php"
+      ]
+    },
+    {
+      "file": "tests/Unit/AiAnalyzerTest.php",
+      "case": "detects agents declared through the SDK contract",
+      "reason": "Tests the PHP Laravel AI SDK Agent/Tool/Promptable contracts. Laravel Rust0.2 has no corresponding framework extension or API; ordinary Rust modules are retained as source nodes, not fabricated SDK nodes.",
+      "evidence": [
+        "laravel-rust-0.2.0/src/lib.rs: exported modules (no ai/Filament)",
+        "laravel-rust-0.2.0/Cargo.toml: dependencies/features (neither SDK)",
+        "upstream/tests/Unit/AiAnalyzerTest.php"
+      ]
+    },
+    {
+      "file": "tests/Unit/AiAnalyzerTest.php",
+      "case": "leaves an abstract base agent off the graph",
+      "reason": "Tests the PHP Laravel AI SDK Agent/Tool/Promptable contracts. Laravel Rust0.2 has no corresponding framework extension or API; ordinary Rust modules are retained as source nodes, not fabricated SDK nodes.",
+      "evidence": [
+        "laravel-rust-0.2.0/src/lib.rs: exported modules (no ai/Filament)",
+        "laravel-rust-0.2.0/Cargo.toml: dependencies/features (neither SDK)",
+        "upstream/tests/Unit/AiAnalyzerTest.php"
+      ]
+    },
+    {
+      "file": "tests/Unit/AiAnalyzerTest.php",
+      "case": "promotes a subclass whose own file never names the SDK",
+      "reason": "Tests the PHP Laravel AI SDK Agent/Tool/Promptable contracts. Laravel Rust0.2 has no corresponding framework extension or API; ordinary Rust modules are retained as source nodes, not fabricated SDK nodes.",
+      "evidence": [
+        "laravel-rust-0.2.0/src/lib.rs: exported modules (no ai/Filament)",
+        "laravel-rust-0.2.0/Cargo.toml: dependencies/features (neither SDK)",
+        "upstream/tests/Unit/AiAnalyzerTest.php"
+      ]
+    },
+    {
+      "file": "tests/Unit/AiAnalyzerTest.php",
+      "case": "reads a named model from the Model attribute",
+      "reason": "Tests the PHP Laravel AI SDK Agent/Tool/Promptable contracts. Laravel Rust0.2 has no corresponding framework extension or API; ordinary Rust modules are retained as source nodes, not fabricated SDK nodes.",
+      "evidence": [
+        "laravel-rust-0.2.0/src/lib.rs: exported modules (no ai/Filament)",
+        "laravel-rust-0.2.0/Cargo.toml: dependencies/features (neither SDK)",
+        "upstream/tests/Unit/AiAnalyzerTest.php"
+      ]
+    },
+    {
+      "file": "tests/Unit/AiAnalyzerTest.php",
+      "case": "reports a tier attribute as a tier rather than guessing a model id",
+      "reason": "Tests the PHP Laravel AI SDK Agent/Tool/Promptable contracts. Laravel Rust0.2 has no corresponding framework extension or API; ordinary Rust modules are retained as source nodes, not fabricated SDK nodes.",
+      "evidence": [
+        "laravel-rust-0.2.0/src/lib.rs: exported modules (no ai/Filament)",
+        "laravel-rust-0.2.0/Cargo.toml: dependencies/features (neither SDK)",
+        "upstream/tests/Unit/AiAnalyzerTest.php"
+      ]
+    },
+    {
+      "file": "tests/Unit/AiAnalyzerTest.php",
+      "case": "reports a Model attribute shadowed by a model() method instead of printing it",
+      "reason": "Tests the PHP Laravel AI SDK Agent/Tool/Promptable contracts. Laravel Rust0.2 has no corresponding framework extension or API; ordinary Rust modules are retained as source nodes, not fabricated SDK nodes.",
+      "evidence": [
+        "laravel-rust-0.2.0/src/lib.rs: exported modules (no ai/Filament)",
+        "laravel-rust-0.2.0/Cargo.toml: dependencies/features (neither SDK)",
+        "upstream/tests/Unit/AiAnalyzerTest.php"
+      ]
+    },
+    {
+      "file": "tests/Unit/AiAnalyzerTest.php",
+      "case": "records the cost and behaviour knobs",
+      "reason": "Tests the PHP Laravel AI SDK Agent/Tool/Promptable contracts. Laravel Rust0.2 has no corresponding framework extension or API; ordinary Rust modules are retained as source nodes, not fabricated SDK nodes.",
+      "evidence": [
+        "laravel-rust-0.2.0/src/lib.rs: exported modules (no ai/Filament)",
+        "laravel-rust-0.2.0/Cargo.toml: dependencies/features (neither SDK)",
+        "upstream/tests/Unit/AiAnalyzerTest.php"
+      ]
+    },
+    {
+      "file": "tests/Unit/AiAnalyzerTest.php",
+      "case": "resolves tools() to both native and MCP tools, and keeps the rest as unresolved",
+      "reason": "Tests the PHP Laravel AI SDK Agent/Tool/Promptable contracts. Laravel Rust0.2 has no corresponding framework extension or API; ordinary Rust modules are retained as source nodes, not fabricated SDK nodes.",
+      "evidence": [
+        "laravel-rust-0.2.0/src/lib.rs: exported modules (no ai/Filament)",
+        "laravel-rust-0.2.0/Cargo.toml: dependencies/features (neither SDK)",
+        "upstream/tests/Unit/AiAnalyzerTest.php"
+      ]
+    },
+    {
+      "file": "tests/Unit/AiAnalyzerTest.php",
+      "case": "classifies an MCP server tool as a tool of kind mcp",
+      "reason": "Tests the PHP Laravel AI SDK Agent/Tool/Promptable contracts. Laravel Rust0.2 has no corresponding framework extension or API; ordinary Rust modules are retained as source nodes, not fabricated SDK nodes.",
+      "evidence": [
+        "laravel-rust-0.2.0/src/lib.rs: exported modules (no ai/Filament)",
+        "laravel-rust-0.2.0/Cargo.toml: dependencies/features (neither SDK)",
+        "upstream/tests/Unit/AiAnalyzerTest.php"
+      ]
+    },
+    {
+      "file": "tests/Unit/AiAnalyzerTest.php",
+      "case": "records an agent returned from tools() as a delegation, not a tool",
+      "reason": "Tests the PHP Laravel AI SDK Agent/Tool/Promptable contracts. Laravel Rust0.2 has no corresponding framework extension or API; ordinary Rust modules are retained as source nodes, not fabricated SDK nodes.",
+      "evidence": [
+        "laravel-rust-0.2.0/src/lib.rs: exported modules (no ai/Filament)",
+        "laravel-rust-0.2.0/Cargo.toml: dependencies/features (neither SDK)",
+        "upstream/tests/Unit/AiAnalyzerTest.php"
+      ]
+    },
+    {
+      "file": "tests/Unit/AiAnalyzerTest.php",
+      "case": "marks an agent that declares tools() without the HasTools contract",
+      "reason": "Tests the PHP Laravel AI SDK Agent/Tool/Promptable contracts. Laravel Rust0.2 has no corresponding framework extension or API; ordinary Rust modules are retained as source nodes, not fabricated SDK nodes.",
+      "evidence": [
+        "laravel-rust-0.2.0/src/lib.rs: exported modules (no ai/Filament)",
+        "laravel-rust-0.2.0/Cargo.toml: dependencies/features (neither SDK)",
+        "upstream/tests/Unit/AiAnalyzerTest.php"
+      ]
+    },
+    {
+      "file": "tests/Unit/AiAnalyzerTest.php",
+      "case": "finds the methods that prompt an agent",
+      "reason": "Tests the PHP Laravel AI SDK Agent/Tool/Promptable contracts. Laravel Rust0.2 has no corresponding framework extension or API; ordinary Rust modules are retained as source nodes, not fabricated SDK nodes.",
+      "evidence": [
+        "laravel-rust-0.2.0/src/lib.rs: exported modules (no ai/Filament)",
+        "laravel-rust-0.2.0/Cargo.toml: dependencies/features (neither SDK)",
+        "upstream/tests/Unit/AiAnalyzerTest.php"
+      ]
+    },
+    {
+      "file": "tests/Unit/AiAnalyzerTest.php",
+      "case": "does not treat an agent listed in another agent tools() as a caller",
+      "reason": "Tests the PHP Laravel AI SDK Agent/Tool/Promptable contracts. Laravel Rust0.2 has no corresponding framework extension or API; ordinary Rust modules are retained as source nodes, not fabricated SDK nodes.",
+      "evidence": [
+        "laravel-rust-0.2.0/src/lib.rs: exported modules (no ai/Filament)",
+        "laravel-rust-0.2.0/Cargo.toml: dependencies/features (neither SDK)",
+        "upstream/tests/Unit/AiAnalyzerTest.php"
+      ]
+    },
+    {
+      "file": "tests/Unit/AiAnalyzerTest.php",
+      "case": "flags a tools() body it cannot read, instead of reporting no tools",
+      "reason": "Tests the PHP Laravel AI SDK Agent/Tool/Promptable contracts. Laravel Rust0.2 has no corresponding framework extension or API; ordinary Rust modules are retained as source nodes, not fabricated SDK nodes.",
+      "evidence": [
+        "laravel-rust-0.2.0/src/lib.rs: exported modules (no ai/Filament)",
+        "laravel-rust-0.2.0/Cargo.toml: dependencies/features (neither SDK)",
+        "upstream/tests/Unit/AiAnalyzerTest.php"
+      ]
+    },
+    {
+      "file": "tests/Unit/AiAnalyzerTest.php",
+      "case": "gives an agent the tools it is handed where it is constructed",
+      "reason": "Tests the PHP Laravel AI SDK Agent/Tool/Promptable contracts. Laravel Rust0.2 has no corresponding framework extension or API; ordinary Rust modules are retained as source nodes, not fabricated SDK nodes.",
+      "evidence": [
+        "laravel-rust-0.2.0/src/lib.rs: exported modules (no ai/Filament)",
+        "laravel-rust-0.2.0/Cargo.toml: dependencies/features (neither SDK)",
+        "upstream/tests/Unit/AiAnalyzerTest.php"
+      ]
+    },
+    {
+      "file": "tests/Unit/AiAnalyzerTest.php",
+      "case": "does not hand injected tools to an agent nobody constructs that way",
+      "reason": "Tests the PHP Laravel AI SDK Agent/Tool/Promptable contracts. Laravel Rust0.2 has no corresponding framework extension or API; ordinary Rust modules are retained as source nodes, not fabricated SDK nodes.",
+      "evidence": [
+        "laravel-rust-0.2.0/src/lib.rs: exported modules (no ai/Filament)",
+        "laravel-rust-0.2.0/Cargo.toml: dependencies/features (neither SDK)",
+        "upstream/tests/Unit/AiAnalyzerTest.php"
+      ]
+    },
+    {
+      "file": "tests/Unit/AiAnalyzerTest.php",
+      "case": "records the construction argument classes on the call site",
+      "reason": "Tests the PHP Laravel AI SDK Agent/Tool/Promptable contracts. Laravel Rust0.2 has no corresponding framework extension or API; ordinary Rust modules are retained as source nodes, not fabricated SDK nodes.",
+      "evidence": [
+        "laravel-rust-0.2.0/src/lib.rs: exported modules (no ai/Filament)",
+        "laravel-rust-0.2.0/Cargo.toml: dependencies/features (neither SDK)",
+        "upstream/tests/Unit/AiAnalyzerTest.php"
+      ]
+    },
+    {
+      "file": "tests/Unit/AiGraphTest.php",
+      "case": "adds a node per agent and per tool",
+      "reason": "Tests the PHP Laravel AI SDK Agent/Tool/Promptable contracts. Laravel Rust0.2 has no corresponding framework extension or API; ordinary Rust modules are retained as source nodes, not fabricated SDK nodes.",
+      "evidence": [
+        "laravel-rust-0.2.0/src/lib.rs: exported modules (no ai/Filament)",
+        "laravel-rust-0.2.0/Cargo.toml: dependencies/features (neither SDK)",
+        "upstream/tests/Unit/AiGraphTest.php"
+      ]
+    },
+    {
+      "file": "tests/Unit/AiGraphTest.php",
+      "case": "carries the model decision onto the agent node",
+      "reason": "Tests the PHP Laravel AI SDK Agent/Tool/Promptable contracts. Laravel Rust0.2 has no corresponding framework extension or API; ordinary Rust modules are retained as source nodes, not fabricated SDK nodes.",
+      "evidence": [
+        "laravel-rust-0.2.0/src/lib.rs: exported modules (no ai/Filament)",
+        "laravel-rust-0.2.0/Cargo.toml: dependencies/features (neither SDK)",
+        "upstream/tests/Unit/AiGraphTest.php"
+      ]
+    },
+    {
+      "file": "tests/Unit/AiGraphTest.php",
+      "case": "wires each agent to the tools it declares",
+      "reason": "Tests the PHP Laravel AI SDK Agent/Tool/Promptable contracts. Laravel Rust0.2 has no corresponding framework extension or API; ordinary Rust modules are retained as source nodes, not fabricated SDK nodes.",
+      "evidence": [
+        "laravel-rust-0.2.0/src/lib.rs: exported modules (no ai/Filament)",
+        "laravel-rust-0.2.0/Cargo.toml: dependencies/features (neither SDK)",
+        "upstream/tests/Unit/AiGraphTest.php"
+      ]
+    },
+    {
+      "file": "tests/Unit/AiGraphTest.php",
+      "case": "wires an agent used as a tool as a delegation",
+      "reason": "Tests the PHP Laravel AI SDK Agent/Tool/Promptable contracts. Laravel Rust0.2 has no corresponding framework extension or API; ordinary Rust modules are retained as source nodes, not fabricated SDK nodes.",
+      "evidence": [
+        "laravel-rust-0.2.0/src/lib.rs: exported modules (no ai/Filament)",
+        "laravel-rust-0.2.0/Cargo.toml: dependencies/features (neither SDK)",
+        "upstream/tests/Unit/AiGraphTest.php"
+      ]
+    },
+    {
+      "file": "tests/Unit/AiGraphTest.php",
+      "case": "does not wire tools the model will never be offered",
+      "reason": "Tests the PHP Laravel AI SDK Agent/Tool/Promptable contracts. Laravel Rust0.2 has no corresponding framework extension or API; ordinary Rust modules are retained as source nodes, not fabricated SDK nodes.",
+      "evidence": [
+        "laravel-rust-0.2.0/src/lib.rs: exported modules (no ai/Filament)",
+        "laravel-rust-0.2.0/Cargo.toml: dependencies/features (neither SDK)",
+        "upstream/tests/Unit/AiGraphTest.php"
+      ]
+    },
+    {
+      "file": "tests/Unit/AiGraphTest.php",
+      "case": "wires the controller action that prompts an agent",
+      "reason": "Tests the PHP Laravel AI SDK Agent/Tool/Promptable contracts. Laravel Rust0.2 has no corresponding framework extension or API; ordinary Rust modules are retained as source nodes, not fabricated SDK nodes.",
+      "evidence": [
+        "laravel-rust-0.2.0/src/lib.rs: exported modules (no ai/Filament)",
+        "laravel-rust-0.2.0/Cargo.toml: dependencies/features (neither SDK)",
+        "upstream/tests/Unit/AiGraphTest.php"
+      ]
+    },
+    {
+      "file": "tests/Unit/AiGraphTest.php",
+      "case": "leaves the graph untouched when the feature is switched off",
+      "reason": "Tests the PHP Laravel AI SDK Agent/Tool/Promptable contracts. Laravel Rust0.2 has no corresponding framework extension or API; ordinary Rust modules are retained as source nodes, not fabricated SDK nodes.",
+      "evidence": [
+        "laravel-rust-0.2.0/src/lib.rs: exported modules (no ai/Filament)",
+        "laravel-rust-0.2.0/Cargo.toml: dependencies/features (neither SDK)",
+        "upstream/tests/Unit/AiGraphTest.php"
+      ]
+    },
+    {
+      "file": "tests/Unit/AiGraphTest.php",
+      "case": "creates the caller node when no other pass reached that class",
+      "reason": "Tests the PHP Laravel AI SDK Agent/Tool/Promptable contracts. Laravel Rust0.2 has no corresponding framework extension or API; ordinary Rust modules are retained as source nodes, not fabricated SDK nodes.",
+      "evidence": [
+        "laravel-rust-0.2.0/src/lib.rs: exported modules (no ai/Filament)",
+        "laravel-rust-0.2.0/Cargo.toml: dependencies/features (neither SDK)",
+        "upstream/tests/Unit/AiGraphTest.php"
+      ]
+    },
+    {
+      "file": "tests/Unit/AiGraphTest.php",
+      "case": "wires tools supplied at construction, labelled apart from declared ones",
+      "reason": "Tests the PHP Laravel AI SDK Agent/Tool/Promptable contracts. Laravel Rust0.2 has no corresponding framework extension or API; ordinary Rust modules are retained as source nodes, not fabricated SDK nodes.",
+      "evidence": [
+        "laravel-rust-0.2.0/src/lib.rs: exported modules (no ai/Filament)",
+        "laravel-rust-0.2.0/Cargo.toml: dependencies/features (neither SDK)",
+        "upstream/tests/Unit/AiGraphTest.php"
+      ]
+    },
+    {
+      "file": "tests/Unit/AiGraphTest.php",
+      "case": "says on the node that tools are decided at runtime",
+      "reason": "Tests the PHP Laravel AI SDK Agent/Tool/Promptable contracts. Laravel Rust0.2 has no corresponding framework extension or API; ordinary Rust modules are retained as source nodes, not fabricated SDK nodes.",
+      "evidence": [
+        "laravel-rust-0.2.0/src/lib.rs: exported modules (no ai/Filament)",
+        "laravel-rust-0.2.0/Cargo.toml: dependencies/features (neither SDK)",
+        "upstream/tests/Unit/AiGraphTest.php"
+      ]
+    },
+    {
+      "file": "tests/Unit/AiGraphTest.php",
+      "case": "leaves no tool and no prompted agent without an edge",
+      "reason": "Tests the PHP Laravel AI SDK Agent/Tool/Promptable contracts. Laravel Rust0.2 has no corresponding framework extension or API; ordinary Rust modules are retained as source nodes, not fabricated SDK nodes.",
+      "evidence": [
+        "laravel-rust-0.2.0/src/lib.rs: exported modules (no ai/Filament)",
+        "laravel-rust-0.2.0/Cargo.toml: dependencies/features (neither SDK)",
+        "upstream/tests/Unit/AiGraphTest.php"
+      ]
+    },
+    {
+      "file": "tests/Unit/AiGraphTest.php",
+      "case": "puts every AI node in the AI Agents tab",
+      "reason": "Tests the PHP Laravel AI SDK Agent/Tool/Promptable contracts. Laravel Rust0.2 has no corresponding framework extension or API; ordinary Rust modules are retained as source nodes, not fabricated SDK nodes.",
+      "evidence": [
+        "laravel-rust-0.2.0/src/lib.rs: exported modules (no ai/Filament)",
+        "laravel-rust-0.2.0/Cargo.toml: dependencies/features (neither SDK)",
+        "upstream/tests/Unit/AiGraphTest.php"
+      ]
+    },
+    {
+      "file": "tests/Unit/DeferredProviderGraphTest.php",
+      "case": "marks deferred providers and lists what each one provides",
+      "reason": "PHP deferred-provider loading/manifest contract has no Rust counterpart: Laravel Rust ServiceProvider exposes only config/register/boot, all providers run all hooks eagerly. Lazy service factory construction is covered separately by container binding tests and is not deferred provider registration.",
+      "evidence": [
+        "laravel-rust-0.2.0/src/foundation/provider.rs:15-25 (every hook runs for every provider)",
+        "laravel-rust-0.2.0/src/foundation/provider.rs:66-114 (entire ServiceProvider trait)",
+        "upstream/tests/Unit/DeferredProviderGraphTest.php"
+      ]
+    },
+    {
+      "file": "tests/Unit/DeferredProviderGraphTest.php",
+      "case": "wires resolving a provided service to the provider it would boot",
+      "reason": "PHP deferred-provider loading/manifest contract has no Rust counterpart: Laravel Rust ServiceProvider exposes only config/register/boot, all providers run all hooks eagerly. Lazy service factory construction is covered separately by container binding tests and is not deferred provider registration.",
+      "evidence": [
+        "laravel-rust-0.2.0/src/foundation/provider.rs:15-25 (every hook runs for every provider)",
+        "laravel-rust-0.2.0/src/foundation/provider.rs:66-114 (entire ServiceProvider trait)",
+        "upstream/tests/Unit/DeferredProviderGraphTest.php"
+      ]
+    },
+    {
+      "file": "tests/Unit/DeferredProviderGraphTest.php",
+      "case": "draws no boot edge to an eagerly registered provider",
+      "reason": "PHP deferred-provider loading/manifest contract has no Rust counterpart: Laravel Rust ServiceProvider exposes only config/register/boot, all providers run all hooks eagerly. Lazy service factory construction is covered separately by container binding tests and is not deferred provider registration.",
+      "evidence": [
+        "laravel-rust-0.2.0/src/foundation/provider.rs:15-25 (every hook runs for every provider)",
+        "laravel-rust-0.2.0/src/foundation/provider.rs:66-114 (entire ServiceProvider trait)",
+        "upstream/tests/Unit/DeferredProviderGraphTest.php"
+      ]
+    },
+    {
+      "file": "tests/Unit/DeferredProviderGraphTest.php",
+      "case": "draws no boot edge for a service the deferred provider never promised",
+      "reason": "PHP deferred-provider loading/manifest contract has no Rust counterpart: Laravel Rust ServiceProvider exposes only config/register/boot, all providers run all hooks eagerly. Lazy service factory construction is covered separately by container binding tests and is not deferred provider registration.",
+      "evidence": [
+        "laravel-rust-0.2.0/src/foundation/provider.rs:15-25 (every hook runs for every provider)",
+        "laravel-rust-0.2.0/src/foundation/provider.rs:66-114 (entire ServiceProvider trait)",
+        "upstream/tests/Unit/DeferredProviderGraphTest.php"
+      ]
+    },
+    {
+      "file": "tests/Unit/DeferredProviderGraphTest.php",
+      "case": "flags a deferred provider that provides nothing",
+      "reason": "PHP deferred-provider loading/manifest contract has no Rust counterpart: Laravel Rust ServiceProvider exposes only config/register/boot, all providers run all hooks eagerly. Lazy service factory construction is covered separately by container binding tests and is not deferred provider registration.",
+      "evidence": [
+        "laravel-rust-0.2.0/src/foundation/provider.rs:15-25 (every hook runs for every provider)",
+        "laravel-rust-0.2.0/src/foundation/provider.rs:66-114 (entire ServiceProvider trait)",
+        "upstream/tests/Unit/DeferredProviderGraphTest.php"
+      ]
+    },
+    {
+      "file": "tests/Unit/DeferredProviderGraphTest.php",
+      "case": "flags a deferred provider whose provides() names something it does not bind",
+      "reason": "PHP deferred-provider loading/manifest contract has no Rust counterpart: Laravel Rust ServiceProvider exposes only config/register/boot, all providers run all hooks eagerly. Lazy service factory construction is covered separately by container binding tests and is not deferred provider registration.",
+      "evidence": [
+        "laravel-rust-0.2.0/src/foundation/provider.rs:15-25 (every hook runs for every provider)",
+        "laravel-rust-0.2.0/src/foundation/provider.rs:66-114 (entire ServiceProvider trait)",
+        "upstream/tests/Unit/DeferredProviderGraphTest.php"
+      ]
+    },
+    {
+      "file": "tests/Unit/DeferredProviderGraphTest.php",
+      "case": "flags the pre-5.8 $defer property as the eager provider it now is",
+      "reason": "PHP deferred-provider loading/manifest contract has no Rust counterpart: Laravel Rust ServiceProvider exposes only config/register/boot, all providers run all hooks eagerly. Lazy service factory construction is covered separately by container binding tests and is not deferred provider registration.",
+      "evidence": [
+        "laravel-rust-0.2.0/src/foundation/provider.rs:15-25 (every hook runs for every provider)",
+        "laravel-rust-0.2.0/src/foundation/provider.rs:66-114 (entire ServiceProvider trait)",
+        "upstream/tests/Unit/DeferredProviderGraphTest.php"
+      ]
+    },
+    {
+      "file": "tests/Unit/DeferredProviderGraphTest.php",
+      "case": "leaves sound deferred providers unflagged",
+      "reason": "PHP deferred-provider loading/manifest contract has no Rust counterpart: Laravel Rust ServiceProvider exposes only config/register/boot, all providers run all hooks eagerly. Lazy service factory construction is covered separately by container binding tests and is not deferred provider registration.",
+      "evidence": [
+        "laravel-rust-0.2.0/src/foundation/provider.rs:15-25 (every hook runs for every provider)",
+        "laravel-rust-0.2.0/src/foundation/provider.rs:66-114 (entire ServiceProvider trait)",
+        "upstream/tests/Unit/DeferredProviderGraphTest.php"
+      ]
+    },
+    {
+      "file": "tests/Unit/DeferredProviderGraphTest.php",
+      "case": "shows the events that register an otherwise unreachable provider",
+      "reason": "PHP deferred-provider loading/manifest contract has no Rust counterpart: Laravel Rust ServiceProvider exposes only config/register/boot, all providers run all hooks eagerly. Lazy service factory construction is covered separately by container binding tests and is not deferred provider registration.",
+      "evidence": [
+        "laravel-rust-0.2.0/src/foundation/provider.rs:15-25 (every hook runs for every provider)",
+        "laravel-rust-0.2.0/src/foundation/provider.rs:66-114 (entire ServiceProvider trait)",
+        "upstream/tests/Unit/DeferredProviderGraphTest.php"
+      ]
+    },
+    {
+      "file": "tests/Unit/DeferredProviderGraphTest.php",
+      "case": "adds no node for an eager provider that has nothing to report",
+      "reason": "PHP deferred-provider loading/manifest contract has no Rust counterpart: Laravel Rust ServiceProvider exposes only config/register/boot, all providers run all hooks eagerly. Lazy service factory construction is covered separately by container binding tests and is not deferred provider registration.",
+      "evidence": [
+        "laravel-rust-0.2.0/src/foundation/provider.rs:15-25 (every hook runs for every provider)",
+        "laravel-rust-0.2.0/src/foundation/provider.rs:66-114 (entire ServiceProvider trait)",
+        "upstream/tests/Unit/DeferredProviderGraphTest.php"
+      ]
+    },
+    {
+      "file": "tests/Unit/FilamentAnalyzerTest.php",
+      "case": "detects Filament when vendor directory exists",
+      "reason": "Tests the PHP Filament panel/resource/widget extension. Laravel Rust0.2 has no corresponding framework extension or API; ordinary Rust modules are retained as source nodes, not fabricated SDK nodes.",
+      "evidence": [
+        "laravel-rust-0.2.0/src/lib.rs: exported modules (no ai/Filament)",
+        "laravel-rust-0.2.0/Cargo.toml: dependencies/features (neither SDK)",
+        "upstream/tests/Unit/FilamentAnalyzerTest.php"
+      ]
+    },
+    {
+      "file": "tests/Unit/FilamentAnalyzerTest.php",
+      "case": "extracts the admin panel definition",
+      "reason": "Tests the PHP Filament panel/resource/widget extension. Laravel Rust0.2 has no corresponding framework extension or API; ordinary Rust modules are retained as source nodes, not fabricated SDK nodes.",
+      "evidence": [
+        "laravel-rust-0.2.0/src/lib.rs: exported modules (no ai/Filament)",
+        "laravel-rust-0.2.0/Cargo.toml: dependencies/features (neither SDK)",
+        "upstream/tests/Unit/FilamentAnalyzerTest.php"
+      ]
+    },
+    {
+      "file": "tests/Unit/FilamentAnalyzerTest.php",
+      "case": "extracts PostResource with correct model FQCN",
+      "reason": "Tests the PHP Filament panel/resource/widget extension. Laravel Rust0.2 has no corresponding framework extension or API; ordinary Rust modules are retained as source nodes, not fabricated SDK nodes.",
+      "evidence": [
+        "laravel-rust-0.2.0/src/lib.rs: exported modules (no ai/Filament)",
+        "laravel-rust-0.2.0/Cargo.toml: dependencies/features (neither SDK)",
+        "upstream/tests/Unit/FilamentAnalyzerTest.php"
+      ]
+    },
+    {
+      "file": "tests/Unit/FilamentAnalyzerTest.php",
+      "case": "extracts resource pages from getPages()",
+      "reason": "Tests the PHP Filament panel/resource/widget extension. Laravel Rust0.2 has no corresponding framework extension or API; ordinary Rust modules are retained as source nodes, not fabricated SDK nodes.",
+      "evidence": [
+        "laravel-rust-0.2.0/src/lib.rs: exported modules (no ai/Filament)",
+        "laravel-rust-0.2.0/Cargo.toml: dependencies/features (neither SDK)",
+        "upstream/tests/Unit/FilamentAnalyzerTest.php"
+      ]
+    },
+    {
+      "file": "tests/Unit/FilamentAnalyzerTest.php",
+      "case": "extracts relation managers from getRelations()",
+      "reason": "Tests the PHP Filament panel/resource/widget extension. Laravel Rust0.2 has no corresponding framework extension or API; ordinary Rust modules are retained as source nodes, not fabricated SDK nodes.",
+      "evidence": [
+        "laravel-rust-0.2.0/src/lib.rs: exported modules (no ai/Filament)",
+        "laravel-rust-0.2.0/Cargo.toml: dependencies/features (neither SDK)",
+        "upstream/tests/Unit/FilamentAnalyzerTest.php"
+      ]
+    },
+    {
+      "file": "tests/Unit/FilamentAnalyzerTest.php",
+      "case": "extracts relation manager definitions",
+      "reason": "Tests the PHP Filament panel/resource/widget extension. Laravel Rust0.2 has no corresponding framework extension or API; ordinary Rust modules are retained as source nodes, not fabricated SDK nodes.",
+      "evidence": [
+        "laravel-rust-0.2.0/src/lib.rs: exported modules (no ai/Filament)",
+        "laravel-rust-0.2.0/Cargo.toml: dependencies/features (neither SDK)",
+        "upstream/tests/Unit/FilamentAnalyzerTest.php"
+      ]
+    },
+    {
+      "file": "tests/Unit/FilamentAnalyzerTest.php",
+      "case": "extracts widget definitions",
+      "reason": "Tests the PHP Filament panel/resource/widget extension. Laravel Rust0.2 has no corresponding framework extension or API; ordinary Rust modules are retained as source nodes, not fabricated SDK nodes.",
+      "evidence": [
+        "laravel-rust-0.2.0/src/lib.rs: exported modules (no ai/Filament)",
+        "laravel-rust-0.2.0/Cargo.toml: dependencies/features (neither SDK)",
+        "upstream/tests/Unit/FilamentAnalyzerTest.php"
+      ]
+    },
+    {
+      "file": "tests/Unit/FilamentAnalyzerTest.php",
+      "case": "extracts custom page definitions",
+      "reason": "Tests the PHP Filament panel/resource/widget extension. Laravel Rust0.2 has no corresponding framework extension or API; ordinary Rust modules are retained as source nodes, not fabricated SDK nodes.",
+      "evidence": [
+        "laravel-rust-0.2.0/src/lib.rs: exported modules (no ai/Filament)",
+        "laravel-rust-0.2.0/Cargo.toml: dependencies/features (neither SDK)",
+        "upstream/tests/Unit/FilamentAnalyzerTest.php"
+      ]
+    },
+    {
+      "file": "tests/Unit/FilamentAnalyzerTest.php",
+      "case": "classifies resource pages by type",
+      "reason": "Tests the PHP Filament panel/resource/widget extension. Laravel Rust0.2 has no corresponding framework extension or API; ordinary Rust modules are retained as source nodes, not fabricated SDK nodes.",
+      "evidence": [
+        "laravel-rust-0.2.0/src/lib.rs: exported modules (no ai/Filament)",
+        "laravel-rust-0.2.0/Cargo.toml: dependencies/features (neither SDK)",
+        "upstream/tests/Unit/FilamentAnalyzerTest.php"
+      ]
+    },
+    {
+      "file": "tests/Unit/FilamentAnalyzerTest.php",
+      "case": "detects discoverResources namespace from panel provider",
+      "reason": "Tests the PHP Filament panel/resource/widget extension. Laravel Rust0.2 has no corresponding framework extension or API; ordinary Rust modules are retained as source nodes, not fabricated SDK nodes.",
+      "evidence": [
+        "laravel-rust-0.2.0/src/lib.rs: exported modules (no ai/Filament)",
+        "laravel-rust-0.2.0/Cargo.toml: dependencies/features (neither SDK)",
+        "upstream/tests/Unit/FilamentAnalyzerTest.php"
+      ]
+    },
+    {
+      "file": "tests/Unit/FilamentAnalyzerTest.php",
+      "case": "links discovered resources to the panel via namespace matching",
+      "reason": "Tests the PHP Filament panel/resource/widget extension. Laravel Rust0.2 has no corresponding framework extension or API; ordinary Rust modules are retained as source nodes, not fabricated SDK nodes.",
+      "evidence": [
+        "laravel-rust-0.2.0/src/lib.rs: exported modules (no ai/Filament)",
+        "laravel-rust-0.2.0/Cargo.toml: dependencies/features (neither SDK)",
+        "upstream/tests/Unit/FilamentAnalyzerTest.php"
+      ]
+    },
+    {
+      "file": "tests/Unit/FilamentAnalyzerTest.php",
+      "case": "links discovered custom pages to the panel via namespace matching",
+      "reason": "Tests the PHP Filament panel/resource/widget extension. Laravel Rust0.2 has no corresponding framework extension or API; ordinary Rust modules are retained as source nodes, not fabricated SDK nodes.",
+      "evidence": [
+        "laravel-rust-0.2.0/src/lib.rs: exported modules (no ai/Filament)",
+        "laravel-rust-0.2.0/Cargo.toml: dependencies/features (neither SDK)",
+        "upstream/tests/Unit/FilamentAnalyzerTest.php"
+      ]
+    },
+    {
+      "file": "tests/Unit/FilamentAnalyzerTest.php",
+      "case": "attaches the panel ID to discovered resources",
+      "reason": "Tests the PHP Filament panel/resource/widget extension. Laravel Rust0.2 has no corresponding framework extension or API; ordinary Rust modules are retained as source nodes, not fabricated SDK nodes.",
+      "evidence": [
+        "laravel-rust-0.2.0/src/lib.rs: exported modules (no ai/Filament)",
+        "laravel-rust-0.2.0/Cargo.toml: dependencies/features (neither SDK)",
+        "upstream/tests/Unit/FilamentAnalyzerTest.php"
+      ]
+    },
+    {
+      "file": "tests/Unit/FilamentAnalyzerTest.php",
+      "case": "finds nothing in a modular project while the default app/ paths are used",
+      "reason": "Tests the PHP Filament panel/resource/widget extension. Laravel Rust0.2 has no corresponding framework extension or API; ordinary Rust modules are retained as source nodes, not fabricated SDK nodes.",
+      "evidence": [
+        "laravel-rust-0.2.0/src/lib.rs: exported modules (no ai/Filament)",
+        "laravel-rust-0.2.0/Cargo.toml: dependencies/features (neither SDK)",
+        "upstream/tests/Unit/FilamentAnalyzerTest.php"
+      ]
+    },
+    {
+      "file": "tests/Unit/FilamentAnalyzerTest.php",
+      "case": "expands glob patterns in the configured paths",
+      "reason": "Tests the PHP Filament panel/resource/widget extension. Laravel Rust0.2 has no corresponding framework extension or API; ordinary Rust modules are retained as source nodes, not fabricated SDK nodes.",
+      "evidence": [
+        "laravel-rust-0.2.0/src/lib.rs: exported modules (no ai/Filament)",
+        "laravel-rust-0.2.0/Cargo.toml: dependencies/features (neither SDK)",
+        "upstream/tests/Unit/FilamentAnalyzerTest.php"
+      ]
+    },
+    {
+      "file": "tests/Unit/FilamentAnalyzerTest.php",
+      "case": "extracts a panel that is not named *PanelProvider",
+      "reason": "Tests the PHP Filament panel/resource/widget extension. Laravel Rust0.2 has no corresponding framework extension or API; ordinary Rust modules are retained as source nodes, not fabricated SDK nodes.",
+      "evidence": [
+        "laravel-rust-0.2.0/src/lib.rs: exported modules (no ai/Filament)",
+        "laravel-rust-0.2.0/Cargo.toml: dependencies/features (neither SDK)",
+        "upstream/tests/Unit/FilamentAnalyzerTest.php"
+      ]
+    },
+    {
+      "file": "tests/Unit/FilamentAnalyzerTest.php",
+      "case": "does not treat every class under a panel path as a panel",
+      "reason": "Tests the PHP Filament panel/resource/widget extension. Laravel Rust0.2 has no corresponding framework extension or API; ordinary Rust modules are retained as source nodes, not fabricated SDK nodes.",
+      "evidence": [
+        "laravel-rust-0.2.0/src/lib.rs: exported modules (no ai/Filament)",
+        "laravel-rust-0.2.0/Cargo.toml: dependencies/features (neither SDK)",
+        "upstream/tests/Unit/FilamentAnalyzerTest.php"
+      ]
+    },
+    {
+      "file": "tests/Unit/FilamentAnalyzerTest.php",
+      "case": "collects pages, widgets and relation managers across modules",
+      "reason": "Tests the PHP Filament panel/resource/widget extension. Laravel Rust0.2 has no corresponding framework extension or API; ordinary Rust modules are retained as source nodes, not fabricated SDK nodes.",
+      "evidence": [
+        "laravel-rust-0.2.0/src/lib.rs: exported modules (no ai/Filament)",
+        "laravel-rust-0.2.0/Cargo.toml: dependencies/features (neither SDK)",
+        "upstream/tests/Unit/FilamentAnalyzerTest.php"
+      ]
+    },
+    {
+      "file": "tests/Unit/FilamentAnalyzerTest.php",
+      "case": "scans nothing when the configured paths are empty",
+      "reason": "Tests the PHP Filament panel/resource/widget extension. Laravel Rust0.2 has no corresponding framework extension or API; ordinary Rust modules are retained as source nodes, not fabricated SDK nodes.",
+      "evidence": [
+        "laravel-rust-0.2.0/src/lib.rs: exported modules (no ai/Filament)",
+        "laravel-rust-0.2.0/Cargo.toml: dependencies/features (neither SDK)",
+        "upstream/tests/Unit/FilamentAnalyzerTest.php"
+      ]
+    },
+    {
+      "file": "tests/Unit/FilamentAnalyzerTest.php",
+      "case": "recognises a resource and a relation manager that extend a project base class",
+      "reason": "Tests the PHP Filament panel/resource/widget extension. Laravel Rust0.2 has no corresponding framework extension or API; ordinary Rust modules are retained as source nodes, not fabricated SDK nodes.",
+      "evidence": [
+        "laravel-rust-0.2.0/src/lib.rs: exported modules (no ai/Filament)",
+        "laravel-rust-0.2.0/Cargo.toml: dependencies/features (neither SDK)",
+        "upstream/tests/Unit/FilamentAnalyzerTest.php"
+      ]
+    },
+    {
+      "file": "tests/Unit/FilamentAnalyzerTest.php",
+      "case": "does not treat a plain class inside Resources/ as a resource",
+      "reason": "Tests the PHP Filament panel/resource/widget extension. Laravel Rust0.2 has no corresponding framework extension or API; ordinary Rust modules are retained as source nodes, not fabricated SDK nodes.",
+      "evidence": [
+        "laravel-rust-0.2.0/src/lib.rs: exported modules (no ai/Filament)",
+        "laravel-rust-0.2.0/Cargo.toml: dependencies/features (neither SDK)",
+        "upstream/tests/Unit/FilamentAnalyzerTest.php"
+      ]
+    },
+    {
+      "file": "tests/Unit/FilamentAnalyzerTest.php",
+      "case": "recognises a resource whose base class sits in its own namespace",
+      "reason": "Tests the PHP Filament panel/resource/widget extension. Laravel Rust0.2 has no corresponding framework extension or API; ordinary Rust modules are retained as source nodes, not fabricated SDK nodes.",
+      "evidence": [
+        "laravel-rust-0.2.0/src/lib.rs: exported modules (no ai/Filament)",
+        "laravel-rust-0.2.0/Cargo.toml: dependencies/features (neither SDK)",
+        "upstream/tests/Unit/FilamentAnalyzerTest.php"
+      ]
+    },
+    {
+      "file": "tests/Unit/FilamentAnalyzerTest.php",
+      "case": "recognises a relation manager whose base class sits in its own namespace",
+      "reason": "Tests the PHP Filament panel/resource/widget extension. Laravel Rust0.2 has no corresponding framework extension or API; ordinary Rust modules are retained as source nodes, not fabricated SDK nodes.",
+      "evidence": [
+        "laravel-rust-0.2.0/src/lib.rs: exported modules (no ai/Filament)",
+        "laravel-rust-0.2.0/Cargo.toml: dependencies/features (neither SDK)",
+        "upstream/tests/Unit/FilamentAnalyzerTest.php"
+      ]
+    },
+    {
+      "file": "tests/Unit/ServiceProviderAnalysisToggleTest.php",
+      "case": "reads provider deferral by default",
+      "reason": "PHP deferred-provider loading/manifest contract has no Rust counterpart: Laravel Rust ServiceProvider exposes only config/register/boot, all providers run all hooks eagerly. Lazy service factory construction is covered separately by container binding tests and is not deferred provider registration.",
+      "evidence": [
+        "laravel-rust-0.2.0/src/foundation/provider.rs:15-25 (every hook runs for every provider)",
+        "laravel-rust-0.2.0/src/foundation/provider.rs:66-114 (entire ServiceProvider trait)",
+        "upstream/tests/Unit/ServiceProviderAnalysisToggleTest.php"
+      ]
+    },
+    {
+      "file": "tests/Unit/ServiceProviderAnalysisToggleTest.php",
+      "case": "reads provider deferral when the switch is on",
+      "reason": "PHP deferred-provider loading/manifest contract has no Rust counterpart: Laravel Rust ServiceProvider exposes only config/register/boot, all providers run all hooks eagerly. Lazy service factory construction is covered separately by container binding tests and is not deferred provider registration.",
+      "evidence": [
+        "laravel-rust-0.2.0/src/foundation/provider.rs:15-25 (every hook runs for every provider)",
+        "laravel-rust-0.2.0/src/foundation/provider.rs:66-114 (entire ServiceProvider trait)",
+        "upstream/tests/Unit/ServiceProviderAnalysisToggleTest.php"
+      ]
+    },
+    {
+      "file": "tests/Unit/ServiceProviderAnalysisToggleTest.php",
+      "case": "does not walk the provider tree when the switch is off",
+      "reason": "PHP deferred-provider loading/manifest contract has no Rust counterpart: Laravel Rust ServiceProvider exposes only config/register/boot, all providers run all hooks eagerly. Lazy service factory construction is covered separately by container binding tests and is not deferred provider registration.",
+      "evidence": [
+        "laravel-rust-0.2.0/src/foundation/provider.rs:15-25 (every hook runs for every provider)",
+        "laravel-rust-0.2.0/src/foundation/provider.rs:66-114 (entire ServiceProvider trait)",
+        "upstream/tests/Unit/ServiceProviderAnalysisToggleTest.php"
+      ]
+    },
+    {
+      "file": "tests/Unit/ServiceProviderAnalysisToggleTest.php",
+      "case": "leaves container bindings alone when provider deferral is off",
+      "reason": "PHP deferred-provider loading/manifest contract has no Rust counterpart: Laravel Rust ServiceProvider exposes only config/register/boot, all providers run all hooks eagerly. Lazy service factory construction is covered separately by container binding tests and is not deferred provider registration.",
+      "evidence": [
+        "laravel-rust-0.2.0/src/foundation/provider.rs:15-25 (every hook runs for every provider)",
+        "laravel-rust-0.2.0/src/foundation/provider.rs:66-114 (entire ServiceProvider trait)",
+        "upstream/tests/Unit/ServiceProviderAnalysisToggleTest.php"
+      ]
+    },
+    {
+      "file": "tests/Unit/ServiceProviderAnalysisToggleTest.php",
+      "case": "ships the switch on in the published config",
+      "reason": "PHP deferred-provider loading/manifest contract has no Rust counterpart: Laravel Rust ServiceProvider exposes only config/register/boot, all providers run all hooks eagerly. Lazy service factory construction is covered separately by container binding tests and is not deferred provider registration.",
+      "evidence": [
+        "laravel-rust-0.2.0/src/foundation/provider.rs:15-25 (every hook runs for every provider)",
+        "laravel-rust-0.2.0/src/foundation/provider.rs:66-114 (entire ServiceProvider trait)",
+        "upstream/tests/Unit/ServiceProviderAnalysisToggleTest.php"
+      ]
+    },
+    {
+      "file": "tests/Unit/ServiceProviderAnalyzerTest.php",
+      "case": "marks a provider deferred only when it implements DeferrableProvider",
+      "reason": "PHP deferred-provider loading/manifest contract has no Rust counterpart: Laravel Rust ServiceProvider exposes only config/register/boot, all providers run all hooks eagerly. Lazy service factory construction is covered separately by container binding tests and is not deferred provider registration.",
+      "evidence": [
+        "laravel-rust-0.2.0/src/foundation/provider.rs:15-25 (every hook runs for every provider)",
+        "laravel-rust-0.2.0/src/foundation/provider.rs:66-114 (entire ServiceProvider trait)",
+        "upstream/tests/Unit/ServiceProviderAnalyzerTest.php"
+      ]
+    },
+    {
+      "file": "tests/Unit/ServiceProviderAnalyzerTest.php",
+      "case": "does not treat the pre-5.8 $defer property as deferral",
+      "reason": "PHP deferred-provider loading/manifest contract has no Rust counterpart: Laravel Rust ServiceProvider exposes only config/register/boot, all providers run all hooks eagerly. Lazy service factory construction is covered separately by container binding tests and is not deferred provider registration.",
+      "evidence": [
+        "laravel-rust-0.2.0/src/foundation/provider.rs:15-25 (every hook runs for every provider)",
+        "laravel-rust-0.2.0/src/foundation/provider.rs:66-114 (entire ServiceProvider trait)",
+        "upstream/tests/Unit/ServiceProviderAnalyzerTest.php"
+      ]
+    },
+    {
+      "file": "tests/Unit/ServiceProviderAnalyzerTest.php",
+      "case": "reads the service keys a provider promises",
+      "reason": "PHP deferred-provider loading/manifest contract has no Rust counterpart: Laravel Rust ServiceProvider exposes only config/register/boot, all providers run all hooks eagerly. Lazy service factory construction is covered separately by container binding tests and is not deferred provider registration.",
+      "evidence": [
+        "laravel-rust-0.2.0/src/foundation/provider.rs:15-25 (every hook runs for every provider)",
+        "laravel-rust-0.2.0/src/foundation/provider.rs:66-114 (entire ServiceProvider trait)",
+        "upstream/tests/Unit/ServiceProviderAnalyzerTest.php"
+      ]
+    },
+    {
+      "file": "tests/Unit/ServiceProviderAnalyzerTest.php",
+      "case": "keeps bare container aliases verbatim, because that is what the manifest is keyed by",
+      "reason": "PHP deferred-provider loading/manifest contract has no Rust counterpart: Laravel Rust ServiceProvider exposes only config/register/boot, all providers run all hooks eagerly. Lazy service factory construction is covered separately by container binding tests and is not deferred provider registration.",
+      "evidence": [
+        "laravel-rust-0.2.0/src/foundation/provider.rs:15-25 (every hook runs for every provider)",
+        "laravel-rust-0.2.0/src/foundation/provider.rs:66-114 (entire ServiceProvider trait)",
+        "upstream/tests/Unit/ServiceProviderAnalyzerTest.php"
+      ]
+    },
+    {
+      "file": "tests/Unit/ServiceProviderAnalyzerTest.php",
+      "case": "reads the events that register a provider through when()",
+      "reason": "PHP deferred-provider loading/manifest contract has no Rust counterpart: Laravel Rust ServiceProvider exposes only config/register/boot, all providers run all hooks eagerly. Lazy service factory construction is covered separately by container binding tests and is not deferred provider registration.",
+      "evidence": [
+        "laravel-rust-0.2.0/src/foundation/provider.rs:15-25 (every hook runs for every provider)",
+        "laravel-rust-0.2.0/src/foundation/provider.rs:66-114 (entire ServiceProvider trait)",
+        "upstream/tests/Unit/ServiceProviderAnalyzerTest.php"
+      ]
+    },
+    {
+      "file": "tests/Unit/ServiceProviderAnalyzerTest.php",
+      "case": "reports a computed provides() as unreadable rather than empty",
+      "reason": "PHP deferred-provider loading/manifest contract has no Rust counterpart: Laravel Rust ServiceProvider exposes only config/register/boot, all providers run all hooks eagerly. Lazy service factory construction is covered separately by container binding tests and is not deferred provider registration.",
+      "evidence": [
+        "laravel-rust-0.2.0/src/foundation/provider.rs:15-25 (every hook runs for every provider)",
+        "laravel-rust-0.2.0/src/foundation/provider.rs:66-114 (entire ServiceProvider trait)",
+        "upstream/tests/Unit/ServiceProviderAnalyzerTest.php"
+      ]
+    },
+    {
+      "file": "tests/Unit/ServiceProviderAnalyzerTest.php",
+      "case": "builds the deferred-services map the way ProviderRepository would",
+      "reason": "PHP deferred-provider loading/manifest contract has no Rust counterpart: Laravel Rust ServiceProvider exposes only config/register/boot, all providers run all hooks eagerly. Lazy service factory construction is covered separately by container binding tests and is not deferred provider registration.",
+      "evidence": [
+        "laravel-rust-0.2.0/src/foundation/provider.rs:15-25 (every hook runs for every provider)",
+        "laravel-rust-0.2.0/src/foundation/provider.rs:66-114 (entire ServiceProvider trait)",
+        "upstream/tests/Unit/ServiceProviderAnalyzerTest.php"
+      ]
+    },
+    {
+      "file": "tests/Unit/ServiceProviderAnalyzerTest.php",
+      "case": "flags a deferred provider that provides nothing as never booting",
+      "reason": "PHP deferred-provider loading/manifest contract has no Rust counterpart: Laravel Rust ServiceProvider exposes only config/register/boot, all providers run all hooks eagerly. Lazy service factory construction is covered separately by container binding tests and is not deferred provider registration.",
+      "evidence": [
+        "laravel-rust-0.2.0/src/foundation/provider.rs:15-25 (every hook runs for every provider)",
+        "laravel-rust-0.2.0/src/foundation/provider.rs:66-114 (entire ServiceProvider trait)",
+        "upstream/tests/Unit/ServiceProviderAnalyzerTest.php"
+      ]
+    },
+    {
+      "file": "tests/Unit/ServiceProviderAnalyzerTest.php",
+      "case": "does not call a deferred provider unbootable when when() can register it",
+      "reason": "PHP deferred-provider loading/manifest contract has no Rust counterpart: Laravel Rust ServiceProvider exposes only config/register/boot, all providers run all hooks eagerly. Lazy service factory construction is covered separately by container binding tests and is not deferred provider registration.",
+      "evidence": [
+        "laravel-rust-0.2.0/src/foundation/provider.rs:15-25 (every hook runs for every provider)",
+        "laravel-rust-0.2.0/src/foundation/provider.rs:66-114 (entire ServiceProvider trait)",
+        "upstream/tests/Unit/ServiceProviderAnalyzerTest.php"
+      ]
+    },
+    {
+      "file": "tests/Unit/ServiceProviderAnalyzerTest.php",
+      "case": "leaves the pre-5.8 property alone when the interface is there too",
+      "reason": "PHP deferred-provider loading/manifest contract has no Rust counterpart: Laravel Rust ServiceProvider exposes only config/register/boot, all providers run all hooks eagerly. Lazy service factory construction is covered separately by container binding tests and is not deferred provider registration.",
+      "evidence": [
+        "laravel-rust-0.2.0/src/foundation/provider.rs:15-25 (every hook runs for every provider)",
+        "laravel-rust-0.2.0/src/foundation/provider.rs:66-114 (entire ServiceProvider trait)",
+        "upstream/tests/Unit/ServiceProviderAnalyzerTest.php"
+      ]
+    },
+    {
+      "file": "tests/Unit/ServiceProviderAnalyzerTest.php",
+      "case": "does not judge a half-readable provides() against a half-readable set of bindings",
+      "reason": "PHP deferred-provider loading/manifest contract has no Rust counterpart: Laravel Rust ServiceProvider exposes only config/register/boot, all providers run all hooks eagerly. Lazy service factory construction is covered separately by container binding tests and is not deferred provider registration.",
+      "evidence": [
+        "laravel-rust-0.2.0/src/foundation/provider.rs:15-25 (every hook runs for every provider)",
+        "laravel-rust-0.2.0/src/foundation/provider.rs:66-114 (entire ServiceProvider trait)",
+        "upstream/tests/Unit/ServiceProviderAnalyzerTest.php"
+      ]
+    },
+    {
+      "file": "tests/Unit/ServiceProviderAnalyzerTest.php",
+      "case": "flags provides() entries the provider does not register",
+      "reason": "PHP deferred-provider loading/manifest contract has no Rust counterpart: Laravel Rust ServiceProvider exposes only config/register/boot, all providers run all hooks eagerly. Lazy service factory construction is covered separately by container binding tests and is not deferred provider registration.",
+      "evidence": [
+        "laravel-rust-0.2.0/src/foundation/provider.rs:15-25 (every hook runs for every provider)",
+        "laravel-rust-0.2.0/src/foundation/provider.rs:66-114 (entire ServiceProvider trait)",
+        "upstream/tests/Unit/ServiceProviderAnalyzerTest.php"
+      ]
+    },
+    {
+      "file": "tests/Unit/ServiceProviderAnalyzerTest.php",
+      "case": "stays silent on providers whose promises are all backed",
+      "reason": "PHP deferred-provider loading/manifest contract has no Rust counterpart: Laravel Rust ServiceProvider exposes only config/register/boot, all providers run all hooks eagerly. Lazy service factory construction is covered separately by container binding tests and is not deferred provider registration.",
+      "evidence": [
+        "laravel-rust-0.2.0/src/foundation/provider.rs:15-25 (every hook runs for every provider)",
+        "laravel-rust-0.2.0/src/foundation/provider.rs:66-114 (entire ServiceProvider trait)",
+        "upstream/tests/Unit/ServiceProviderAnalyzerTest.php"
+      ]
+    },
+    {
+      "file": "tests/Unit/ServiceProviderAnalyzerTest.php",
+      "case": "resolves a grouped-import class name in provides()",
+      "reason": "PHP deferred-provider loading/manifest contract has no Rust counterpart: Laravel Rust ServiceProvider exposes only config/register/boot, all providers run all hooks eagerly. Lazy service factory construction is covered separately by container binding tests and is not deferred provider registration.",
+      "evidence": [
+        "laravel-rust-0.2.0/src/foundation/provider.rs:15-25 (every hook runs for every provider)",
+        "laravel-rust-0.2.0/src/foundation/provider.rs:66-114 (entire ServiceProvider trait)",
+        "upstream/tests/Unit/ServiceProviderAnalyzerTest.php"
+      ]
+    },
+    {
+      "file": "tests/Unit/ServiceProviderAnalyzerTest.php",
+      "case": "says nothing about promises when no binding of the provider is legible",
+      "reason": "PHP deferred-provider loading/manifest contract has no Rust counterpart: Laravel Rust ServiceProvider exposes only config/register/boot, all providers run all hooks eagerly. Lazy service factory construction is covered separately by container binding tests and is not deferred provider registration.",
+      "evidence": [
+        "laravel-rust-0.2.0/src/foundation/provider.rs:15-25 (every hook runs for every provider)",
+        "laravel-rust-0.2.0/src/foundation/provider.rs:66-114 (entire ServiceProvider trait)",
+        "upstream/tests/Unit/ServiceProviderAnalyzerTest.php"
+      ]
+    },
+    {
+      "file": "tests/Unit/ServiceProviderAnalyzerTest.php",
+      "case": "does not read a return inside a closure as the provider answer",
+      "reason": "PHP deferred-provider loading/manifest contract has no Rust counterpart: Laravel Rust ServiceProvider exposes only config/register/boot, all providers run all hooks eagerly. Lazy service factory construction is covered separately by container binding tests and is not deferred provider registration.",
+      "evidence": [
+        "laravel-rust-0.2.0/src/foundation/provider.rs:15-25 (every hook runs for every provider)",
+        "laravel-rust-0.2.0/src/foundation/provider.rs:66-114 (entire ServiceProvider trait)",
+        "upstream/tests/Unit/ServiceProviderAnalyzerTest.php"
+      ]
+    },
+    {
+      "file": "tests/Unit/ConsoleAnalyzerTest.php",
+      "case": "extracts a command that names itself through the legacy $name property",
+      "reason": "Legacy PHP Symfony Command $name property has no Rust counterpart; Laravel Rust names commands using #[command(\"name\")] or clap name= attributes, both translated.",
+      "evidence": [
+        "laravel-rust-macros-0.2.0/src/command.rs:78-130",
+        "upstream/tests/Unit/ConsoleAnalyzerTest.php"
+      ]
+    },
+    {
+      "file": "tests/Unit/ConsoleAnalyzerTest.php",
+      "case": "lets a $signature property win over a Signature attribute",
+      "reason": "PHP command property/attribute precedence cannot occur in Rust: no $signature property or Signature attribute; command name is compiled from one macro/clap name definition.",
+      "evidence": [
+        "laravel-rust-macros-0.2.0/src/command.rs:78-130",
+        "upstream/tests/Unit/ConsoleAnalyzerTest.php"
+      ]
+    },
+    {
+      "file": "tests/Unit/ControllerAnalyzerTest.php",
+      "case": "HasMiddleware::appliesToAction() respects only/except parameters",
+      "reason": "PHP Controller/HasMiddleware declaration hooks and only/except action selectors have no Rust controller base/interface counterpart; Rust applies middleware through typed Router groups/routes, covered in routing suites.",
+      "evidence": [
+        "laravel-rust-http-0.2.0/src/routing/router.rs; laravel-rust-http-0.2.0/src/routing/route.rs",
+        "upstream/tests/Unit/ControllerAnalyzerTest.php"
+      ]
+    },
+    {
+      "file": "tests/Unit/ControllerAnalyzerTest.php",
+      "case": "extracts HasMiddleware static middleware() declarations",
+      "reason": "PHP Controller/HasMiddleware declaration hooks and only/except action selectors have no Rust controller base/interface counterpart; Rust applies middleware through typed Router groups/routes, covered in routing suites.",
+      "evidence": [
+        "laravel-rust-http-0.2.0/src/routing/router.rs; laravel-rust-http-0.2.0/src/routing/route.rs",
+        "upstream/tests/Unit/ControllerAnalyzerTest.php"
+      ]
+    },
+    {
+      "file": "tests/Unit/ControllerAnalyzerTest.php",
+      "case": "extracts $this->middleware() calls from constructor",
+      "reason": "PHP Controller/HasMiddleware declaration hooks and only/except action selectors have no Rust controller base/interface counterpart; Rust applies middleware through typed Router groups/routes, covered in routing suites.",
+      "evidence": [
+        "laravel-rust-http-0.2.0/src/routing/router.rs; laravel-rust-http-0.2.0/src/routing/route.rs",
+        "upstream/tests/Unit/ControllerAnalyzerTest.php"
+      ]
+    },
+    {
+      "file": "tests/Unit/ControllerAnalyzerTest.php",
+      "case": "resolves same-namespace extends to FQCN and merges inherited actions",
+      "reason": "Tests PHP concrete/abstract class inheritance, inherited constructor fields and declaring-class $this resolution. Rust structs have no class inheritance/abstract parent controller; Rust struct field dependencies and explicit callback resolution are translated. Rust traits are distinct contracts, not inherited PHP controller instances.",
+      "evidence": [
+        "Rust Reference types/struct; laravel-rust-http-0.2.0/src/routing/handler.rs",
+        "upstream/tests/Unit/ControllerAnalyzerTest.php"
+      ]
+    },
+    {
+      "file": "tests/Unit/ControllerAnalyzerTest.php",
+      "case": "resolves $this inside inherited methods against the declaring class",
+      "reason": "Tests PHP concrete/abstract class inheritance, inherited constructor fields and declaring-class $this resolution. Rust structs have no class inheritance/abstract parent controller; Rust struct field dependencies and explicit callback resolution are translated. Rust traits are distinct contracts, not inherited PHP controller instances.",
+      "evidence": [
+        "Rust Reference types/struct; laravel-rust-http-0.2.0/src/routing/handler.rs",
+        "upstream/tests/Unit/ControllerAnalyzerTest.php"
+      ]
+    },
+    {
+      "file": "tests/Unit/ControllerAnalyzerTest.php",
+      "case": "traces call chains for actions declared only on abstract parents",
+      "reason": "Tests PHP concrete/abstract class inheritance, inherited constructor fields and declaring-class $this resolution. Rust structs have no class inheritance/abstract parent controller; Rust struct field dependencies and explicit callback resolution are translated. Rust traits are distinct contracts, not inherited PHP controller instances.",
+      "evidence": [
+        "Rust Reference types/struct; laravel-rust-http-0.2.0/src/routing/handler.rs",
+        "upstream/tests/Unit/ControllerAnalyzerTest.php"
+      ]
+    },
+    {
+      "file": "tests/Unit/MethodTracerJobGroupsTest.php",
+      "case": "leaves withChain unread when the feature is off, as it was before the feature",
+      "reason": "PHP withChain-only legacy switch semantics do not exist in Rust; native queue::chain/PendingChain::then preserve dispatch edges when boundaries disabled, tested separately.",
+      "evidence": [
+        "laravel-rust-queue-0.2.0/src/queue.rs:695-725",
+        "upstream/tests/Unit/MethodTracerJobGroupsTest.php"
+      ]
+    },
+    {
+      "file": "tests/Unit/QueueDeferralTest.php",
+      "case": "reports observable when a listener is queued but the queue does not wait",
+      "reason": "Rust queued listeners always dispatch through queue::dispatch and wait for transaction commit, including sync connection. No PHP queue.after_commit=false switch exists for queued listeners.",
+      "evidence": [
+        "laravel-rust-events-0.2.0/src/event/queued.rs:16-29,217-225",
+        "upstream/tests/Unit/QueueDeferralTest.php"
+      ]
+    },
+    {
+      "file": "tests/Unit/ScheduleCommandLinkTest.php",
+      "case": "links a schedule that names its command by class",
+      "reason": "Rust Schedule::command accepts impl Into<String>, not class/function references; command option/link behavior is translated using its command-name API.",
+      "evidence": [
+        "laravel-rust-schedule-0.2.0/src/schedule/mod.rs:246",
+        "upstream/tests/Unit/ScheduleCommandLinkTest.php"
+      ]
+    }
+  ]
+}
