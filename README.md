@@ -7,6 +7,9 @@ Follow routes through handlers, services, models, jobs and events using
 backed by a Rust source analyzer. Includes a CLI, MCP tools and optional
 Laravel Rust integration.
 
+Brain is a local development tool. Native integration is opt-in and rejects
+normal release builds; see the [development-only setup](docs/USAGE.md#laravel-rust-integration).
+
 **Unpublished; prepared for upstream maintainer review.** The current crate name is `laravel-brain`. This is not an official Laravel or LaraMint release.
 
 ## Try the demo

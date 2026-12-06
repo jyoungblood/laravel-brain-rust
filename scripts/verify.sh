@@ -46,6 +46,7 @@ cargo test --manifest-path "$package/Cargo.toml" --all-features --locked
 RUSTDOCFLAGS='-D warnings' cargo doc --manifest-path "$package/Cargo.toml" --all-features --no-deps --locked
 
 if $full; then
+  ./scripts/check-dev-only.sh
   mkdir -p artifacts
   ./scripts/prepare-fixtures.sh "$work/fixtures"
   for name in lifecycle routes-models; do

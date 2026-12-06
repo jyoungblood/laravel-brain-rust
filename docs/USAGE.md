@@ -35,26 +35,45 @@ MCP supports stdio JSON lines and stateless HTTP at `/_laravel-brain/mcp` on the
 
 ## Laravel Rust integration
 
+Make Brain an optional application dependency and enable it only for development.
+Keep `brain` out of your application's default features.
+
 ```toml
 [dependencies]
-laravel-brain = { path = "../brain-rust", features = ["laravel"] }
+laravel-brain = { path = "../brain-rust", optional = true, features = ["laravel"] }
+
+[features]
+brain = ["dep:laravel-brain"]
 ```
 
-Register the provider in the application's provider list:
+Guard both construction and registration in the application's provider list:
 
 ```rust,ignore
-let brain = laravel_brain::laravel::BrainServiceProvider::new(
-    "/absolute/path/to/app",
-    "/absolute/path/to/app/.brain/snapshot.json",
-    "127.0.0.1:8000", // browser Host, including port
-)?;
 // Inside Application::configure()'s builder chain:
-.with_providers(move |providers| {
-    providers.add(brain);
+.with_providers(|providers| {
+    #[cfg(all(debug_assertions, feature = "brain"))]
+    {
+        let brain = laravel_brain::laravel::BrainServiceProvider::new(
+            "/absolute/path/to/app",
+            "/absolute/path/to/app/.brain/snapshot.json",
+            "127.0.0.1:8000", // browser Host, including port
+        ).expect("initialize development Brain viewer");
+        providers.add(brain);
+    }
 })
 ```
 
-The provider serves `/_laravel-brain/` in debug builds and registers no routes in release builds. Register it only in development. The standalone viewer works without modifying the target app.
+Run the application with `cargo run --features brain` during development. Build
+production with `cargo build --release` without that feature; Brain is then absent
+from the application's build. Do not use `--all-features` for that production build.
+If Brain's `laravel` feature is accidentally included in a normal release build,
+compilation fails with a development-only error. This guard uses Rust's
+`debug_assertions` configuration; do not enable debug assertions in production.
+Bind the development application to `127.0.0.1` or `::1`, not a public interface.
+
+Rust's `[dev-dependencies]` is for tests, examples and benchmarks, so it cannot
+supply the provider to normal application code. The optional feature is the native
+integration pattern. The standalone CLI needs no application dependency at all.
 
 For HTTPS development, call `.with_https()` on the provider. Direct Axum integrations set `BrainState.scheme` to `https`. Viewer POSTs require a matching Origin or Referer; command-line HTTP callers must supply it too. MCP clients may omit Origin, but a supplied Origin must match the configured scheme, host and port.
 

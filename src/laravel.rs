@@ -7,7 +7,7 @@ use laravel::{
 };
 use std::path::Path;
 /// Laravel Rust integration for a development application.
-/// Release builds register no viewer routes, even if this provider is installed.
+/// The `laravel` feature is rejected when debug assertions are disabled.
 #[derive(Clone)]
 pub struct BrainServiceProvider {
     state: BrainState,
@@ -34,10 +34,6 @@ impl BrainServiceProvider {
 }
 impl ServiceProvider for BrainServiceProvider {
     fn register(&self, app: &mut Registrar) {
-        // Source inspection must not become an accidental production endpoint.
-        if !cfg!(debug_assertions) {
-            return;
-        }
         let state = self.state.clone();
         app.routing().routes(move |route| {
             let root = state.clone();

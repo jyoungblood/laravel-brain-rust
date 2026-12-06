@@ -12,8 +12,8 @@ data before running viewer assertions.
 - Formatting, Clippy and rustdoc passed with warnings denied where applicable.
 - Both native fixtures compiled. The shared PHP/Rust fixture contract and
   official MCP SDK checks passed over stdio and HTTP.
-- Rust 1.99.0 checked all targets and features. A separate optimized native-provider
-  test confirmed that viewer, manifest and source routes return 404 in release builds.
+- Rust 1.99.0 checked all targets and features. `scripts/check-dev-only.sh` checks
+  that the standalone CLI builds in release mode and native integration is rejected.
 - The demo script served the bundled viewer and six fixture routes without an
   application server. Browser interaction remains a human check.
 - RustSec and npm audits reported no known vulnerabilities in the current Rust,

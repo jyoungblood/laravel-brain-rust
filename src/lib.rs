@@ -19,6 +19,11 @@
 //! Graph payloads retain Laravel Brain's JSON schema for viewer compatibility.
 //! Consult [`graph::Scan::diagnostics`] and [`graph::Scan::capabilities`] before
 //! interpreting absent edges: source analysis cannot prove runtime behavior.
+#[cfg(all(feature = "laravel", not(debug_assertions)))]
+compile_error!(
+    "native Brain integration is development-only; disable the application's Brain feature for release builds. Install the standalone CLI without the laravel feature."
+);
+
 pub mod api;
 pub mod catalogue;
 pub mod external_security;
