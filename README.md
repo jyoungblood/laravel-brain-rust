@@ -12,8 +12,6 @@
 
 ---
 
-Explore your Rust application's request lifecycle as an interactive graph.
-
 Follow routes through handlers, services, models, jobs and events using
 [Laravel Brain](https://github.com/laramint/laravel-brain)'s original viewer,
 backed by a Rust source analyzer. Includes a CLI, MCP tools and optional
@@ -39,11 +37,11 @@ Brain is for local development only. If you prefer to serve the viewer inside
 your Laravel Rust app, see [optional app integration](docs/USAGE.md#laravel-rust-integration).
 
 
-### Developer Preview
+## Developer Preview
 
 - See the [developer demo](docs/DEVELOPER-DEMO.md) for a sample application preview and package verification script.
 
-- See [Using Laravel Brain (Rust)](docs/USAGE.md) for complete source installation and usage instructions.
+- See the [usage guide](docs/USAGE.md) for complete source installation and usage instructions.
 
 
 
