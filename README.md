@@ -6,7 +6,7 @@
 </p>
 
 <p align="center">
-  <strong>Visualize your Laravel application's full request lifecycle as an interactive graph.</strong><br/>
+  <strong>Visualize your Laravel Rust application's full request lifecycle as an interactive graph.</strong><br/>
   Understand how routes, controllers, services, models, jobs, events, commands, and channels connect — in seconds.
 </p>
 
