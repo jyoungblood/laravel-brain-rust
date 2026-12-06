@@ -1,4 +1,25 @@
-# Rust Brain
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="art/laravel-brain-mark.png"/>
+    <img src="art/banner.png" alt="Laravel Brain" width="300px"/>
+  </picture>
+</p>
+
+<p align="center">
+  <strong>Visualize your Laravel application's full request lifecycle as an interactive graph.</strong><br/>
+  Understand how routes, controllers, services, models, jobs, events, commands, and channels connect — in seconds.
+</p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/Laravel-9%20%7C%2010%20%7C%2011%20%7C%2012%20%7C%2013-red?style=flat-square&logo=laravel" alt="Laravel"/>
+  <img src="https://img.shields.io/badge/PHP-8.0%2B-777BB4?style=flat-square&logo=php" alt="PHP"/>
+  <img src="https://img.shields.io/badge/license-MIT-green?style=flat-square" alt="License"/>
+  <img src="https://img.shields.io/badge/Sponsor-GitHub-EA4AAA?style=flat-square&logo=github-sponsors" alt="Sponsor"/>
+  <br/><br/>
+  <a href="https://www.buymeacoffee.com/MrMarchOne"><img src="https://img.shields.io/badge/Buy%20Me%20a%20Coffee-MrMarchOne-FFDD00?style=flat-square&logo=buy-me-a-coffee&logoColor=black" alt="Buy Me a Coffee"/></a>
+</p>
+
+---
 
 Explore your Rust application's request lifecycle as an interactive graph.
 
@@ -10,7 +31,6 @@ Laravel Rust integration.
 Brain is a local development tool. Native integration is opt-in and rejects
 normal release builds; see the [development-only setup](docs/USAGE.md#laravel-rust-integration).
 
-**Unpublished; prepared for upstream maintainer review.** The current crate name is `laravel-brain`. This is not an official Laravel or LaraMint release.
 
 ## Try the demo
 
