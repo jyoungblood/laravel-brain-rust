@@ -214,7 +214,7 @@ async fn main() -> laravel_brain::Result<()> {
                     }
                 });
             }
-            eprintln!("Rust Brain: http://{address}/_laravel-brain/");
+            eprintln!("Laravel Brain: http://{address}/_laravel-brain/");
             axum::serve(listener, laravel_brain::api::router(state))
                 .with_graceful_shutdown(async {
                     let _ = tokio::signal::ctrl_c().await;

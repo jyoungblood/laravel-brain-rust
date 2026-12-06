@@ -1,4 +1,4 @@
-Rust Brain includes the React frontend from laramint/laravel-brain:
+The Rust version of Laravel Brain includes the React frontend from laramint/laravel-brain:
 https://github.com/laramint/laravel-brain
 Upstream commit: 07df09a40269db5bdac7ec242141bb825eae4e51
 Upstream composer.json declares the MIT license; the inspected commit has no

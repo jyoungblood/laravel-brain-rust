@@ -1,4 +1,4 @@
-# Rust Brain viewer
+# Laravel Brain (Rust) viewer
 
 This is Laravel Brain's React viewer with the adaptations listed in `../docs/upstream-frontend.json`. Rust package users receive the prebuilt assets and do not need Node.
 

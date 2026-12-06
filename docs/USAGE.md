@@ -1,4 +1,4 @@
-# Using Rust Brain
+# Using Laravel Brain (Rust)
 
 ## Scan and serve
 
@@ -108,4 +108,4 @@ Import an existing SARIF, Semgrep, cargo-audit or generic findings report:
 security-reports = [".brain/security.json"]
 ```
 
-Reports must remain inside the scanned package. A rescan fingerprints and rereads them. Invalid reports and failed scanner reports reject the refresh and retain the previous snapshot. Rust Brain imports reports; it does not execute an external scanner. See [supported analysis and configuration](HARDENING.md).
+Reports must remain inside the scanned package. A rescan fingerprints and rereads them. Invalid reports and failed scanner reports reject the refresh and retain the previous snapshot. Laravel Brain imports reports; it does not execute an external scanner. See [supported analysis and configuration](HARDENING.md).
