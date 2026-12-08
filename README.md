@@ -12,12 +12,13 @@
 
 ---
 
+This crate is a fork of the original [LaraMint\LaravelBrain](https://github.com/laramint/laravel-brain) package at [v2.7.1](https://github.com/laramint/laravel-brain/releases/tag/v2.7.1)
+
 Follow routes through handlers, services, models, jobs and events using
 [Laravel Brain](https://github.com/laramint/laravel-brain)'s original viewer,
 backed by a Rust source analyzer. Includes a CLI, MCP tools and optional
 Laravel Rust integration.
 
-This crate is a fork of the original [LaraMint\LaravelBrain](https://github.com/laramint/laravel-brain) package at [v2.7.1](https://github.com/laramint/laravel-brain/releases/tag/v2.7.1)
 
 ## Installation
 
