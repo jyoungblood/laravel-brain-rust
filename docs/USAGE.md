@@ -129,3 +129,13 @@ security-reports = [".brain/security.json"]
 ```
 
 Reports must remain inside the scanned package. A rescan fingerprints and rereads them. Invalid reports and failed scanner reports reject the refresh and retain the previous snapshot. Laravel Brain imports reports; it does not execute an external scanner. See [supported analysis and configuration](HARDENING.md).
+
+
+## Readable tab links
+
+The viewer uses links such as `?tab=get-api-tickets`. Commands, schedules and
+other categories receive a category prefix. Colliding readable names receive a
+stable internal-ID suffix; ordering the manifest differently does not change it.
+Existing hashed tab bookmarks still work and open the same graph. Opening an old
+bookmark replaces its URL in place without adding a browser-history entry.
+Graph IDs, snapshot files and MCP tab identifiers remain unchanged.

@@ -12,6 +12,7 @@ import type { GraphNode, TabEntry } from './types/graph'
 import { Tooltip } from './components/Tooltip'
 import { membershipsOf } from './utils/graphRegions'
 import { AnalysisNotes } from './components/AnalysisNotes'
+import { tabUrls } from './utils/tabUrls'
 import './App.css'
 
 const ALL_TYPES: GraphNode['type'][] = [
@@ -61,32 +62,35 @@ export default function App() {
   const [stressRunKey, setStressRunKey] = useState(0)
   const graphRef = useRef<GraphViewportRef | null>(null)
 
-  const handleSelectTab = useCallback((tab: TabEntry) => {
+  const urls = useMemo(() => tabUrls(manifest?.tabs ?? []), [manifest])
+
+  const handleSelectTab = useCallback((tab: TabEntry, history: 'push' | 'replace' = 'push') => {
     if (activeTab?.id === tab.id) return
     
     // Update URL if different
     const url = new URL(window.location.href)
-    if (url.searchParams.get('tab') !== tab.id) {
-      url.searchParams.set('tab', tab.id)
-      window.history.pushState({ tabId: tab.id }, '', url.toString())
+    const alias = urls.forTab(tab)
+    if (url.searchParams.get('tab') !== alias) {
+      url.searchParams.set('tab', alias)
+      window.history[history === 'replace' ? 'replaceState' : 'pushState']({ tabId: tab.id }, '', url.toString())
     }
 
     setActiveTab(tab)
     setSearchQuery('')
     setPendingRouteSelect(true)
     load(tab.file)
-  }, [activeTab, load])
+  }, [activeTab, load, urls])
 
-  // Auto-select tab ONLY if tab ID is present in URL
+  // Restore readable aliases and legacy IDs without adding a history entry.
   const [prevManifest, setPrevManifest] = useState(manifest)
   if (manifest !== prevManifest) {
     setPrevManifest(manifest)
     if (manifest && !activeTab) {
       const params = new URLSearchParams(window.location.search)
       const urlTabId = params.get('tab')
-      const targetTab = manifest.tabs.find((t) => t.id === urlTabId)
+      const targetTab = urls.resolve(urlTabId)
       if (targetTab) {
-        handleSelectTab(targetTab)
+        handleSelectTab(targetTab, 'replace')
       }
     }
   }
@@ -117,15 +121,16 @@ export default function App() {
       if (!manifest) return
       const params = new URLSearchParams(window.location.search)
       const tabId = params.get('tab')
-      const tab = manifest.tabs.find((t) => t.id === tabId)
-      if (tab) {
-        setActiveTab(tab)
-        load(tab.file)
-      }
+      const tab = urls.resolve(tabId)
+      setActiveTab(tab ?? null)
+      setSelectedId(null)
+      setSearchQuery('')
+      setPendingRouteSelect(false)
+      load(tab?.file ?? null)
     }
     window.addEventListener('popstate', handlePopState)
     return () => window.removeEventListener('popstate', handlePopState)
-  }, [manifest, load])
+  }, [manifest, load, urls])
 
   // Node click: select
   const handleNodeSelect = useCallback((id: string | null) => {

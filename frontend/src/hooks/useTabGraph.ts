@@ -11,7 +11,7 @@ interface TabGraphState {
 interface UseTabGraphResult {
   state: TabGraphState
   elements: GraphElement[]
-  load: (file: string) => void
+  load: (file: string | null) => void
 }
 
 function toElements(data: GraphData): GraphElement[] {
@@ -37,9 +37,14 @@ export function useTabGraph(): UseTabGraphResult {
   const cache = useRef<Map<string, GraphData>>(new Map())
   const currentFile = useRef<string | null>(null)
 
-  const load = useCallback((file: string) => {
+  const load = useCallback((file: string | null) => {
     if (currentFile.current === file) return
     currentFile.current = file
+
+    if (file === null) {
+      setState({ data: null, loading: false, error: null })
+      return
+    }
 
     // Return cached immediately
     const cached = cache.current.get(file)

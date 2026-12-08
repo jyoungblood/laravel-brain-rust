@@ -52,13 +52,14 @@
     "public/logo.png": "7b6471563734b75b04a80bfc108e19e8636abb8be231b03a9fc764af2fe880f5"
   },
   "adaptations": {
-    "src/App.tsx": "Rust source analysis notices and resource/exception nodes are visible by default and participate in All/None filtering.",
+    "src/App.tsx": "Rust source analysis notices and resource/exception nodes are visible by default and participate in All/None filtering. Readable URL aliases preserve legacy tab IDs, resolve collisions, and restore direct/history navigation without extra entries.",
     "src/components/Sidebar.tsx": "Rust metadata and source inspector adapters.",
     "src/components/SourceView.tsx": "Rust source syntax support.",
     "src/components/SideBySideDiff.tsx": "Rust source syntax support.",
     "src/types/graph.ts": "Native JSON response resources and Rust error/exception inventory are explicit graph node types.",
     "src/components/FilterPanel.tsx": "Expose resource/exception counts and show/hide controls.",
     "src/utils/graphConstants.ts": "Resource and exception cards use the existing purple resource/red error palette in both themes.",
-    "src/utils/exportUtils.ts": "Stable resource/exception grouping in Mermaid export."
+    "src/utils/exportUtils.ts": "Stable resource/exception grouping in Mermaid export.",
+    "src/hooks/useTabGraph.ts": "Support clearing the selected graph when history returns to the landing page or an unknown tab; pending requests cannot restore that cleared selection."
   }
 }
