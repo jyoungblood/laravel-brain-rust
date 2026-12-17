@@ -44,6 +44,7 @@ struct Function {
 }
 
 pub struct Source {
+    laravel_minor: Option<u32>,
     local_dependencies: BTreeMap<(String, String), String>,
     parsed_files: BTreeMap<PathBuf, syn::File>,
     cache_operations: bool,
@@ -186,7 +187,7 @@ fn import_tree(tree: &UseTree, prefix: &str, scope: &mut Scope) {
         UseTree::Glob(_) => {
             scope.glob = true;
             scope.globs.push(prefix.trim_end_matches("::").into());
-            // Versioned framework adapter: explicit exports in laravel-rust 0.2 prelude.
+            // Explicit exports shared by Laravel Rust 0.2 through 0.4.
             if prefix == "laravel::prelude::" {
                 for (module, names) in [
                     ("auth", &["Authenticated", "Authorizable"][..]),
@@ -243,7 +244,36 @@ impl Source {
                 })
             })
             .collect();
+        // Use the application's declared minor, independent of the provider
+        // compiled into Brain. Never invoke Cargo on a scanned project.
+        let laravel_minor = ["dependencies", "dev-dependencies"]
+            .into_iter()
+            .find_map(|group| {
+                manifest
+                    .get(group)?
+                    .as_table()?
+                    .iter()
+                    .find_map(|(name, dep)| {
+                        if dep
+                            .get("package")
+                            .and_then(toml::Value::as_str)
+                            .unwrap_or(name)
+                            != "laravel-rust"
+                        {
+                            return None;
+                        }
+                        let version = dep.get("version").unwrap_or(dep).as_str()?;
+                        version
+                            .trim_start_matches(['=', '^', '~', ' '])
+                            .strip_prefix("0.")?
+                            .split('.')
+                            .next()?
+                            .parse()
+                            .ok()
+                    })
+            });
         let mut source = Self {
+            laravel_minor,
             local_dependencies,
             parsed_files: BTreeMap::new(),
             dispatch_helpers: manifest
@@ -721,7 +751,10 @@ impl Source {
                 .or_else(|| {
                     Some(DeclaredValue {
                         value: conventional_table(&model.item.ident.to_string()),
-                        origin: "laravel-rust-0.2-convention".into(),
+                        origin: self.laravel_minor.map_or_else(
+                            || "laravel-rust-convention".into(),
+                            |minor| format!("laravel-rust-0.{minor}-convention"),
+                        ),
                     })
                 });
             if table.is_none() {

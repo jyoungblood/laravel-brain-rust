@@ -555,7 +555,10 @@ impl Source {
                                         let camel = match key.as_str() {
                                             "after_commit" => "afterCommit",
                                             "max_exceptions" | "max_errors" => "maxExceptions",
-                                            "unique_for" => "uniqueFor",
+                                            "unique_for" => {
+                                                job["unique"] = json!(true);
+                                                "uniqueFor"
+                                            }
                                             x => x,
                                         };
                                         job[camel] = value;
@@ -2030,6 +2033,9 @@ impl Trace<'_> {
                 "delete",
                 "save",
                 "load",
+                "load_where",
+                "load_missing",
+                "attach_missing",
                 "pluck",
                 "paginate",
             ]

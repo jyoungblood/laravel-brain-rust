@@ -1,6 +1,22 @@
 # Verification
 
-## Latest local result — December 6, 2026
+## Framework compatibility — December 17, 2026
+
+Checked Laravel Rust 0.2.0, 0.3.0 and 0.4.0 with both native fixtures and
+the [development provider](USAGE.md#laravel-rust-integration). The fixture
+lockfiles still pin 0.2.0. Temporary manifests exercised each newer minor.
+The [upgrade guide](https://github.com/laravel/rust-framework/blob/v0.4.0/docs/upgrade.md)
+and [changelog](https://github.com/laravel/rust-framework/blob/v0.4.0/CHANGELOG.md)
+cover the SQLx removal and new APIs. Brain's optional database catalogue uses
+SQLx directly and does not import Laravel's removed re-export.
+
+`cargo test --locked --all-features --test framework_versions --test laravel_package`
+checks source handling and all three provider implementations. Fallback routes
+use GET and HEAD for explicit 0.3 and 0.4 requirements. Unrecognized or
+inherited versions retain the 0.2 wildcard behavior. Runtime-generated API
+fallbacks are outside the source inventory.
+
+## Full local result — December 6, 2026
 
 `./scripts/verify.sh --full` passed on macOS with Rust 1.100.1 after removing
 the previously generated lifecycle snapshot. The workflow creates its own test

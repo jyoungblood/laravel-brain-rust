@@ -1,13 +1,8 @@
 //! Optional native Laravel Rust service provider. Register only in local development.
 use crate::{Result, api::BrainState};
-use laravel::{
-    container::Registrar,
-    foundation::ServiceProvider,
-    http::{Request, Response},
-};
 use std::path::Path;
 /// Laravel Rust integration for a development application.
-/// The `laravel` feature is rejected when debug assertions are disabled.
+/// Native integration is rejected when debug assertions are disabled.
 #[derive(Clone)]
 pub struct BrainServiceProvider {
     state: BrainState,
@@ -32,28 +27,40 @@ impl BrainServiceProvider {
         })
     }
 }
-impl ServiceProvider for BrainServiceProvider {
-    fn register(&self, app: &mut Registrar) {
-        let state = self.state.clone();
-        app.routing().routes(move |route| {
-            let root = state.clone();
-            route.any("/_laravel-brain", move |request: Request| {
-                let state = root.clone();
-                async move {
-                    Response::from_http(
-                        crate::api::handle(axum::extract::State(state), request.into_http()).await,
-                    )
-                }
-            });
-            let nested = state.clone();
-            route.any("/_laravel-brain/{*path}", move |request: Request| {
-                let state = nested.clone();
-                async move {
-                    Response::from_http(
-                        crate::api::handle(axum::extract::State(state), request.into_http()).await,
-                    )
-                }
-            });
-        });
-    }
+
+// Each minor has a distinct ServiceProvider trait. Only compile the adapters
+// selected by the application, even if a workspace enables multiple versions.
+macro_rules! provider {
+    ($framework:ident) => {
+        impl $framework::foundation::ServiceProvider for BrainServiceProvider {
+            fn register(&self, app: &mut $framework::container::Registrar) {
+                use $framework::http::{Request, Response};
+                let state = self.state.clone();
+                app.routing().routes(move |route| {
+                    for path in ["/_laravel-brain", "/_laravel-brain/{*path}"] {
+                        let state = state.clone();
+                        route.any(path, move |request: Request| {
+                            let state = state.clone();
+                            async move {
+                                Response::from_http(
+                                    crate::api::handle(
+                                        axum::extract::State(state),
+                                        request.into_http(),
+                                    )
+                                    .await,
+                                )
+                            }
+                        });
+                    }
+                });
+            }
+        }
+    };
 }
+
+#[cfg(feature = "laravel")]
+provider!(laravel);
+#[cfg(feature = "laravel-0-3")]
+provider!(laravel03);
+#[cfg(feature = "laravel-0-4")]
+provider!(laravel04);

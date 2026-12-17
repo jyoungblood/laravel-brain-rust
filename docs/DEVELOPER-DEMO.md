@@ -32,7 +32,7 @@ laravel-brain serve --project /absolute/path/to/rust-app --watch
 
 The viewer assets are bundled. Scanning reads source; it does not compile or run the target application. Runtime-selected values and unsupported macros are reported as uncertain. Graphs use local JSON snapshots; no database is required.
 
-Select a package containing `Cargo.toml`. Laravel Rust **0.2.0** is the tested framework version. Virtual workspace roots and combined multi-application graphs are not supported.
+Select a package containing `Cargo.toml`. Framework compatibility checks cover Laravel Rust 0.2.0, 0.3.0 and 0.4.0. Virtual workspace roots and combined multi-application graphs are not supported.
 
 | Next step | Guide |
 | --- | --- |

@@ -550,7 +550,13 @@ impl Source {
                     .map(str::to_owned)
                     .unwrap_or(path)
             }
-            Expr::MethodCall(c) => self.middleware_name(&c.receiver, function),
+            Expr::MethodCall(c) => {
+                let name = self.middleware_name(&c.receiver, function);
+                if name == "laravel::auth::Authenticate::via" && c.method == "optional" {
+                    return format!("{name}::optional");
+                }
+                name
+            }
             Expr::Lit(ExprLit {
                 lit: Lit::Str(s), ..
             }) => s.value(),
@@ -585,6 +591,9 @@ impl Source {
             Expr::Path(path) if path.path.is_ident(router) => Some(context.clone()),
             Expr::MethodCall(call) if !has_cfg(&call.attrs) => {
                 let mut next = self.route_context(&call.receiver, function, router, context)?;
+                if call.method == "precognitive" && call.args.is_empty() {
+                    return Some(next);
+                }
                 if call.method == "without_middleware" {
                     next.excluded_middleware
                         .extend(self.excluded_middleware(call, function));
@@ -687,7 +696,7 @@ impl Source {
                 }
             }
             Expr::MethodCall(call) if !has_cfg(&call.attrs) => {
-                if ["name", "middleware", "without_middleware"]
+                if ["name", "middleware", "without_middleware", "precognitive"]
                     .contains(&call.method.to_string().as_str())
                     && let Expr::MethodCall(inner) = call.receiver.as_ref()
                     && [
@@ -707,6 +716,8 @@ impl Source {
                         "inertia",
                         "view",
                         "fallback",
+                        "precognitive",
+                        "without_middleware",
                         "name",
                         "middleware",
                     ]
@@ -1026,7 +1037,9 @@ impl Source {
                     unsupported(graph);
                     return;
                 };
-                let methods = if ["get", "inertia", "view"].contains(&method.as_str()) {
+                let methods = if ["get", "inertia", "view"].contains(&method.as_str())
+                    || (method == "fallback" && matches!(self.laravel_minor, Some(3 | 4)))
+                {
                     vec!["GET".into(), "HEAD".into()]
                 } else {
                     if ["any", "fallback", "redirect", "permanent_redirect"]

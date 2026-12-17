@@ -9,7 +9,7 @@ cargo install laravel-brain --locked
 laravel-brain serve --project /absolute/path/to/rust-app --watch
 ```
 
-Open <http://127.0.0.1:5175/_laravel-brain/>. Select a package directory containing `Cargo.toml`; virtual workspace roots are not supported. Laravel Rust 0.2.0 is the tested framework version. Plain Rust declarations and calls can also be inspected, but framework adapters drive route and model discovery.
+Open <http://127.0.0.1:5175/_laravel-brain/>. Select a package directory containing `Cargo.toml`; virtual workspace roots are not supported. Framework compatibility checks cover Laravel Rust 0.2.0, 0.3.0 and 0.4.0. Plain Rust declarations and calls can also be inspected, but framework adapters drive route and model discovery.
 
 The scanner reads source without compiling or running the target. It does not load `.env`, run build scripts, or execute procedural macros. Runtime-selected values and unavailable macro expansions remain uncertain in the graph.
 
@@ -53,17 +53,28 @@ MCP supports stdio JSON lines and stateless HTTP at `/_laravel-brain/mcp` on the
 ## Laravel Rust integration
 
 Make Brain an optional application dependency and enable it only for development.
-Keep `brain` out of your application's default features.
+Keep `brain` out of your application's default features. Match the provider
+feature to the application's Laravel Rust minor. Each minor has a separate
+`ServiceProvider` trait.
+
+| Laravel Rust | Brain feature |
+| --- | --- |
+| 0.2 | `laravel` |
+| 0.3 | `laravel-0-3` |
+| 0.4 | `laravel-0-4` |
+
+The example uses 0.2. For 0.3 and 0.4, use Brain 0.1.2 or later and
+substitute the matching feature.
 
 ```toml
 [dependencies]
-laravel-brain = { version = "0.1", optional = true, features = ["laravel"] }
+laravel-brain = { version = "0.1.2", optional = true, features = ["laravel"] }
 
 [features]
 brain = ["dep:laravel-brain"]
 ```
 
-For a local checkout, replace `version = "0.1"` with `path = "../brain-rust"`
+For a local checkout, replace `version = "0.1.2"` with `path = "../brain-rust"`
 (adjust the path to your checkout). Keep the optional dependency and feature settings.
 
 Guard both construction and registration in the application's provider list:
@@ -86,7 +97,7 @@ Guard both construction and registration in the application's provider list:
 Run the application with `cargo run --features brain` during development. Build
 production with `cargo build --release` without that feature; Brain is then absent
 from the application's build. Do not use `--all-features` for that production build.
-If Brain's `laravel` feature is accidentally included in a normal release build,
+If any native provider feature is accidentally included in a normal release build,
 compilation fails with a development-only error. This guard uses Rust's
 `debug_assertions` configuration; do not enable debug assertions in production.
 Bind the development application to `127.0.0.1` or `::1`, not a public interface.
